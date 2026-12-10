@@ -7,6 +7,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from prompticorn.content.content_resolver import ContentResolver, default_resolver
 from prompticorn.content.errors import InvalidUnitIdError
 from prompticorn.content.unit_id import UnitId
+from prompticorn.coverage_presets import resolve_coverage_targets
 from prompticorn.source_layouts import get_source_layout
 from prompticorn.spec_values import effective_linters, register_spec_filters
 from prompticorn.text_utils import strip_source_header_comments
@@ -192,11 +193,9 @@ class CoreFilesLoader:
             "build_tool": spec.get("build_tool", ""),
             "sql_dialect": spec.get("sql_dialect", ""),
             "shell_type": spec.get("shell_type", ""),
-            # Must be a dict for the testing/coverage macros; a spec may carry a
-            # coverage preset *name* (string), so guard against a non-dict value.
-            "coverage_targets": spec.get("coverage")
-            if isinstance(spec.get("coverage"), dict)
-            else {},
+            # Must be a dict for the testing/coverage macros. A preset *name*
+            # (``standard``) resolves to its targets (PRO-181).
+            "coverage_targets": resolve_coverage_targets(spec.get("coverage")),
             "abstract_class_style": abstract_class_style,
             # Pass the spec as ``config`` for templates that use ``config.<field>``.
             # Ensure ``abstract_class_style`` is always present so the convention

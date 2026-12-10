@@ -1,16 +1,15 @@
 # Python coverage targets question
 
+from prompticorn.coverage_presets import COVERAGE_PRESETS, coverage_preset
 from prompticorn.questions.base.question import Question
 
 
 class PythonCoverageTargetsQuestion(Question):
     """Question for Python code coverage targets."""
 
-    _coverage_presets = {
-        "standard": '{"line": 80, "branch": 70, "function": 90, "statement": 85, "mutation": 80, "path": 60}',
-        "strict": '{"line": 90, "branch": 80, "function": 95, "statement": 90, "mutation": 85, "path": 70}',
-        "minimal": '{"line": 70, "branch": 60, "function": 80, "statement": 75, "mutation": 70, "path": 50}',
-    }
+    # The preset table is shared with the render context (PRO-181), which must
+    # resolve a preset name left in a hand-written config the same way.
+    _coverage_presets = COVERAGE_PRESETS
 
     @property
     def key(self) -> str:
@@ -51,8 +50,4 @@ These targets are used by pytest-cov and enforced in CI/CD pipelines."""
         Get the coverage targets for a given option.
         Returns a dict with coverage targets.
         """
-        if option in self._coverage_presets:
-            import json
-
-            return json.loads(self._coverage_presets[option])
-        return None
+        return coverage_preset(option) if isinstance(option, str) else None

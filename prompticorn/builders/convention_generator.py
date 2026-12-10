@@ -10,6 +10,7 @@ from prompticorn.content.content_resolver import (
     read_core_convention,
     read_language_convention,
 )
+from prompticorn.coverage_presets import resolve_coverage_targets
 from prompticorn.source_layouts import get_source_layout
 from prompticorn.spec_values import effective_linters, register_spec_filters
 from prompticorn.text_utils import strip_source_header_comments
@@ -105,10 +106,10 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     # ``coverage_targets`` is the documented name for the coverage dict passed to
     # the testing/coverage macros (the templates alias the coverage *macro module*
     # as ``coverage``, so the data must use a distinct name to avoid shadowing).
-    # Must be a dict — a spec may carry a coverage preset *name* (a string); guard
-    # so a bad shape never crashes (and silently drops) convention rendering.
-    coverage = spec.get("coverage")
-    context["coverage_targets"] = coverage if isinstance(coverage, dict) else {}
+    # Must be a dict. A spec may carry a coverage preset *name* (``standard``),
+    # which resolves to its targets rather than silently dropping the section
+    # (PRO-181); an unknown name or bad shape warns and renders no targets.
+    context["coverage_targets"] = resolve_coverage_targets(spec.get("coverage"))
     # Data-system values, comma-joined like the core convention context. A
     # language convention (e.g. conventions-sql.md) references these directly, so
     # they must be present here too — the Kilo/CoreFilesLoader path already
