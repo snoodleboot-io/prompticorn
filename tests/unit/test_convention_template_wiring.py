@@ -60,3 +60,27 @@ class TestMultiSelectRendering:
         spec = {"language": "python", "linter": ["ruff"], "linters": ["ruff", "mypy"]}
         for output in _render_both("python", spec):
             assert "- Additional linters: mypy" in output
+
+
+@pytest.mark.unit
+class TestRuntimeRow:
+    """PRO-175: the Runtime row shows the configured engine, never a placeholder
+    next to a configured version."""
+
+    @pytest.mark.parametrize(
+        ("language", "version"),
+        [("typescript", "v7.0"), ("javascript", "ES2026"), ("csharp", "14.0")],
+    )
+    def test_runtime_row_omitted_without_engine(self, language, version):
+        for output in _render_both(language, {"language": language, "runtime": version}):
+            assert version in _line(output, "Language:")
+            assert not any(line.startswith("Runtime:") for line in output.splitlines())
+
+    @pytest.mark.parametrize(
+        ("language", "engine"),
+        [("typescript", "Bun 1.2"), ("javascript", "Deno 2"), ("csharp", ".NET 10")],
+    )
+    def test_runtime_row_shows_engine(self, language, engine):
+        spec = {"language": language, "runtime": "x", "engine": engine}
+        for output in _render_both(language, spec):
+            assert _line(output, "Runtime:").split(":", 1)[1].strip() == engine

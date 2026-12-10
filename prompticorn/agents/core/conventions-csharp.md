@@ -2,8 +2,8 @@
 # Core Conventions C#
 
 Language:             {{ language or "e.g., C# 14" }}{{ (" " + runtime) if runtime else "" }}
-Runtime:              {{ engine or "e.g., .NET 10, Mono" }}
-Package Manager:      {{ package_manager | join_values or "e.g., NuGet, dotnet" }}
+{% if engine %}Runtime:              {{ engine }}
+{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., NuGet, dotnet" }}
 Linter:               {{ linter | join_values or "e.g., StyleCop, SonarLint" }}
 Formatter:           {{ formatter | join_values or "e.g., dotnet format, ReSharper" }}
 {% if framework %}Framework:            {{ framework | join_values or "e.g., ASP.NET Core, Blazor" }}

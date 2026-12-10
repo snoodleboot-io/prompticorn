@@ -3,8 +3,8 @@
 # Core Conventions TypeScript
 
 Language:             {{ language or "e.g., TypeScript 7.x" }}{{ (" " + runtime) if runtime else "" }}
-Runtime:              {{ engine or "e.g., Node 24, Deno, Bun" }}
-Package Manager:      {{ package_manager | join_values or "e.g., npm, pnpm, yarn" }}
+{% if engine %}Runtime:              {{ engine }}
+{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., npm, pnpm, yarn" }}
 Linter:               {{ linter | join_values or "e.g., ESLint" }}
 Formatter:           {{ formatter | join_values or "e.g., Prettier" }}
 {% if framework %}Framework:            {{ framework | join_values or "e.g., React, Next.js, Express" }}
