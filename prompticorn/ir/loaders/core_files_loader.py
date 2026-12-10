@@ -8,6 +8,7 @@ from prompticorn.content.content_resolver import ContentResolver, default_resolv
 from prompticorn.content.errors import InvalidUnitIdError
 from prompticorn.content.unit_id import UnitId
 from prompticorn.coverage_presets import resolve_coverage_targets
+from prompticorn.language_areas import area_languages, language_areas
 from prompticorn.source_layouts import get_source_layout
 from prompticorn.spec_values import effective_linters, register_spec_filters
 from prompticorn.text_utils import strip_source_header_comments
@@ -148,6 +149,9 @@ class CoreFilesLoader:
             'Language: python, Runtime: 3.11'
         """
         spec = config.get("spec", {})
+        # Every configured folder, for the core conventions' Repository
+        # Structure section (PRO-180) — taken before narrowing to the primary.
+        areas = language_areas(spec)
         # Multi-language-monorepo configs carry a list of folder specs; use the
         # first as the primary spec (matching the builders' language extraction).
         if isinstance(spec, list):
@@ -196,6 +200,8 @@ class CoreFilesLoader:
             # Must be a dict for the testing/coverage macros. A preset *name*
             # (``standard``) resolves to its targets (PRO-181).
             "coverage_targets": resolve_coverage_targets(spec.get("coverage")),
+            "language_areas": areas,
+            "languages": area_languages(areas),
             "abstract_class_style": abstract_class_style,
             # Pass the spec as ``config`` for templates that use ``config.<field>``.
             # Ensure ``abstract_class_style`` is always present so the convention

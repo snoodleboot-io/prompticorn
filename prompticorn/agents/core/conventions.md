@@ -11,21 +11,33 @@ All mode-specific rules inherit from this file.
 
 Repository type: {{ repository_type or "_(set in .prompticorn.yaml)_" }}
 
-### If single-language:
+{# Tags use `-%}` and the section ends in `{{ "" }}` so it renders the same with
+    and without trim_blocks (convention_generator vs CoreFilesLoader). -#}
+{% if repository_type == "multi-language-monorepo" -%}
+Each configured folder follows its own language's conventions:
+{% for area in language_areas -%}
+- `{{ area.folder or "(folder not set)" }}`{% if area.kind %} — {{ area.kind }}{% endif %} → include: `.claude/conventions/languages/{{ area.language }}.md`
+{% else -%}
+- _(no folders configured — add them to `spec` in .prompticorn.yaml)_
+{% endfor -%}
+{% elif repository_type == "mixed-collocation" -%}
+Languages share directories; a file's language (its extension) determines which rules apply:
+{% for language in languages -%}
+- {{ language }} files → include: `.claude/conventions/languages/{{ language }}.md`
+{% else -%}
+- _(no languages configured — add them to `spec` in .prompticorn.yaml)_
+{% endfor -%}
+{% elif languages | length == 1 -%}
+Include `.claude/conventions/languages/{{ languages[0] }}.md` for your primary language.
+{% elif languages -%}
+Include the conventions for each configured language:
+{% for language in languages -%}
+- `.claude/conventions/languages/{{ language }}.md`
+{% endfor -%}
+{% else -%}
 Include `.claude/conventions/languages/<language>.md` for your primary language.
-
-### If multi-language-monorepo:
-Define each language area:
-- /frontend      → include: Core Conventions TypeScript
-- /backend       → include: Core Conventions Python
-- /shared        → include: Core Conventions Golang
-
-### If mixed-collocation:
-File extension determines which rules apply:
-- *.ts, *.tsx   → TypeScript rules
-- *.py           → Python rules
-- *.go           → Go rules
-
+{% endif -%}
+{{ "" }}
 ## File & Folder Structure
 
 {{ source_layout }}

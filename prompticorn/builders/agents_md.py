@@ -52,6 +52,7 @@ def generate_agents_md(
         project=project,
         primary_language=primary_language,
         primary_spec=primary_spec,
+        specs=language_specs,
     ).strip()
     if conventions:
         sections.append(conventions)

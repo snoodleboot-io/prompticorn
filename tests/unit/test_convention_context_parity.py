@@ -19,6 +19,9 @@ _PARITY_KEYS = [
     "deploy_target",
     "databases",
     "data_access",
+    # Repository Structure rows (PRO-180).
+    "language_areas",
+    "languages",
 ]
 
 
