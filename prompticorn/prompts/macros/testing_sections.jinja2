@@ -13,10 +13,12 @@
 #}
 
 {% macro render_testing_section(language, framework, coverage_targets) -%}
+{# `trim` so an omitted trailing row leaves no run of blank lines behind. -#}
+{% filter trim -%}
 ### Testing
 
 {% if coverage_targets %}#### Coverage Targets
-{% for metric, value in coverage_targets.items() %}
+{% for metric, value in coverage_targets.items() if value is not none and value != "" %}
 {{ metric | capitalize }}:{{ "           " }}{{ value }}
 {% endfor %}
 
@@ -81,8 +83,13 @@
 - Clean up test data after each test
 
 {% endif -%}
+{# Omit the row (and its heading) when no framework is configured, rather than
+   leaving a bare "Framework:" line (PRO-189). -#}
+{% if framework -%}
 #### Framework & Tools
 Framework:{{ "         " }}{{ framework }}
+{%- endif %}
+{%- endfilter %}
 {%- endmacro %}
 
 {% macro render_test_types(language) -%}

@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=03ec29f604e3180dd8e07cecd70ca8579a25a1c131007d76fb7c2fb9993eaacf -->
+<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=544ec5f12348b5ac4650c7789a2d89dfbd8a4cbbdeb9566b3e9650867675765f -->
 # Core Conventions Python
 
 Language:             python
@@ -74,6 +74,14 @@ Environment vars:    UPPER_SNAKE_CASE always
 - No commits with type errors or `Any` types without explicit justification
 
 ### Testing
+
+#### Coverage Targets
+Line:           80
+Branch:           70
+Function:           90
+Statement:           85
+Mutation:           80
+Path:           60
 
 #### Test Types
 

@@ -10,6 +10,8 @@ from prompticorn.content.content_resolver import (
     read_core_convention,
     read_language_convention,
 )
+from prompticorn.coverage_presets import resolve_coverage_targets
+from prompticorn.language_areas import area_languages, language_areas
 from prompticorn.source_layouts import get_source_layout
 from prompticorn.spec_values import effective_linters, register_spec_filters
 from prompticorn.text_utils import strip_source_header_comments
@@ -105,10 +107,10 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     # ``coverage_targets`` is the documented name for the coverage dict passed to
     # the testing/coverage macros (the templates alias the coverage *macro module*
     # as ``coverage``, so the data must use a distinct name to avoid shadowing).
-    # Must be a dict — a spec may carry a coverage preset *name* (a string); guard
-    # so a bad shape never crashes (and silently drops) convention rendering.
-    coverage = spec.get("coverage")
-    context["coverage_targets"] = coverage if isinstance(coverage, dict) else {}
+    # Must be a dict. A spec may carry a coverage preset *name* (``standard``),
+    # which resolves to its targets rather than silently dropping the section
+    # (PRO-181); an unknown name or bad shape warns and renders no targets.
+    context["coverage_targets"] = resolve_coverage_targets(spec.get("coverage"))
     # Data-system values, comma-joined like the core convention context. A
     # language convention (e.g. conventions-sql.md) references these directly, so
     # they must be present here too — the Kilo/CoreFilesLoader path already
@@ -131,6 +133,9 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     context["error_handling"] = spec.get("error_handling", "")
     for key in ("repository_type", "commit_style", "pr_size", "deploy_target"):
         context.setdefault(key, "")
+    areas = language_areas(spec)
+    context["language_areas"] = areas
+    context["languages"] = area_languages(areas)
     return context
 
 
@@ -139,6 +144,7 @@ def generate_core_convention(
     project: dict[str, Any] | None = None,
     primary_language: str = "",
     primary_spec: dict[str, Any] | None = None,
+    specs: list[dict[str, Any]] | None = None,
 ) -> str:
     """Generate core general.md convention file.
 
@@ -155,6 +161,10 @@ def generate_core_convention(
             error_handling and layout_style template vars are derived from this
             spec's per-folder values (databases / data_access lists are
             comma-joined into the scalar template vars).
+        specs: Every configured folder/language spec. The Repository Structure
+            section lists these (folder, type/subtype, language convention) so
+            a monorepo shows its real folders (PRO-180). Defaults to
+            ``[primary_spec]`` for callers that only know the primary spec.
 
     Returns:
         Content for .claude/conventions/core/general.md
@@ -166,6 +176,7 @@ def generate_core_convention(
     # Data-system and layout/error-handling settings are per-folder spec values.
     databases = primary_spec.get("databases") or []
     data_access = primary_spec.get("data_access") or []
+    areas = language_areas(specs if specs is not None else primary_spec)
 
     context = {
         "repository_type": repository_type,
@@ -175,6 +186,8 @@ def generate_core_convention(
         "databases": ", ".join(databases),
         "data_access": ", ".join(data_access),
         "error_handling": primary_spec.get("error_handling", ""),
+        "language_areas": areas,
+        "languages": area_languages(areas),
     }
     context.update({key: project.get(key, "") for key in _PROJECT_TEMPLATE_KEYS})
 
@@ -297,8 +310,14 @@ def generate_all_conventions(
     primary_language = primary_spec.get("language", "")
 
     # Generate core general.md
+    # ``specs=None`` normalizes to *every* available language (for the
+    # per-language files); the core conventions must list only configured ones.
     core_content = generate_core_convention(
-        repository_type, project, primary_language, primary_spec
+        repository_type,
+        project,
+        primary_language,
+        primary_spec,
+        specs=normalized_specs if specs is not None else [],
     )
     output[".claude/conventions/core/general.md"] = core_content
 
