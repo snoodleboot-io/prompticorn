@@ -97,3 +97,28 @@ class TestVersionRow:
     def test_version_answer_is_rendered(self, language, version):
         for output in _render_both(language, {"language": language, "runtime": version}):
             assert _line(output, "Version:").split(":", 1)[1].strip() == version
+
+
+@pytest.mark.unit
+class TestTypeScriptTestingTools:
+    """PRO-179: TypeScript renders mocking library and coverage tool rows."""
+
+    def test_rows_render_selections(self):
+        spec = {
+            "language": "typescript",
+            "test_framework": "vitest",
+            "mocking_library": ["vi.fn", "msw"],
+            "coverage_tool": "c8",
+        }
+        for output in _render_both("typescript", spec):
+            assert _line(output, "Mocking library:").endswith("vi.fn, msw")
+            assert _line(output, "Coverage tool:").endswith("c8")
+            # The rows continue the macro's "Framework & Tools" block.
+            lines = output.splitlines()
+            framework = next(i for i, line in enumerate(lines) if line.startswith("Framework:"))
+            assert lines[framework + 1].startswith("Mocking library:")
+
+    def test_rows_fall_back_to_examples(self):
+        for output in _render_both("typescript", {"language": "typescript"}):
+            assert "e.g." in _line(output, "Mocking library:")
+            assert "e.g." in _line(output, "Coverage tool:")

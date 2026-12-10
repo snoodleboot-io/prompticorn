@@ -41,6 +41,8 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Order imports: external → internal → types (with blank lines between)
 
 {{ testing.render_testing_section(language, test_framework | join_values, coverage_targets) }}
+Mocking library: {{ mocking_library | join_values or "e.g., vi.fn, jest.fn, sinon" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., @vitest/coverage-v8, c8, istanbul" }}
 
 ### Code Style
 - Use ESNext features (optional chaining, nullish coalescing)
