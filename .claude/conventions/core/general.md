@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=8bdbbc488288082272ee253772aa1392736d776df51b4fea76f7529a1655ced1 -->
+<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=e523d3cdbede3d68621c1e3ea27c36131d1dc06324ae6017c1a42e102e09f2de -->
 # System Instructions
 
 # Core System
@@ -298,20 +298,7 @@ All mode-specific rules inherit from this file.
 
 Repository type: single-language
 
-### If single-language:
-Include `.claude/conventions/languages/<language>.md` for your primary language.
-
-### If multi-language-monorepo:
-Define each language area:
-- /frontend      → include: Core Conventions TypeScript
-- /backend       → include: Core Conventions Python
-- /shared        → include: Core Conventions Golang
-
-### If mixed-collocation:
-File extension determines which rules apply:
-- *.ts, *.tsx   → TypeScript rules
-- *.py           → Python rules
-- *.go           → Go rules
+Include `.claude/conventions/languages/python.md` for your primary language.
 
 ## File & Folder Structure
 
@@ -400,8 +387,8 @@ Testing conventions are language-specific. See your language's conventions file 
 
 ## Database
 
-Database:            _(not specified)_           e.g., PostgreSQL, DynamoDB
-Data access:         _(not specified)_                e.g., Prisma, SQLAlchemy, GORM, raw SQL
+Database:            _(not specified)_  e.g., PostgreSQL, DynamoDB
+Data access:         _(not specified)_  e.g., Prisma, SQLAlchemy, GORM, raw SQL
 
 ## Git & PR Conventions
 
@@ -409,7 +396,7 @@ Branch naming:       feat|fix|chore|docs / ticket-id - short-description
 MANDATORY WITHOUT EXCEPTION: Ticket IDs MUST be real and obtained from user-provided files, actual project tickets, or the feature request. 
 DO NOT hallucinate, invent, or use fake ticket IDs like "PROJ-123" or "#456" unless they are explicitly provided in the user's request or associated project documentation.
 Commit style:        _(not specified)_  e.g., Conventional Commits, free-form
-PR size:             _(not specified)_ lines changed (soft limit)
+PR size:             _(not specified)_  e.g., 400 lines changed (soft limit)
 
 ## Deployment
 
