@@ -6,7 +6,7 @@ name: "performance-monitoring-maintenance"
 ### Weekly Performance Check (30 min)
 
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
+cd "$(git rev-parse --show-toplevel)"
 
 # 1. Test suite performance
 time pytest --cov -q

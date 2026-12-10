@@ -13,7 +13,7 @@ name: "metrics-tracking-maintenance"
 ### Weekly Metrics Collection (30 min)
 
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
+cd "$(git rev-parse --show-toplevel)"
 
 # Collect all metrics
 echo "=== Metrics for Week of $(date +%Y-%m-%d) ===" >> metrics-log.csv

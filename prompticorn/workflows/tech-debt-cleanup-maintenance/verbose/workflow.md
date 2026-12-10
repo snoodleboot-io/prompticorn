@@ -13,7 +13,7 @@ name: "tech-debt-cleanup-maintenance"
 ### Monthly Tech Debt Review (2 hours)
 
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
+cd "$(git rev-parse --show-toplevel)"
 
 # 1. Find all TODO comments
 grep -r "TODO:" --include="*.py" prompticorn/ > debt-todos.txt
