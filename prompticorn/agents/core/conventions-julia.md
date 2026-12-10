@@ -1,7 +1,8 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-julia.md -->
 # Core Conventions Julia
 
-Language:             {{ language or "e.g., Julia 1.10" }}
+Language:             {{ language or "e.g., Julia" }}
+Version:              {{ runtime or "e.g., 1.12, 1.10" }}
 Package Manager:      {{ package_manager | join_values or "e.g., Pkg" }}
 Linter:               {{ linter | join_values or "e.g., Jet.jl, Lint.jl" }}
 Formatter:           {{ formatter | join_values or "e.g., JuliaFormatter" }}

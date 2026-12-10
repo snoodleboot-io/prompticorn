@@ -1,7 +1,8 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-r.md -->
 # Core Conventions R
 
-Language:             {{ language or "e.g., R 4.3+" }}
+Language:             {{ language or "e.g., R" }}
+Version:              {{ runtime or "e.g., 4.6, 4.5" }}
 Package Manager:      {{ package_manager | join_values or "e.g., renv, pacman" }}
 Linter:               {{ linter | join_values or "e.g., lintr" }}
 Formatter:           {{ formatter | join_values or "e.g., styler, formatR" }}

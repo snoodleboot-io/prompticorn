@@ -1,7 +1,8 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-terraform.md -->
 # Core Conventions Terraform
 
-Language:             {{ language or "e.g., Terraform 1.6+" }}
+Language:             {{ language or "e.g., Terraform" }}
+Version:              {{ runtime or "e.g., 1.15, 1.9" }}
 Provider:                        e.g., AWS, Azure, GCP
 State:                     e.g., S3, Azure Blob, GCS
 

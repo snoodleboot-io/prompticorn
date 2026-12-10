@@ -1,7 +1,8 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-c.md -->
 # Core Conventions C
 
-Language:             {{ language or "e.g., C17, C23" }}
+Language:             {{ language or "e.g., C" }}
+Version:              {{ runtime or "e.g., C17, C23" }}
 Compiler:                        e.g., GCC, Clang, MSVC
 Package Manager:      {{ package_manager | join_values or "e.g., CMake, make" }}
 Linter:               {{ linter | join_values or "e.g., cppcheck, clang-tidy" }}

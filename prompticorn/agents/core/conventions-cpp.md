@@ -1,7 +1,8 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-cpp.md -->
 # Core Conventions C++
 
-Language:             {{ language or "e.g., C++20, C++23" }}
+Language:             {{ language or "e.g., C++" }}
+Version:              {{ runtime or "e.g., C++20, C++23" }}
 Compiler:                        e.g., GCC, Clang, MSVC
 Package Manager:      {{ package_manager | join_values or "e.g., CMake, vcpkg, Conan" }}
 Linter:               {{ linter | join_values or "e.g., clang-tidy, cppcheck" }}

@@ -84,3 +84,16 @@ class TestRuntimeRow:
         spec = {"language": language, "runtime": "x", "engine": engine}
         for output in _render_both(language, spec):
             assert _line(output, "Runtime:").split(":", 1)[1].strip() == engine
+
+
+@pytest.mark.unit
+class TestVersionRow:
+    """PRO-178: languages whose pipeline asks for a version render it."""
+
+    @pytest.mark.parametrize(
+        ("language", "version"),
+        [("c", "C11"), ("cpp", "C++17"), ("terraform", "1.9"), ("r", "4.4"), ("julia", "1.11")],
+    )
+    def test_version_answer_is_rendered(self, language, version):
+        for output in _render_both(language, {"language": language, "runtime": version}):
+            assert _line(output, "Version:").split(":", 1)[1].strip() == version
