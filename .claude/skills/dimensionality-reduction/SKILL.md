@@ -1,8 +1,8 @@
 ---
 name: dimensionality-reduction
-description: "Reduction is a trade, not an improvement."
+description: "Compress a wide feature space into fewer coordinates while keeping the structure that matters, and know what each method destroys in exchange."
 ---
-<!-- prompticorn: unit=skill/dimensionality-reduction/verbose layer=builtin version=0.0.0-dev.0 digest=ba2866468e869c6755673767da3864a65b678469ceb865eed72e94db1d7ec6a8 -->
+<!-- prompticorn: unit=skill/dimensionality-reduction/verbose layer=builtin version=0.0.0-dev.0 digest=8fc9ef50582aa627fd4fd2a5017f71f305c9b61d9986b206487173d3a9ae446f -->
 
 # Dimensionality Reduction (Verbose)
 

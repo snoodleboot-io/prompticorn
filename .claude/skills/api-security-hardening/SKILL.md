@@ -1,8 +1,8 @@
 ---
 name: api-security-hardening
-description: "TLS is either configured deliberately or inherited from a distro default written"
+description: "Concrete configuration that shrinks an API's attack surface at the edge and in the runtime — transport, CORS, limits, headers, and egress."
 ---
-<!-- prompticorn: unit=skill/api-security-hardening/verbose layer=builtin version=0.0.0-dev.0 digest=32c9a650cebf19514efb79e883a87ad709b09d845642f855c605c37e3276f9b1 -->
+<!-- prompticorn: unit=skill/api-security-hardening/verbose layer=builtin version=0.0.0-dev.0 digest=f8e61de6c1132b7e7c1121e3adcdce6a737b60e337eb625fab3702d43d37bf8d -->
 
 # API Security Hardening (Verbose)
 

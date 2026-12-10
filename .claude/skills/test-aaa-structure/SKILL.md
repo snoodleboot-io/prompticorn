@@ -1,11 +1,11 @@
 ---
 name: test-aaa-structure
-description: Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance
+description: Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance.
 languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [test/unit, test/integration, code/feature]
 tools_needed: [read, write]
 ---
-<!-- prompticorn: unit=skill/test-aaa-structure/verbose layer=builtin version=0.0.0-dev.0 digest=752e940e6acc96e79c259fa8aca366fc6404c0d1ae0e04b067bc5033b5ecdb48 -->
+<!-- prompticorn: unit=skill/test-aaa-structure/verbose layer=builtin version=0.0.0-dev.0 digest=71d572eb4ca0554d705ae37ae62a7818ddc0dcf870e02edcd28b6538e6c7efdd -->
 
 ## Instructions
 

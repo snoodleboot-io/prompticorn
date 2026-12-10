@@ -1,8 +1,8 @@
 ---
 name: sql-optimization
-description: "Always start with EXPLAIN ANALYZE to understand execution:"
+description: "Techniques for diagnosing and optimizing slow SQL queries."
 ---
-<!-- prompticorn: unit=skill/sql-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=46f14bb03b401c4a169927d403615f63aa05773564d692ce3771692ee7372e40 -->
+<!-- prompticorn: unit=skill/sql-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=d32338f84162db93f6b5621a49e7aa31df763d6570323de2dc28fd9d99491ae1 -->
 
 # SQL Optimization (Verbose)
 

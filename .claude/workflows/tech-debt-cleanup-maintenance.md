@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/refactor layer=builtin version=0.0.0-dev.0 digest=6445685c9420a1f386721770cbb767138c5d1583a509e5b4f19fa3dbe30ae998 -->
+<!-- prompticorn: unit=agent/refactor layer=builtin version=0.0.0-dev.0 digest=73d17de175c3bbad256de7526d849c4cfa7421799ea2659d332fdb0de8300ee7 -->
 # Technical Debt Cleanup Workflow
 name: "tech-debt-cleanup-maintenance"
 
@@ -14,7 +14,7 @@ name: "tech-debt-cleanup-maintenance"
 ### Monthly Tech Debt Review (2 hours)
 
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
+cd "$(git rev-parse --show-toplevel)"
 
 # 1. Find all TODO comments
 grep -r "TODO:" --include="*.py" prompticorn/ > debt-todos.txt

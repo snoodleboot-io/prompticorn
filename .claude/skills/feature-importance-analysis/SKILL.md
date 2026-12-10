@@ -1,8 +1,8 @@
 ---
 name: feature-importance-analysis
-description: "\"Feature importance\" is ambiguous."
+description: "Rank which inputs a model actually depends on, using methods whose biases you can name — because every importance method answers a slightly different question."
 ---
-<!-- prompticorn: unit=skill/feature-importance-analysis/verbose layer=builtin version=0.0.0-dev.0 digest=0a8179bb21e3e124327d9e369f3fa470cd55cab581762bb76ba7ff5a51dd2e91 -->
+<!-- prompticorn: unit=skill/feature-importance-analysis/verbose layer=builtin version=0.0.0-dev.0 digest=ea10c1e9f0fb977b20a6e9d84ac42ba71c69f8881b02bf1a7c8c5d9c899b287b -->
 
 # Feature Importance Analysis (Verbose)
 

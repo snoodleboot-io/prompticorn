@@ -1,8 +1,8 @@
 ---
 name: competitor-analysis
-description: "Ask a team to name their competitors and you get three funded startups they read"
+description: "Work out where you can win rather than cataloguing what everyone else shipped — and remember that the thing beating you is usually a spreadsheet, not a rival."
 ---
-<!-- prompticorn: unit=skill/competitor-analysis/verbose layer=builtin version=0.0.0-dev.0 digest=c38b485622287ec6bf6275cee749b24ab3cebcad8c95211b44f390d99b17576a -->
+<!-- prompticorn: unit=skill/competitor-analysis/verbose layer=builtin version=0.0.0-dev.0 digest=52d1c0038f2c609e35de422f717d56fdd1696ff3c4d6be847ac74811380ec5bc -->
 
 # Competitor Analysis (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: model-evaluation
-description: "Every metric encodes an opinion about which mistake hurts."
+description: "Choose metrics that track the decision the model actually drives, and report them with enough uncertainty that a difference is believable."
 ---
-<!-- prompticorn: unit=skill/model-evaluation/verbose layer=builtin version=0.0.0-dev.0 digest=2ee1e5ff6f43e5fa443ae41c1f082e6a895db70b17c1c3ab059c5ba1964576f7 -->
+<!-- prompticorn: unit=skill/model-evaluation/verbose layer=builtin version=0.0.0-dev.0 digest=32571bb53ab1e29213cc176cd51aa105d71348d3d3421bb6b4250c99eb0c5c07 -->
 
 # Model Evaluation (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: stakeholder-communication
-description: "A stakeholder is anyone whose plans change based on what your team does."
+description: "Keep the people who depend on your work informed on their terms — impact and dates, not mechanism — so they never have to ask, and never learn of a slip late."
 ---
-<!-- prompticorn: unit=skill/stakeholder-communication/verbose layer=builtin version=0.0.0-dev.0 digest=34a106adb0cbf2a8896b95945de86fff27f242a25949b903895c5ed7d55ab198 -->
+<!-- prompticorn: unit=skill/stakeholder-communication/verbose layer=builtin version=0.0.0-dev.0 digest=aceb653493fa3328c59325d7d7389fe2eddeba79c9c85d8e72e123e973ed4c8e -->
 
 # Stakeholder Communication (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: technical-communication
-description: "Before writing anything, answer three questions: who reads this, what do they"
+description: "Write so a skimming reader gets the decision in the first two lines and the evidence only if they want it."
 ---
-<!-- prompticorn: unit=skill/technical-communication/verbose layer=builtin version=0.0.0-dev.0 digest=3995e3b5f7e6186068324d097d77758134079709996ccc0b7c3fbf90d9fdf9ff -->
+<!-- prompticorn: unit=skill/technical-communication/verbose layer=builtin version=0.0.0-dev.0 digest=154d7802e4a2c305e9e6ce4d79bd6041dba9e0f05a28bf0dfe2bcf341ca343ce -->
 
 # Technical Communication (Verbose)
 

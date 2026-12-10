@@ -1,8 +1,8 @@
 ---
 name: load-testing
-description: "Most teams run one test — expected peak for ten minutes — and believe they have"
+description: "Find where a system's latency curve bends, and why, rather than proving it passed a number someone invented in a planning meeting."
 ---
-<!-- prompticorn: unit=skill/load-testing/verbose layer=builtin version=0.0.0-dev.0 digest=5103d1f3c1a84fe8e7608323a457e7fd6ee0e9d2ee0adc36fec1ea9198a0feae -->
+<!-- prompticorn: unit=skill/load-testing/verbose layer=builtin version=0.0.0-dev.0 digest=179cddec9eafc7737e364cf057c9d47d085b713253ad1692474c2047bb2210d6 -->
 
 # Load Testing (Verbose)
 

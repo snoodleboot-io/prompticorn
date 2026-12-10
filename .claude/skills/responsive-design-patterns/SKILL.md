@@ -1,8 +1,8 @@
 ---
 name: responsive-design-patterns
-description: "Both directions produce working layouts, but very different amounts of CSS."
+description: "Build layouts that adapt to the space actually available, rather than to a guessed set of device widths."
 ---
-<!-- prompticorn: unit=skill/responsive-design-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=3f879a465746781a940f029633f58ae26e190dd37e9f7b94eb13b014935110b0 -->
+<!-- prompticorn: unit=skill/responsive-design-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=a2afa02f8cd2a9edbc4cf93707fb50dfc3df7f43d031e87e36dcf5291455ce8b -->
 
 # Responsive Design Patterns (Verbose)
 

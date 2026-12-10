@@ -1,8 +1,8 @@
 ---
 name: nosql-database-selection
-description: "Relational modelling lets you defer query design: normalize the entities, and"
+description: "Choose a non-relational store by starting from the queries you must serve, not from the shape of your entities or a scale number you have not yet reached."
 ---
-<!-- prompticorn: unit=skill/nosql-database-selection/verbose layer=builtin version=0.0.0-dev.0 digest=4b25e9294ed12d6187a77cac046496b6e4a6b389d69690251894b905b721f4ea -->
+<!-- prompticorn: unit=skill/nosql-database-selection/verbose layer=builtin version=0.0.0-dev.0 digest=3132661a52eeead0ee6582dc47dd6d7a1115a309a9619246ebbc1c7f319f792e -->
 
 # NoSQL Database Selection (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: rag-system-design
-description: "The generator can only work with what it is handed."
+description: "Answer questions over a corpus the model was never trained on, with citations — without the two standard outcomes: confident answers built from irrelevant chunks, and correct answers the system failed to retrieve."
 ---
-<!-- prompticorn: unit=skill/rag-system-design/verbose layer=builtin version=0.0.0-dev.0 digest=54cf2c2d8e9501b151fb7be45823e524105e113f551f2575f913c6ab54f6cb16 -->
+<!-- prompticorn: unit=skill/rag-system-design/verbose layer=builtin version=0.0.0-dev.0 digest=f9ab0ebf5a2c5f346a8fafb73a508bbbba1bae000b7376c8bf016db45acb15c8 -->
 
 # RAG System Design (Verbose)
 

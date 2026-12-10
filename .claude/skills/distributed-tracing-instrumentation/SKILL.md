@@ -1,8 +1,8 @@
 ---
 name: distributed-tracing-instrumentation
-description: "User Request"
+description: "Instrument services with OpenTelemetry spans, attributes, and propagated context so a single request can be followed across every service it touches."
 ---
-<!-- prompticorn: unit=skill/distributed-tracing-instrumentation/verbose layer=builtin version=0.0.0-dev.0 digest=9c8c00613b8ddc82f58c1e98349dce4bcb8e5294172c8c5d15516ff41a9e8f0a -->
+<!-- prompticorn: unit=skill/distributed-tracing-instrumentation/verbose layer=builtin version=0.0.0-dev.0 digest=451490aa355f5ad0ddcd67dc7afb28e6f14be4b509909d389dcca6bce155dab9 -->
 
 # Distributed Tracing Instrumentation (Verbose)
 

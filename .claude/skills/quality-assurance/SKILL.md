@@ -1,8 +1,8 @@
 ---
 name: quality-assurance
-description: "\"Quality\" is unmanageable until it is a set of numbers with agreed definitions."
+description: "Make quality a measured property of the delivery system rather than an opinion held at the end of a sprint."
 ---
-<!-- prompticorn: unit=skill/quality-assurance/verbose layer=builtin version=0.0.0-dev.0 digest=80c1e7a0d798ee2504243bf18a299121403469baa26a03bd29d02a8084fbfc42 -->
+<!-- prompticorn: unit=skill/quality-assurance/verbose layer=builtin version=0.0.0-dev.0 digest=6f3e863571d9a44365ae4bff3a94ae129cb39230156a11bac839397e04637bda -->
 
 # Quality Assurance (Verbose)
 

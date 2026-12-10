@@ -1,8 +1,8 @@
 ---
 name: agent-tool-design
-description: "Most agent failures are tool-description failures, not reasoning failures."
+description: "Design the tool surface an agent acts through so the model picks the right tool, recovers from its own mistakes, and terminates — without unbounded cost or duplicated side effects."
 ---
-<!-- prompticorn: unit=skill/agent-tool-design/verbose layer=builtin version=0.0.0-dev.0 digest=720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab -->
+<!-- prompticorn: unit=skill/agent-tool-design/verbose layer=builtin version=0.0.0-dev.0 digest=5292d1d38986affd9320c5484090db906102b5cab77f781ebc7cb33e8314264e -->
 
 # Agent Tool Design (Verbose)
 

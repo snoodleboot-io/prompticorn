@@ -1,8 +1,8 @@
 ---
 name: ml-deployment
-description: "A model in production is never just weights."
+description: "Get a trained model serving traffic safely — packaged, versioned, and rolled out so a bad model is caught before it reaches every user."
 ---
-<!-- prompticorn: unit=skill/ml-deployment/verbose layer=builtin version=0.0.0-dev.0 digest=ef0a0054a2a78c117f958d88f03129b5c6fd8cfd4a3e0d895fb4efd533a276b8 -->
+<!-- prompticorn: unit=skill/ml-deployment/verbose layer=builtin version=0.0.0-dev.0 digest=cbf4de30eff7640a345d75434823623d482a515e3486509f7178c0cac10ef773 -->
 
 # ML Deployment (Verbose)
 

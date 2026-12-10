@@ -1,8 +1,8 @@
 ---
 name: microservices-communication-patterns
-description: "Every synchronous call does two things beyond transferring data: it adds the"
+description: "Choose how services talk to each other, given that every synchronous call adds latency and borrows the callee's availability."
 ---
-<!-- prompticorn: unit=skill/microservices-communication-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=60546e9a64884dc36bd0efcd654f19e49ac2f9b80f8d744d1cf430d30257d59a -->
+<!-- prompticorn: unit=skill/microservices-communication-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=c81c27cc98c611552a7ffe853bc5ffc6cbbc4a5f25bbbfe8fa794d70c6cc75cc -->
 
 # Microservices Communication Patterns (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: data-partitioning
-description: "**Monthly Partitions:**"
+description: "Split large tables by time, range, or list so queries prune to the partitions they need and old data can be archived cheaply."
 ---
-<!-- prompticorn: unit=skill/data-partitioning/verbose layer=builtin version=0.0.0-dev.0 digest=cb2cba1aef9fadcf5effcd8e8f2479ea76df56921daf15f79114d14ff9a438c9 -->
+<!-- prompticorn: unit=skill/data-partitioning/verbose layer=builtin version=0.0.0-dev.0 digest=4856cf0ff7f64ccec9a0d2fd6c0f4778d6da48f9ebc14923f6069650afc5ad7e -->
 
 # Data Partitioning (Verbose)
 

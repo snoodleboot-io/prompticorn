@@ -1,8 +1,8 @@
 ---
 name: documentation-best-practices
-description: "Almost all bad documentation is well-intentioned writing in which two or more"
+description: "Separate the four kinds of documentation, generate everything that can rot, and delete the pages nobody reads."
 ---
-<!-- prompticorn: unit=skill/documentation-best-practices/verbose layer=builtin version=0.0.0-dev.0 digest=d3239b98cb2c00d9e360e0d4f3bf42083d64062d8e07c07898dea0f8b897f5bb -->
+<!-- prompticorn: unit=skill/documentation-best-practices/verbose layer=builtin version=0.0.0-dev.0 digest=faf5e7a683d8fa532789c97386b38f14e6232ac3e93799e4e11ad13a52147340 -->
 
 # Documentation Best Practices (Verbose)
 

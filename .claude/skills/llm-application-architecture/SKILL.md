@@ -1,8 +1,8 @@
 ---
 name: llm-application-architecture
-description: "Every architectural decision in an LLM application is a trade among three"
+description: "Build an LLM feature that stays inside a latency and cost budget under real traffic, and degrades into something useful when the model is slow, rate-limited, or wrong."
 ---
-<!-- prompticorn: unit=skill/llm-application-architecture/verbose layer=builtin version=0.0.0-dev.0 digest=dbd92f2a4278bd1ed9a9c58b5d7f830f8fbe63a6a8f31c04092ec73eeec25567 -->
+<!-- prompticorn: unit=skill/llm-application-architecture/verbose layer=builtin version=0.0.0-dev.0 digest=ee72cb419a0efc3a1a7dabb2be82b7f8105a8cbc792477ba9428c479c6b50a12 -->
 
 # LLM Application Architecture (Verbose)
 

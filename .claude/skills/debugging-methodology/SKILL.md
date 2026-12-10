@@ -1,8 +1,8 @@
 ---
 name: debugging-methodology
-description: "Debugging is the scientific method under time pressure."
+description: "Find the cause of a live defect by experiment rather than by guessing, using the cheapest test that can eliminate the most possibilities."
 ---
-<!-- prompticorn: unit=skill/debugging-methodology/verbose layer=builtin version=0.0.0-dev.0 digest=47c50b9712765c74cf62aaf81b93c6eb83d7d135788d18fbca01595750f61859 -->
+<!-- prompticorn: unit=skill/debugging-methodology/verbose layer=builtin version=0.0.0-dev.0 digest=9c1886d29aff9ecfa797d094187590cf7a076f8626284d8976266cfa19e2c362 -->
 
 # Debugging Methodology (Verbose)
 

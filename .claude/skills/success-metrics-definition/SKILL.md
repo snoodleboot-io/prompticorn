@@ -1,8 +1,8 @@
 ---
 name: success-metrics-definition
-description: "A metric is not a name and a number."
+description: "Define metrics precisely enough that two people computing them independently get the same number, and that moving one cannot quietly damage the business."
 ---
-<!-- prompticorn: unit=skill/success-metrics-definition/verbose layer=builtin version=0.0.0-dev.0 digest=df84ddc7720512ec67911755bbb5ef7e02868ae5354ef326d986e0db2afa6307 -->
+<!-- prompticorn: unit=skill/success-metrics-definition/verbose layer=builtin version=0.0.0-dev.0 digest=65493696c0d5a8b72b6de1ef00ed6cc652536315d4531116770abd407485f375 -->
 
 # Success Metrics Definition (Verbose)
 

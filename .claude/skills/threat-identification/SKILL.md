@@ -1,8 +1,8 @@
 ---
 name: threat-identification
-description: "Threat identification fails when it starts from an architecture diagram, because"
+description: "Enumerate what could go wrong in a system before deciding what to do about it — inventory the assets worth attacking, the entry points that reach them, and the actors who would try."
 ---
-<!-- prompticorn: unit=skill/threat-identification/verbose layer=builtin version=0.0.0-dev.0 digest=b19cffd40762c77368d87f604c9843bfc9150546170a275ee4f57b0e8eb1f04e -->
+<!-- prompticorn: unit=skill/threat-identification/verbose layer=builtin version=0.0.0-dev.0 digest=d7b867cf8bb4205ad6672b8a4dfd5871e1aff812d18bb9ee19b6bae8e99b0c5a -->
 
 # Threat Identification (Verbose)
 

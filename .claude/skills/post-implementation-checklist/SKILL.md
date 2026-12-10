@@ -1,11 +1,11 @@
 ---
 name: post-implementation-checklist
-description: Comprehensive checklist for documenting follow-up work and testing needs after implementation
+description: Comprehensive checklist for documenting follow-up work and testing needs after implementation.
 languages: [all]
 subagents: [code/feature, code/refactor, architect/data-model]
 tools_needed: []
 ---
-<!-- prompticorn: unit=skill/post-implementation-checklist/verbose layer=builtin version=0.0.0-dev.0 digest=9a41690df76da259b04cf85fb7dcb6a0330f57cc4edf9ecb04e4adfb508a130d -->
+<!-- prompticorn: unit=skill/post-implementation-checklist/verbose layer=builtin version=0.0.0-dev.0 digest=25d0e607835be99899cb5501763d0bbf71b73b3f0347d8a12bf79a78740043aa -->
 
 ## Post-Implementation Checklist
 

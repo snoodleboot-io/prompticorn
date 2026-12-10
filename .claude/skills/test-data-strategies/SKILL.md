@@ -1,8 +1,8 @@
 ---
 name: test-data-strategies
-description: "These three are not interchangeable, and picking the wrong one is the root of a"
+description: "Produce test data that is deterministic, isolated per test, and states its intent in the test that uses it."
 ---
-<!-- prompticorn: unit=skill/test-data-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=d3f3f91a633277ef56caad9fcc6a2444b4290ffde3288b1c1b9132d56eb419ac -->
+<!-- prompticorn: unit=skill/test-data-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=b8ca9fed89658abf686a97527a4f53c9d8a9a431dc79fb5f86e0e24c8fb127bf -->
 
 # Test Data Strategies (Verbose)
 

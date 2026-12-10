@@ -1,8 +1,8 @@
 ---
 name: technical-decision-making
-description: "The single most useful question before analysing anything is: *what does it cost"
+description: "Spend analysis where it pays — heavily on decisions that are expensive to reverse, barely at all on the ones you can undo next sprint."
 ---
-<!-- prompticorn: unit=skill/technical-decision-making/verbose layer=builtin version=0.0.0-dev.0 digest=d6b4fe359451e1f702896006db4c472c643f9870902cac1b70d65158c34c246d -->
+<!-- prompticorn: unit=skill/technical-decision-making/verbose layer=builtin version=0.0.0-dev.0 digest=db1e3d8ff8c5c2c0912e24aeec21419ead984f875bc156dfbf32b2d08d205aa9 -->
 
 # Technical Decision Making (Verbose)
 

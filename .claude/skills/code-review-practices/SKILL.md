@@ -1,8 +1,8 @@
 ---
 name: code-review-practices
-description: "The single highest-leverage convention in code review is prefixing every comment"
+description: "Review code so defects are caught early and the author is unblocked fast — the second half is what most teams get wrong."
 ---
-<!-- prompticorn: unit=skill/code-review-practices/verbose layer=builtin version=0.0.0-dev.0 digest=cb3052dc26028ce8a924eb3b03cabcd342a16cf4e2282c3d86a9b82d49ac0444 -->
+<!-- prompticorn: unit=skill/code-review-practices/verbose layer=builtin version=0.0.0-dev.0 digest=d37c52de7936b0e4c1a763d3584bd209e4fc5513399489e1ddbcab22a99d8c83 -->
 
 # Code Review Practices (Verbose)
 

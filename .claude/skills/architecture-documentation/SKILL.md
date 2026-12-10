@@ -1,8 +1,8 @@
 ---
 name: architecture-documentation
-description: "An ADR records one decision at the moment it is made, with the information that"
+description: "Record the structure of a system and the reasoning behind it, so that the next engineer can change it without re-deriving every decision from scratch."
 ---
-<!-- prompticorn: unit=skill/architecture-documentation/verbose layer=builtin version=0.0.0-dev.0 digest=4009f2bd92c5b415683500de37e135747601b3f20a4e349b452a69fe9a121d51 -->
+<!-- prompticorn: unit=skill/architecture-documentation/verbose layer=builtin version=0.0.0-dev.0 digest=d5f139f55f240da5e4d5bc42b4a3817c28a5dbcd6db1d551059da362d890f58b -->
 
 # Architecture Documentation (Verbose)
 

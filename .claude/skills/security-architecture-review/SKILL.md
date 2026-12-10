@@ -1,8 +1,8 @@
 ---
 name: security-architecture-review
-description: "You cannot review what you cannot see."
+description: "Evaluate a system's design — its trust boundaries, data flows, and blast radius — to find flaws that no amount of correct code at the line level can fix."
 ---
-<!-- prompticorn: unit=skill/security-architecture-review/verbose layer=builtin version=0.0.0-dev.0 digest=862ac16673137d13617569f7bd54656e0c0fd42723d1e9ca5e1aee0ec138bcf8 -->
+<!-- prompticorn: unit=skill/security-architecture-review/verbose layer=builtin version=0.0.0-dev.0 digest=3ac8888bad5eb4a612391acebdad512196f7eb083415c1afaa19479e2e1ece00 -->
 
 # Security Architecture Review (Verbose)
 

@@ -1,11 +1,11 @@
 ---
 name: mermaid-erd-creation
-description: Comprehensive guide for creating entity relationship diagrams using Mermaid syntax
+description: Comprehensive guide for creating entity relationship diagrams using Mermaid syntax.
 languages: [all]
 subagents: [architect/data-model, architect/scaffold]
 tools_needed: [write]
 ---
-<!-- prompticorn: unit=skill/mermaid-erd-creation/verbose layer=builtin version=0.0.0-dev.0 digest=f8be3601de3e6aa8304a29ce29997bb1162605cbb179d0591f07fd02bf1e5763 -->
+<!-- prompticorn: unit=skill/mermaid-erd-creation/verbose layer=builtin version=0.0.0-dev.0 digest=97fd20fff5b7623cf13f01f57506bb88851fa286b07930aa5d18b675c899ea73 -->
 
 ## Mermaid ERD Creation Guide
 

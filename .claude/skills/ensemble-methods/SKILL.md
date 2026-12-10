@@ -1,8 +1,8 @@
 ---
 name: ensemble-methods
-description: "Expected error decomposes into bias, variance, and irreducible noise."
+description: "Combine multiple models so their errors cancel, choosing the combination scheme from which part of the error — variance or bias — you actually need to reduce."
 ---
-<!-- prompticorn: unit=skill/ensemble-methods/verbose layer=builtin version=0.0.0-dev.0 digest=04ded4683cfbedada606dd0abf29f81e076235b6a13c00f8fd0cfaa182bc53a4 -->
+<!-- prompticorn: unit=skill/ensemble-methods/verbose layer=builtin version=0.0.0-dev.0 digest=9719fe9f7a38fcb328a8c6dfe5f9ee3b7c74d0dd4147a0326daa673ca3c8cd1c -->
 
 # Ensemble Methods (Verbose)
 

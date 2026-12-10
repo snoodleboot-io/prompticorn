@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=8c73710b7e31bcd24d18c9e394344f6e12c1e8394df47f8a5bf178047bf1ba86 -->
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=ab3b1df478445dd01fb447c5ec067e7ba861810b177a0ae7256838ab85f9a976 -->
 # Orchestrator
 
 **Purpose:** Coordinate multi-step workflows and manage complex tasks  
@@ -92,17 +92,17 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
-| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
-| Multiagent Orchestration | Run a genuinely-parallel multiagent implementation with detailed guidance - plan, gate on environment, spawn subagents concurrently, aggregate, and debug/retry | .claude/skills/multiagent-orchestration/SKILL.md | Load before planning ANY work with independently executable units - the request names parallel/multiagent/concurrent execution, asks to orchestrate or fan out agents, or decomposes into lanes that would otherwise run one at a time |
-| Problem Decomposition | A stakeholder asks to make search faster. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
-| Team Collaboration | Ownership models are usually inherited rather than chosen, and the inherited one | .claude/skills/team-collaboration/SKILL.md | When workflow requires team-collaboration |
-| Technical Decision Making | The single most useful question before analysing anything is: *what does it cost | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
-| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
-| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
-| Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
-| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
-| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
-| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
+| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance. | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Multiagent Orchestration | Run a genuinely-parallel multiagent implementation with detailed guidance - plan, gate on environment, spawn subagents concurrently, aggregate, and debug/retry. | .claude/skills/multiagent-orchestration/SKILL.md | Load before planning ANY work with independently executable units - the request names parallel/multiagent/concurrent execution, asks to orchestrate or fan out agents, or decomposes into lanes that would otherwise run one at a time |
+| Problem Decomposition | Turn a vague request into a tree of sub-problems that are individually measurable, independently solvable, and small enough to finish. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
+| Team Collaboration | The mechanics that let several engineers change one codebase without blocking, duplicating, or silently diverging from each other. | .claude/skills/team-collaboration/SKILL.md | When workflow requires team-collaboration |
+| Technical Decision Making | Spend analysis where it pays — heavily on decisions that are expensive to reverse, barely at all on the ones you can undo next sprint. | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
+| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards. | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation. | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
+| Python Typing And Async | Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have. | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
+| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance. | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
+| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing. | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
+| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests. | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
 
 **Loading Instructions:**
 - Skills are loaded on-demand

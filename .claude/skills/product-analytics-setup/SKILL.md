@@ -1,8 +1,8 @@
 ---
 name: product-analytics-setup
-description: "An analytics implementation degrades along a predictable path: it starts clean,"
+description: "Instrument a product so the numbers survive contact with a real question — consistent names, stable definitions, and a source of truth you can bill against."
 ---
-<!-- prompticorn: unit=skill/product-analytics-setup/verbose layer=builtin version=0.0.0-dev.0 digest=135f4b8b157e0a10296d116079ce0cdf6f2325f4c2469dc4b45065d434824c24 -->
+<!-- prompticorn: unit=skill/product-analytics-setup/verbose layer=builtin version=0.0.0-dev.0 digest=7c692dc7f7e5e1db194e4a3f63d76e3add05a3c5800ecf0e515e36774d06d7a3 -->
 
 # Product Analytics Setup (Verbose)
 

@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=c7deefafa5bd6cff405b9662e286e833cc7e4f5f858f68194e2d344838d2ce26 -->
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=462a9e3e192f92f1a468018cde880dc229e30487ce88f57ba1438cfaf1b14d46 -->
 # Performance Monitoring Workflow
 name: "performance-monitoring-maintenance"
 
@@ -14,7 +14,7 @@ name: "performance-monitoring-maintenance"
 ### Weekly Performance Check (30 min)
 
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
+cd "$(git rev-parse --show-toplevel)"
 
 # 1. Test suite performance
 time pytest --cov -q

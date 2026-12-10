@@ -1,8 +1,8 @@
 ---
 name: iac-best-practices
-description: "State is the map between your code and real resources."
+description: "Write infrastructure code that a second engineer can change safely on a Friday — versioned, reviewed, and with a plan you read before you apply."
 ---
-<!-- prompticorn: unit=skill/iac-best-practices/verbose layer=builtin version=0.0.0-dev.0 digest=f37a45f4466d946b970b68f2a0d5e83bce0f985ddc9940998b8f3998caa64e1c -->
+<!-- prompticorn: unit=skill/iac-best-practices/verbose layer=builtin version=0.0.0-dev.0 digest=6a545381201b12699550c6c36f4df586aae6e1e14e5407ded1705a415d149f77 -->
 
 # IaC Best Practices (Verbose)
 

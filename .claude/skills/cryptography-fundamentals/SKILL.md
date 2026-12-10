@@ -1,8 +1,8 @@
 ---
 name: cryptography-fundamentals
-description: "Cryptography rarely fails at the primitive — it fails at the seams, in how the"
+description: "Choose the right cryptographic primitive for a job, and use it with the parameters that make it safe."
 ---
-<!-- prompticorn: unit=skill/cryptography-fundamentals/verbose layer=builtin version=0.0.0-dev.0 digest=1f9262b2d6f1b75d66869ef429faaa0c886dd293846e14bb2dc209f11688079d -->
+<!-- prompticorn: unit=skill/cryptography-fundamentals/verbose layer=builtin version=0.0.0-dev.0 digest=a5d6fe1788739bfd09de9e9ce65660253fb49fdacc3c5c0c01ba6027dc2ea5b7 -->
 
 # Cryptography Fundamentals (Verbose)
 

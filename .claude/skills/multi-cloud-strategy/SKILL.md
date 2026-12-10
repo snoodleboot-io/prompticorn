@@ -1,8 +1,8 @@
 ---
 name: multi-cloud-strategy
-description: "\"Multi-cloud\" is a loose word that hides four distinct architectures with"
+description: "Decide whether to run across multiple cloud providers at all — and if so, at what coupling level — knowing that multi-cloud usually costs more than the lock-in it is meant to avoid."
 ---
-<!-- prompticorn: unit=skill/multi-cloud-strategy/verbose layer=builtin version=0.0.0-dev.0 digest=995dad44f2ac5f3f8b19c6ad38cdaa7818a50d2692465d8e4a6361909544e74a -->
+<!-- prompticorn: unit=skill/multi-cloud-strategy/verbose layer=builtin version=0.0.0-dev.0 digest=00f4e1da725210bc1a8039af98a0c109e119ac34c7e7a1abce87b2bc2fdc9c9f -->
 
 # Multi-Cloud Strategy (Verbose)
 

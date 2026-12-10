@@ -1,8 +1,8 @@
 ---
 name: cloud-networking-design
-description: "A VPC is a private IP space you own inside a region."
+description: "Lay out VPCs, subnets, routing, and private connectivity so traffic reaches only what it should — without paying a fortune to cross an availability-zone boundary."
 ---
-<!-- prompticorn: unit=skill/cloud-networking-design/verbose layer=builtin version=0.0.0-dev.0 digest=595c6f3f1ca135949734e3fb86050bd2c810fb0de4a0dbcf9e16485890c81a05 -->
+<!-- prompticorn: unit=skill/cloud-networking-design/verbose layer=builtin version=0.0.0-dev.0 digest=63edd56124c5ffab6b7ed52f7066d9f190ce13475a3bb36b75094f7c268f39b7 -->
 
 # Cloud Networking Design (Verbose)
 

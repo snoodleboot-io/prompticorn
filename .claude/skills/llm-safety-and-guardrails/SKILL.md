@@ -1,8 +1,8 @@
 ---
 name: llm-safety-and-guardrails
-description: "Treat every token that did not come from your own source-controlled code as"
+description: "Keep an LLM feature from being steered by content its authors never wrote — while refusing rarely enough that the feature is still worth shipping."
 ---
-<!-- prompticorn: unit=skill/llm-safety-and-guardrails/verbose layer=builtin version=0.0.0-dev.0 digest=4ad00149fae4dd5afe593c4a074e4835028fec02a0916828392065f0ce99217d -->
+<!-- prompticorn: unit=skill/llm-safety-and-guardrails/verbose layer=builtin version=0.0.0-dev.0 digest=f09e5c8530397dff6c23e48467abf963e936b8ff2651501d2d76f2a77579eec4 -->
 
 # LLM Safety and Guardrails (Verbose)
 

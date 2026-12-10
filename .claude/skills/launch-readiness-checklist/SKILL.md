@@ -1,8 +1,8 @@
 ---
 name: launch-readiness-checklist
-description: "The purpose of a readiness review is to produce a decision that could have gone"
+description: "Decide whether to ship using criteria agreed before anyone was emotionally invested, and keep the ability to undo the decision cheaply."
 ---
-<!-- prompticorn: unit=skill/launch-readiness-checklist/verbose layer=builtin version=0.0.0-dev.0 digest=bb6697520312ae432af3dc74f8facb3ad27e05baf02a3cc9b2e2052c35aa9d0c -->
+<!-- prompticorn: unit=skill/launch-readiness-checklist/verbose layer=builtin version=0.0.0-dev.0 digest=ca8db927230053257ef20dbf6974d7272799c09067d78ffdf3e463329016d354 -->
 
 # Launch Readiness Checklist (Verbose)
 

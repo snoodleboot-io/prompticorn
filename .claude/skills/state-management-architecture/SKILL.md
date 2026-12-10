@@ -1,8 +1,8 @@
 ---
 name: state-management-architecture
-description: "The single highest-leverage decision is recognizing that most of what teams call"
+description: "Decide where each piece of application state lives, so you don't end up with a global store that is 80% cached server responses."
 ---
-<!-- prompticorn: unit=skill/state-management-architecture/verbose layer=builtin version=0.0.0-dev.0 digest=9c03d2c6caa757e3791df03430929355f90bf781bc39ba143afc8aa7b910315c -->
+<!-- prompticorn: unit=skill/state-management-architecture/verbose layer=builtin version=0.0.0-dev.0 digest=72709a1ad32acf4eaa30f8f5f0e65bd951af83bb717cccc8b58e73294c8135c3 -->
 
 # State Management Architecture (Verbose)
 

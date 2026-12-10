@@ -1,8 +1,8 @@
 ---
 name: problem-decomposition
-description: "A stakeholder asks to make search faster."
+description: "Turn a vague request into a tree of sub-problems that are individually measurable, independently solvable, and small enough to finish."
 ---
-<!-- prompticorn: unit=skill/problem-decomposition/verbose layer=builtin version=0.0.0-dev.0 digest=29b3a6dfbde2608b8e5598a60bce7e40e3e88350a42911405024e6fc1e5ea31b -->
+<!-- prompticorn: unit=skill/problem-decomposition/verbose layer=builtin version=0.0.0-dev.0 digest=3499c32b910b4b95bc09089479a52144c1365ecf8ce76b577ade89989b31a5f5 -->
 
 # Problem Decomposition (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: feature-engineering
-description: "Cardinality and model family jointly determine the encoding."
+description: "Turn raw columns into inputs that expose the signal a model can actually use, without smuggling in information unavailable at prediction time."
 ---
-<!-- prompticorn: unit=skill/feature-engineering/verbose layer=builtin version=0.0.0-dev.0 digest=f2861b8a1aaaf3392359a837c42c746372e0faea2d1e45d38d2fbc3ac587dfed -->
+<!-- prompticorn: unit=skill/feature-engineering/verbose layer=builtin version=0.0.0-dev.0 digest=6161263f8342cad420bfda86b57ac4441451bd66d491e761461df10102f66d01 -->
 
 # Feature Engineering (Verbose)
 

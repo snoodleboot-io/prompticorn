@@ -1,8 +1,8 @@
 ---
 name: cloud-provider-tradeoffs
-description: "Compute, object storage, block storage, a managed relational database, a message"
+description: "Choose a primary cloud by comparing the primitives and managed services you will actually use, weighting your team's existing skills and data gravity far above any feature-count comparison."
 ---
-<!-- prompticorn: unit=skill/cloud-provider-tradeoffs/verbose layer=builtin version=0.0.0-dev.0 digest=aea88e8a1761f241df5c106cd8455ddefde116299e2f3f02b88909ec9cab6028 -->
+<!-- prompticorn: unit=skill/cloud-provider-tradeoffs/verbose layer=builtin version=0.0.0-dev.0 digest=775bbdd8e8eb1803ecca1c1a3ff178f2ffd9b0fe54a8ee5f9af9f959438feda2 -->
 
 # Cloud Provider Tradeoffs (Verbose)
 

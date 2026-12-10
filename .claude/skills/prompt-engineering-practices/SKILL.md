@@ -1,8 +1,8 @@
 ---
 name: prompt-engineering-practices
-description: "The recurring production report is \"the model is inconsistent.\" Traced to its"
+description: "Get reliable, parseable behavior out of a model in production — where the same prompt runs a million times against inputs nobody reviewed, and a 2% format failure rate is an incident."
 ---
-<!-- prompticorn: unit=skill/prompt-engineering-practices/verbose layer=builtin version=0.0.0-dev.0 digest=0bd4d8d49a653f7b7a761aba6622c4ea979beb2a6682e7fd51d80ffa0eabeab5 -->
+<!-- prompticorn: unit=skill/prompt-engineering-practices/verbose layer=builtin version=0.0.0-dev.0 digest=4a499c4d1bd6ea5701f07eaa6a3885916d74e08ff7a528207ec011d97c8c35b6 -->
 
 # Prompt Engineering Practices (Verbose)
 

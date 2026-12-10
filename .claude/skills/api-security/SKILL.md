@@ -1,8 +1,8 @@
 ---
 name: api-security
-description: "An API has no UI to hide things behind."
+description: "Identify and close the failure modes specific to APIs — where the caller is a program, every endpoint is directly reachable, and the UI enforces nothing."
 ---
-<!-- prompticorn: unit=skill/api-security/verbose layer=builtin version=0.0.0-dev.0 digest=92051a9361d78911d2403ae0b6764125e1ca7d85f3ad87fb2a486ddee2fa41c7 -->
+<!-- prompticorn: unit=skill/api-security/verbose layer=builtin version=0.0.0-dev.0 digest=f2e1bb02af864e44106e80753d89abb4e80267589c8aaba2245a183bfbecd728 -->
 
 # API Security (Verbose)
 

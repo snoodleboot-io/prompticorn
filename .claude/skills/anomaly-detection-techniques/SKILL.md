@@ -1,8 +1,8 @@
 ---
 name: anomaly-detection-techniques
-description: "\"Anomaly\" covers three distinct problems, and a detector built for one is close to"
+description: "Find rare, unexpected observations in data where labels are scarce or absent, and evaluate the result in a way that survives extreme class imbalance."
 ---
-<!-- prompticorn: unit=skill/anomaly-detection-techniques/verbose layer=builtin version=0.0.0-dev.0 digest=007a494972e36d1f5683637c9a3c058ec786cd821e5dc55288b001db7ec7089e -->
+<!-- prompticorn: unit=skill/anomaly-detection-techniques/verbose layer=builtin version=0.0.0-dev.0 digest=3e47de0b4e00c4d4f9b81a5998c95bd874c874cb0bcfb45a7c1af99fc3f5de4b -->
 
 # Anomaly Detection Techniques (Verbose)
 

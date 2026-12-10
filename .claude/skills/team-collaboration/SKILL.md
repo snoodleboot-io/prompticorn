@@ -1,8 +1,8 @@
 ---
 name: team-collaboration
-description: "Ownership models are usually inherited rather than chosen, and the inherited one"
+description: "The mechanics that let several engineers change one codebase without blocking, duplicating, or silently diverging from each other."
 ---
-<!-- prompticorn: unit=skill/team-collaboration/verbose layer=builtin version=0.0.0-dev.0 digest=b37bf53de567e5f5aa40f4a206c3f80fb74e9da37b4ee702cac732e39dfddac2 -->
+<!-- prompticorn: unit=skill/team-collaboration/verbose layer=builtin version=0.0.0-dev.0 digest=1030b12fb27724594933ad46090598c9449fc45d9b9979864356c98367da34f8 -->
 
 # Team Collaboration (Verbose)
 

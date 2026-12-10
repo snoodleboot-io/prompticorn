@@ -1,8 +1,8 @@
 ---
 name: technical-debt-management
-description: "Debt that exists only in engineers' heads cannot be prioritised, funded, or"
+description: "Treat debt as a portfolio with measurable carrying costs, so paydown competes for budget on evidence instead of on how strongly an engineer sighs about it."
 ---
-<!-- prompticorn: unit=skill/technical-debt-management/verbose layer=builtin version=0.0.0-dev.0 digest=e0ed8e41365b78f6177c57fdacb7fab940d1b5a3d3c4bd680af7704ecd0afe12 -->
+<!-- prompticorn: unit=skill/technical-debt-management/verbose layer=builtin version=0.0.0-dev.0 digest=573359fdc5572ca8325643618fed1269b45a81be3e34b4e83ee768ab37636189 -->
 
 # Technical Debt Management (Verbose)
 

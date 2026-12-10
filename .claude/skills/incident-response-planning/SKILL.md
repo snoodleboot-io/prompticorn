@@ -1,8 +1,8 @@
 ---
 name: incident-response-planning
-description: "A severity level is a commitment about response — who wakes up, how fast, and"
+description: "Decide before the outage who does what, how severity is judged, and when to escalate — so response is a procedure to execute rather than a decision to argue about at 3am."
 ---
-<!-- prompticorn: unit=skill/incident-response-planning/verbose layer=builtin version=0.0.0-dev.0 digest=389adc84da6aa1a7097b37c1c1906e9f2af0ce3d57e59d90bdb680032789f237 -->
+<!-- prompticorn: unit=skill/incident-response-planning/verbose layer=builtin version=0.0.0-dev.0 digest=4f22c5feed2cc8fd0ab1eddc53bc912710272bc9a2057b5af37162f6d36bf8da -->
 
 # Incident Response Planning (Verbose)
 

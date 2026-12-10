@@ -1,8 +1,8 @@
 ---
 name: roadmap-prioritization
-description: "Prioritization arguments are usually capacity arguments in disguise."
+description: "Turn a list of things everyone wants into an ordered sequence you can defend, and make the cost of every \"yes\" visible as a specific \"no\"."
 ---
-<!-- prompticorn: unit=skill/roadmap-prioritization/verbose layer=builtin version=0.0.0-dev.0 digest=cd1106298cd090e96963a4108a02edbffb22333a95360dea97314a2fd7e531cd -->
+<!-- prompticorn: unit=skill/roadmap-prioritization/verbose layer=builtin version=0.0.0-dev.0 digest=64e7096e302e835971cacb7c4e0d3522db38dcdc60225286381e65aec7afbd85 -->
 
 # Roadmap Prioritization (Verbose)
 

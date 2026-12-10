@@ -1,8 +1,8 @@
 ---
 name: cloud-iam-design
-description: "Least privilege is easy to state and hard to hold: grant each identity only the"
+description: "Grant each identity the least authority it needs, from short-lived credentials, so that a single compromised identity cannot become a full breach."
 ---
-<!-- prompticorn: unit=skill/cloud-iam-design/verbose layer=builtin version=0.0.0-dev.0 digest=2a8f2d76f6cfbc13f7831da87fa102e0db616a19875964fe7130751ee1aad876 -->
+<!-- prompticorn: unit=skill/cloud-iam-design/verbose layer=builtin version=0.0.0-dev.0 digest=eb9892a4f3a37932d77bf1ea317bf11007fe93bb62c04f61772c274c945d6e89 -->
 
 # Cloud IAM Design (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: object-storage-patterns
-description: "Almost every object-storage mistake comes from carrying filesystem instincts into"
+description: "Use object storage (S3, GCS, Blob) for what it is — a flat, HTTP key-value store of immutable blobs — and stop treating it like a filesystem."
 ---
-<!-- prompticorn: unit=skill/object-storage-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=26c3b4fbfbd6a9a1c8fb25504b4810298be79156b0a3f5eb4bec7662176e4822 -->
+<!-- prompticorn: unit=skill/object-storage-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=a019bf8f40be5257beac72d13146aad362ce1f6b115525f10a777cac4e980228 -->
 
 # Object Storage Patterns (Verbose)
 

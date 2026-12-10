@@ -1,8 +1,8 @@
 ---
 name: authentication-design
-description: "Authentication starts with never holding the secret you are checking."
+description: "Design authentication that proves who a user is, without leaking credentials or sessions."
 ---
-<!-- prompticorn: unit=skill/authentication-design/verbose layer=builtin version=0.0.0-dev.0 digest=5b7f46c8d473e6293b769011febf8c70e3284ca6714f611782dbef5af84219ed -->
+<!-- prompticorn: unit=skill/authentication-design/verbose layer=builtin version=0.0.0-dev.0 digest=4f145d4f431e4fdd88422a1b9abb1fc56f08ccdd8b33587dd2851ad1803753ce -->
 
 # Authentication Design (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: deployment-rollback-strategies
-description: "The relevant axis is not \"how do we deploy\" but \"how fast and how cheaply can we"
+description: "Make \"undo\" a fast, boring, rehearsed operation — so shipping is cheap and a bad release costs minutes rather than an outage."
 ---
-<!-- prompticorn: unit=skill/deployment-rollback-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=9b1005a40d0f26935094728e5b3cb9db1b3de41bb707acc7bf686cc1b9690fd9 -->
+<!-- prompticorn: unit=skill/deployment-rollback-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=13f2303e247e9a949565f98061eebea2d136b07c9ae7c14e56cea2642de918fe -->
 
 # Deployment Rollback Strategies (Verbose)
 

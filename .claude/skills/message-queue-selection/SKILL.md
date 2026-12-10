@@ -1,8 +1,8 @@
 ---
 name: message-queue-selection
-description: "Messaging systems fall into three fundamental shapes, and most bad choices come"
+description: "Choose a messaging system by what your consumers need — delivery guarantee, ordering, retention, fan-out — not by brand familiarity."
 ---
-<!-- prompticorn: unit=skill/message-queue-selection/verbose layer=builtin version=0.0.0-dev.0 digest=cf05805efd746e242848259d5142973ad1b1867f8c1b04df0efb0b94b2d91c4b -->
+<!-- prompticorn: unit=skill/message-queue-selection/verbose layer=builtin version=0.0.0-dev.0 digest=9bdf4c9dde52121c8ce8e0f754676f419edc700acd3f3249151502200e8466bc -->
 
 # Message Queue Selection (Verbose)
 

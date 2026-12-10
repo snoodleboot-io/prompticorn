@@ -1,8 +1,8 @@
 ---
 name: cloud-migration-strategy
-description: "There is no such thing as \"the migration.\" An estate is a collection of"
+description: "Move workloads to the cloud with a per-application decision, sequenced to reduce risk — not one big-bang rewrite of everything at once."
 ---
-<!-- prompticorn: unit=skill/cloud-migration-strategy/verbose layer=builtin version=0.0.0-dev.0 digest=b1d98f8e935f313ffdca9c45b3d58f1712e1c5e9af870e51c43841c7d78b9580 -->
+<!-- prompticorn: unit=skill/cloud-migration-strategy/verbose layer=builtin version=0.0.0-dev.0 digest=ccf565f02ff9569e9961e391b466b39456fab749bc5856eb496351bd8673821f -->
 
 # Cloud Migration Strategy (Verbose)
 

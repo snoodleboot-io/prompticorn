@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/frontend layer=builtin version=0.0.0-dev.0 digest=dfed97182fe8c5a451c47d5011b837b5f404ea45005e1c42fffbfe9e20c68ec0 -->
+<!-- prompticorn: unit=agent/frontend layer=builtin version=0.0.0-dev.0 digest=df57530660dc73cb2c08d11bebfab37ff0853c6432df9c5a15b4cae2b3f652f7 -->
 # Frontend
 
 **Purpose:** Build accessible, performant user interfaces for web and mobile platforms  
@@ -47,23 +47,23 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
-| Code Review Practices | The single highest-leverage convention in code review is prefixing every comment | .claude/skills/code-review-practices/SKILL.md | When workflow requires code-review-practices |
-| Component Design Systems | A design system has three token layers, and conflating them is what makes systems | .claude/skills/component-design-systems/SKILL.md | When workflow requires component-design-systems |
-| Css Performance Optimization | Every visual change enters the pipeline at one of four stages, and the stage | .claude/skills/css-performance-optimization/SKILL.md | When workflow requires css-performance-optimization |
-| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
-| Performance Optimization | The instruction to profile before optimizing survives because intuition about | .claude/skills/performance-optimization/SKILL.md | When workflow requires performance-optimization |
-| Responsive Design Patterns | Both directions produce working layouts, but very different amounts of CSS. | .claude/skills/responsive-design-patterns/SKILL.md | When workflow requires responsive-design-patterns |
-| State Management Architecture | The single highest-leverage decision is recognizing that most of what teams call | .claude/skills/state-management-architecture/SKILL.md | When workflow requires state-management-architecture |
-| Testing Strategies | Three shapes get argued about as if one were correct. | .claude/skills/testing-strategies/SKILL.md | When workflow requires testing-strategies |
-| User Needs Discovery | The name comes from a simple test — could you ask this question of your own | .claude/skills/user-needs-discovery/SKILL.md | When workflow requires user-needs-discovery |
-| User Testing Methods | Start from the question, in writing, before choosing anything. | .claude/skills/user-testing-methods/SKILL.md | When workflow requires user-testing-methods |
-| Ux Writing Guidelines | An error message has exactly one job: get the user unstuck. | .claude/skills/ux-writing-guidelines/SKILL.md | When workflow requires ux-writing-guidelines |
-| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
-| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
-| Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
-| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
-| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
-| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
+| Code Review Practices | Review code so defects are caught early and the author is unblocked fast — the second half is what most teams get wrong. | .claude/skills/code-review-practices/SKILL.md | When workflow requires code-review-practices |
+| Component Design Systems | Build a component library whose API survives contact with real product work, so feature teams stop reinventing buttons and forking styles. | .claude/skills/component-design-systems/SKILL.md | When workflow requires component-design-systems |
+| Css Performance Optimization | Keep style and layout work off the main thread so scrolling and animation hold 60fps, and stop CSS from blocking first paint. | .claude/skills/css-performance-optimization/SKILL.md | When workflow requires css-performance-optimization |
+| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards. | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Performance Optimization | Make a system measurably faster by finding where the time actually goes, rather than where you assume it goes. | .claude/skills/performance-optimization/SKILL.md | When workflow requires performance-optimization |
+| Responsive Design Patterns | Build layouts that adapt to the space actually available, rather than to a guessed set of device widths. | .claude/skills/responsive-design-patterns/SKILL.md | When workflow requires responsive-design-patterns |
+| State Management Architecture | Decide where each piece of application state lives, so you don't end up with a global store that is 80% cached server responses. | .claude/skills/state-management-architecture/SKILL.md | When workflow requires state-management-architecture |
+| Testing Strategies | Decide what to test at which level, so the suite catches real defects without becoming slow or brittle. | .claude/skills/testing-strategies/SKILL.md | When workflow requires testing-strategies |
+| User Needs Discovery | Find out what people actually struggle with by asking about their past, not their future — because everyone says yes to a hypothetical and almost nobody buys it. | .claude/skills/user-needs-discovery/SKILL.md | When workflow requires user-needs-discovery |
+| User Testing Methods | Pick the testing method that can actually answer your question, and size it correctly — most bad research is a good method aimed at the wrong question. | .claude/skills/user-testing-methods/SKILL.md | When workflow requires user-testing-methods |
+| Ux Writing Guidelines | Write interface copy that tells the user what happened and what to do next, in the fewest words that still leave no decision unexplained. | .claude/skills/ux-writing-guidelines/SKILL.md | When workflow requires ux-writing-guidelines |
+| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance. | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation. | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
+| Python Typing And Async | Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have. | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
+| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance. | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
+| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing. | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
+| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests. | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
 
 **Loading Instructions:**
 - Skills are loaded on-demand

@@ -1,11 +1,11 @@
 ---
 name: feature-planning
-description: Plan before implementing - understand scope and approach with detailed guidance
+description: Plan before implementing - understand scope and approach with detailed guidance.
 languages: [all]
 subagents: [all]
 tools_needed: [read, glob]
 ---
-<!-- prompticorn: unit=skill/feature-planning/verbose layer=builtin version=0.0.0-dev.0 digest=3b43fa04f2823fcd2adc420ba1adc4989c3fe6d0a247f93f1d0e765f5ec971e6 -->
+<!-- prompticorn: unit=skill/feature-planning/verbose layer=builtin version=0.0.0-dev.0 digest=da7c067389e7b8073472be1999a11665f8da5015de64bb445c08cbf25d7789db -->
 
 ## Instructions
 

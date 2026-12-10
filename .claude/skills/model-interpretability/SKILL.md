@@ -1,8 +1,8 @@
 ---
 name: model-interpretability
-description: "\"Make it interpretable\" is four different requests."
+description: "Explain what a trained model is doing — globally and for individual predictions — without mistaking the explanation for a statement about the world."
 ---
-<!-- prompticorn: unit=skill/model-interpretability/verbose layer=builtin version=0.0.0-dev.0 digest=cada7478792cf26cbf678d988ce5cdf5ac9d502083446559a26e299ec0c936b5 -->
+<!-- prompticorn: unit=skill/model-interpretability/verbose layer=builtin version=0.0.0-dev.0 digest=7b5a1bc4a665affe4f3ee580032b2afe89e912eb16ea65dcdbc67a04b0f2fba5 -->
 
 # Model Interpretability (Verbose)
 

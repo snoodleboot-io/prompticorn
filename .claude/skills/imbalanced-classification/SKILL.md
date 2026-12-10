@@ -1,8 +1,8 @@
 ---
 name: imbalanced-classification
-description: "Imbalance is not itself a problem — it is a symptom that the default loss and the"
+description: "Build and evaluate classifiers when the class of interest is rare, where accuracy is uninformative and the default 0.5 threshold is arbitrary."
 ---
-<!-- prompticorn: unit=skill/imbalanced-classification/verbose layer=builtin version=0.0.0-dev.0 digest=76add89e47713add16d5e807e55bc3bfc2339449a2ca6ec798875bc8bc61c7f0 -->
+<!-- prompticorn: unit=skill/imbalanced-classification/verbose layer=builtin version=0.0.0-dev.0 digest=7ef472b59656625c655fc3161aa446f4310822a0d40e27260649497f7095c97c -->
 
 # Imbalanced Classification (Verbose)
 
