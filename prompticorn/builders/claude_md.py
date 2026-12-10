@@ -6,9 +6,16 @@ from jinja2 import Environment, FileSystemLoader
 
 from prompticorn.builders.naming_utils import agent_to_file_name
 
-#: Header text when nothing narrowed the build. Saying "Software Engineer"
-#: here — the old default — claimed a persona the user never chose. (PRO-160)
+#: Header text when persona filtering is off (``active_personas: null``) and
+#: every agent is built. Saying "Software Engineer" here — the old default —
+#: claimed a persona the user never chose. (PRO-160)
 NO_PERSONA_LABEL = "None (no persona filtering — all agents)"
+
+#: Header text when filtering is on but no persona is selected
+#: (``active_personas: []``, or the key absent). The build then emits only the
+#: universal agents, so claiming "all agents" — as this case used to — described
+#: a build twenty agents larger than the one produced. (PRO-190)
+UNIVERSAL_ONLY_LABEL = "None selected (universal agents only)"
 
 
 def generate_claude_md(primary_agents: list[dict], persona_label: str = NO_PERSONA_LABEL) -> str:

@@ -12,7 +12,11 @@ from prompticorn.agent_registry.registry import Registry
 from prompticorn.artifact.package_version import bundled_version
 from prompticorn.builders.agents_md import generate_agents_md
 from prompticorn.builders.base import BuildOptions
-from prompticorn.builders.claude_md import NO_PERSONA_LABEL, generate_claude_md
+from prompticorn.builders.claude_md import (
+    NO_PERSONA_LABEL,
+    UNIVERSAL_ONLY_LABEL,
+    generate_claude_md,
+)
 from prompticorn.builders.convention_generator import generate_all_conventions
 from prompticorn.builders.factory import BuilderFactory
 from prompticorn.builders.layouts import get_layout
@@ -102,12 +106,20 @@ def _describe_personas(config: dict | None) -> str:
     advertising an id that is on its way out, and would describe the build as
     something other than what was built. (PRO-159)
 
+    The label must describe what :meth:`PromptBuilder.build` actually does with
+    the selection, which turns on ``None`` versus empty: an explicit
+    ``active_personas: null`` switches filtering off and builds every agent,
+    while an empty list — or no key, or no config — filters down to the
+    universal agents alone. Both used to read "all agents". (PRO-190)
+
     Falls back to the raw ids if the registry will not load, since a cosmetic
     header must never fail a build.
     """
+    if config and "active_personas" in config and config["active_personas"] is None:
+        return NO_PERSONA_LABEL
     selected = (config or {}).get("active_personas") or []
     if not selected:
-        return NO_PERSONA_LABEL
+        return UNIVERSAL_ONLY_LABEL
 
     try:
         registry = PersonaRegistry.from_resolver()
