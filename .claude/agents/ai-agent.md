@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/ai layer=builtin version=0.0.0-dev.0 digest=5b487d6302c7228f6bb87dcd0cb8646355ad3aa3ff77fd241fc24d0fb1dc8455 -->
+<!-- prompticorn: unit=agent/ai layer=builtin version=0.0.0-dev.0 digest=dc52f9c9768e3c0f4b663295426aaa7984f1f5b56cd4c02858219770d7e13acd -->
 # Ai
 
 **Purpose:** Build LLM applications, RAG systems, agents, and evaluation harnesses  
@@ -49,25 +49,25 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
-| Agent Tool Design | Most agent failures are tool-description failures, not reasoning failures. | .claude/skills/agent-tool-design/SKILL.md | When workflow requires agent-tool-design |
-| Api Versioning Strategy | Versioning exists because you cannot deploy your clients. | .claude/skills/api-versioning-strategy/SKILL.md | When workflow requires api-versioning-strategy |
-| Idempotency Patterns | **Pattern:** | .claude/skills/idempotency-patterns/SKILL.md | When workflow requires idempotency-patterns |
-| Llm Application Architecture | Every architectural decision in an LLM application is a trade among three | .claude/skills/llm-application-architecture/SKILL.md | When workflow requires llm-application-architecture |
-| Llm Evaluation And Testing | You cannot improve what you cannot score, and "it looks better" does not survive a | .claude/skills/llm-evaluation-and-testing/SKILL.md | When workflow requires llm-evaluation-and-testing |
-| Llm Observability | The model is a dependency you do not control and cannot version-pin by default, | .claude/skills/llm-observability/SKILL.md | When workflow requires llm-observability |
-| Llm Safety And Guardrails | Treat every token that did not come from your own source-controlled code as | .claude/skills/llm-safety-and-guardrails/SKILL.md | When workflow requires llm-safety-and-guardrails |
-| Multiagent Orchestration | Run a genuinely-parallel multiagent implementation with detailed guidance - plan, gate on environment, spawn subagents concurrently, aggregate, and debug/retry | .claude/skills/multiagent-orchestration/SKILL.md | Load before planning ANY work with independently executable units - the request names parallel/multiagent/concurrent execution, asks to orchestrate or fan out agents, or decomposes into lanes that would otherwise run one at a time |
-| Prompt Engineering Practices | The recurring production report is "the model is inconsistent." Traced to its | .claude/skills/prompt-engineering-practices/SKILL.md | When workflow requires prompt-engineering-practices |
-| Rag System Design | The generator can only work with what it is handed. | .claude/skills/rag-system-design/SKILL.md | When workflow requires rag-system-design |
-| Technical Decision Making | The single most useful question before analysing anything is: *what does it cost | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
-| Vector Store Selection | Most teams reach for a vector database at a scale where a Postgres extension | .claude/skills/vector-store-selection/SKILL.md | When workflow requires vector-store-selection |
-| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
-| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
-| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
-| Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
-| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
-| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
-| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
+| Agent Tool Design | Design the tool surface an agent acts through so the model picks the right tool, recovers from its own mistakes, and terminates — without unbounded cost or duplicated side effects. | .claude/skills/agent-tool-design/SKILL.md | When workflow requires agent-tool-design |
+| Api Versioning Strategy | Evolve an API without breaking clients you do not control, and retire old shapes on a schedule instead of by surprise. | .claude/skills/api-versioning-strategy/SKILL.md | When workflow requires api-versioning-strategy |
+| Idempotency Patterns | Make operations safe to retry, so that repeating a request after a timeout, redelivery, or client retry produces the same result as running it once. | .claude/skills/idempotency-patterns/SKILL.md | When workflow requires idempotency-patterns |
+| Llm Application Architecture | Build an LLM feature that stays inside a latency and cost budget under real traffic, and degrades into something useful when the model is slow, rate-limited, or wrong. | .claude/skills/llm-application-architecture/SKILL.md | When workflow requires llm-application-architecture |
+| Llm Evaluation And Testing | Put a number on the quality of a non-deterministic system so a prompt change, a retrieval change, or a model upgrade can be accepted or rejected on evidence rather than on whether the last three outputs looked good. | .claude/skills/llm-evaluation-and-testing/SKILL.md | When workflow requires llm-evaluation-and-testing |
+| Llm Observability | Know what your LLM feature costs, how slow it is, and when its quality moved — on a system with no ground truth and a dependency whose behaviour can change without a deploy on your side. | .claude/skills/llm-observability/SKILL.md | When workflow requires llm-observability |
+| Llm Safety And Guardrails | Keep an LLM feature from being steered by content its authors never wrote — while refusing rarely enough that the feature is still worth shipping. | .claude/skills/llm-safety-and-guardrails/SKILL.md | When workflow requires llm-safety-and-guardrails |
+| Multiagent Orchestration | Run a genuinely-parallel multiagent implementation with detailed guidance - plan, gate on environment, spawn subagents concurrently, aggregate, and debug/retry. | .claude/skills/multiagent-orchestration/SKILL.md | Load before planning ANY work with independently executable units - the request names parallel/multiagent/concurrent execution, asks to orchestrate or fan out agents, or decomposes into lanes that would otherwise run one at a time |
+| Prompt Engineering Practices | Get reliable, parseable behavior out of a model in production — where the same prompt runs a million times against inputs nobody reviewed, and a 2% format failure rate is an incident. | .claude/skills/prompt-engineering-practices/SKILL.md | When workflow requires prompt-engineering-practices |
+| Rag System Design | Answer questions over a corpus the model was never trained on, with citations — without the two standard outcomes: confident answers built from irrelevant chunks, and correct answers the system failed to retrieve. | .claude/skills/rag-system-design/SKILL.md | When workflow requires rag-system-design |
+| Technical Decision Making | Spend analysis where it pays — heavily on decisions that are expensive to reverse, barely at all on the ones you can undo next sprint. | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
+| Vector Store Selection | Choose where embeddings live by starting from corpus size, filter requirements, and re-embedding cadence — not from the assumption that vectors need a vector database. | .claude/skills/vector-store-selection/SKILL.md | When workflow requires vector-store-selection |
+| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance. | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards. | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation. | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
+| Python Typing And Async | Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have. | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
+| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance. | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
+| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing. | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
+| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests. | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
 
 **Loading Instructions:**
 - Skills are loaded on-demand

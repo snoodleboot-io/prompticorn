@@ -1,8 +1,8 @@
 ---
 name: model-monitoring
-description: "The layers trade timeliness against definitiveness."
+description: "Detect a model degrading in production before the business notices — despite ground-truth labels arriving days or weeks after the prediction."
 ---
-<!-- prompticorn: unit=skill/model-monitoring/verbose layer=builtin version=0.0.0-dev.0 digest=3927cb69b5b737099b67fec8da7defc98b0c8c1f54247ad13fbc12c69e32349e -->
+<!-- prompticorn: unit=skill/model-monitoring/verbose layer=builtin version=0.0.0-dev.0 digest=1a7932992e56576334f37131da9c8d269b08d5579993b1b7fb001f243cfb2b6e -->
 
 # Model Monitoring (Verbose)
 

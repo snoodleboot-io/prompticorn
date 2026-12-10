@@ -1,12 +1,12 @@
 ---
 name: multiagent-orchestration
-description: Run a genuinely-parallel multiagent implementation with detailed guidance - plan, gate on environment, spawn subagents concurrently, aggregate, and debug/retry
+description: Run a genuinely-parallel multiagent implementation with detailed guidance - plan, gate on environment, spawn subagents concurrently, aggregate, and debug/retry.
 when_to_use: Load before planning ANY work with independently executable units - the request names parallel/multiagent/concurrent execution, asks to orchestrate or fan out agents, or decomposes into lanes that would otherwise run one at a time
 languages: [all]
 subagents: [all]
 tools_needed: [read, glob]
 ---
-<!-- prompticorn: unit=skill/multiagent-orchestration/verbose layer=builtin version=0.0.0-dev.0 digest=ebf7c0db42075041080e993b7e1153e9d4b4f675a504d047f4b595f73992e35a -->
+<!-- prompticorn: unit=skill/multiagent-orchestration/verbose layer=builtin version=0.0.0-dev.0 digest=a999349e0bd738b3c1ff974f0bfcf7d6c0e636d2c41c170eda10ced8b226e0f6 -->
 
 ## Instructions
 

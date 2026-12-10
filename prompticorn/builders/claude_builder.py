@@ -17,7 +17,7 @@ from prompticorn.builders.naming_utils import (
     subagent_to_file_name,
     workflow_to_file_name,
 )
-from prompticorn.builders.skill_emitter import extract_description
+from prompticorn.builders.skill_emitter import extract_description, other_variant_texts
 from prompticorn.builders.workflow_loader import WorkflowLoader
 from prompticorn.content.content_resolver import read_variant_unit
 from prompticorn.content.unit_kind import UnitKind
@@ -461,7 +461,11 @@ class ClaudeBuilder(Builder):
             # table says the same thing the file it points at says.
             purpose = (
                 frontmatter_field(source, "description")
-                or (extract_description(name, body) if body.strip() else None)
+                or (
+                    extract_description(name, body, other_variant_texts(name, variant))
+                    if body.strip()
+                    else None
+                )
                 or f"Capability for {name}"
             )
             skills.append(

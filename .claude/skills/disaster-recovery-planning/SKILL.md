@@ -1,8 +1,8 @@
 ---
 name: disaster-recovery-planning
-description: "Disaster recovery has exactly two quantitative inputs, and every architectural"
+description: "Define how much data loss and downtime the business can survive, then choose the cheapest recovery pattern that meets those numbers — and prove it works."
 ---
-<!-- prompticorn: unit=skill/disaster-recovery-planning/verbose layer=builtin version=0.0.0-dev.0 digest=6a429431c88d464ccccd3829bf7f50ff738578dc50f9d60bac1ba4cfbca1d4f3 -->
+<!-- prompticorn: unit=skill/disaster-recovery-planning/verbose layer=builtin version=0.0.0-dev.0 digest=20afb1cb771014b156997e29fd57a3c725219e6ed8c96271492cb88525a76e4e -->
 
 # Disaster Recovery Planning (Verbose)
 

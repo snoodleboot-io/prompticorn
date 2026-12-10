@@ -1,8 +1,8 @@
 ---
 name: autoscaling-strategies
-description: "Every autoscaling decision is driven by one of three trigger types, and mature"
+description: "Match capacity to demand automatically, on a signal that actually tracks load, without flapping or starving requests during the ramp."
 ---
-<!-- prompticorn: unit=skill/autoscaling-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=b0c382264dd283e3054baddf9042bc7b6f9b4bd8d39cb2992d854ff8f48ab780 -->
+<!-- prompticorn: unit=skill/autoscaling-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=6b5e6da8d4e0bc838da75d7668877172252da72ee2ead4838b37ae0179639fc7 -->
 
 # Autoscaling Strategies (Verbose)
 

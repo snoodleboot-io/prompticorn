@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/enforcement layer=builtin version=0.0.0-dev.0 digest=cc917301147bca1faa4ad9e791827e5716805e647e51cb92f0d6d8d6e3cc5634 -->
+<!-- prompticorn: unit=agent/enforcement layer=builtin version=0.0.0-dev.0 digest=e12c84f96876dd2d6f4492cf3de0f051bf3fb5b1f14db558f6648f4a925c1ebb -->
 # Enforcement
 
 **Purpose:** Reviews code against established coding standards and creates change requests  
@@ -31,16 +31,16 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
-| Code Review Practices | The single highest-leverage convention in code review is prefixing every comment | .claude/skills/code-review-practices/SKILL.md | When workflow requires code-review-practices |
-| Quality Assurance | "Quality" is unmanageable until it is a set of numbers with agreed definitions. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
-| Technical Debt Management | Debt that exists only in engineers' heads cannot be prioritised, funded, or | .claude/skills/technical-debt-management/SKILL.md | When workflow requires technical-debt-management |
-| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
-| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
-| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
-| Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
-| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
-| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
-| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
+| Code Review Practices | Review code so defects are caught early and the author is unblocked fast — the second half is what most teams get wrong. | .claude/skills/code-review-practices/SKILL.md | When workflow requires code-review-practices |
+| Quality Assurance | Make quality a measured property of the delivery system rather than an opinion held at the end of a sprint. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
+| Technical Debt Management | Treat debt as a portfolio with measurable carrying costs, so paydown competes for budget on evidence instead of on how strongly an engineer sighs about it. | .claude/skills/technical-debt-management/SKILL.md | When workflow requires technical-debt-management |
+| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance. | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards. | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation. | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
+| Python Typing And Async | Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have. | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
+| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance. | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
+| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing. | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
+| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests. | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
 
 **Loading Instructions:**
 - Skills are loaded on-demand

@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/atdd layer=builtin version=0.0.0-dev.0 digest=8cfb888e03d9ad301237caeea95bc4bfac8299f5175d03ec44d665549dc83955 -->
+<!-- prompticorn: unit=agent/atdd layer=builtin version=0.0.0-dev.0 digest=48662da1d17ae65b255eaf96bee71b6f43864f545f4b8b0f37c382a145d94813 -->
 # Atdd
 
 **Purpose:** Turn requirements into executable acceptance criteria before any implementation begins  
@@ -39,17 +39,17 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
-| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
-| Problem Decomposition | A stakeholder asks to make search faster. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
-| Quality Assurance | "Quality" is unmanageable until it is a set of numbers with agreed definitions. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
-| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
-| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
-| Test Data Strategies | These three are not interchangeable, and picking the wrong one is the root of a | .claude/skills/test-data-strategies/SKILL.md | When workflow requires test-data-strategies |
-| Testing Strategies | Three shapes get argued about as if one were correct. | .claude/skills/testing-strategies/SKILL.md | When workflow requires testing-strategies |
-| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
-| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
-| Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
-| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
+| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance. | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Problem Decomposition | Turn a vague request into a tree of sub-problems that are individually measurable, independently solvable, and small enough to finish. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
+| Quality Assurance | Make quality a measured property of the delivery system rather than an opinion held at the end of a sprint. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
+| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance. | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
+| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing. | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
+| Test Data Strategies | Produce test data that is deterministic, isolated per test, and states its intent in the test that uses it. | .claude/skills/test-data-strategies/SKILL.md | When workflow requires test-data-strategies |
+| Testing Strategies | Decide what to test at which level, so the suite catches real defects without becoming slow or brittle. | .claude/skills/testing-strategies/SKILL.md | When workflow requires testing-strategies |
+| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards. | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation. | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
+| Python Typing And Async | Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have. | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
+| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests. | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
 
 **Loading Instructions:**
 - Skills are loaded on-demand

@@ -1,8 +1,8 @@
 ---
 name: idempotency-patterns
-description: "**Pattern:**"
+description: "Make operations safe to retry, so that repeating a request after a timeout, redelivery, or client retry produces the same result as running it once."
 ---
-<!-- prompticorn: unit=skill/idempotency-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=c33f36dc31941ffdbf32514d1ee6d6ca69e3b8c22ef724073bcc34cad5524dad -->
+<!-- prompticorn: unit=skill/idempotency-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=367646611e12a9a9a322f16d2dbb64c80ba0c3c64aad415f7053923c7fec63c0 -->
 
 # Idempotency Patterns (Verbose)
 

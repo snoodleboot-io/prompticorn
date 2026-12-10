@@ -1,8 +1,8 @@
 ---
 name: serverless-architecture
-description: "Serverless is a billing-and-scaling model, not a badge of modernity."
+description: "Build systems from managed, event-driven, scale-to-zero compute (FaaS plus managed backing services) so you pay per use and manage no servers — and know the workload shapes where that is the wrong choice."
 ---
-<!-- prompticorn: unit=skill/serverless-architecture/verbose layer=builtin version=0.0.0-dev.0 digest=eb060b785f83e0470eae958935dce36c096ac2ced19fddd3aa71e8d0487d8bf1 -->
+<!-- prompticorn: unit=skill/serverless-architecture/verbose layer=builtin version=0.0.0-dev.0 digest=a079eb92fb7ca9986170d3026e5d02738470f7d5de6fcabcfc16b2e8e82d5d7b -->
 
 # Serverless Architecture (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: distributed-caching-design
-description: "The default, because it fails open: when the cache is unavailable, reads still"
+description: "Add a shared cache that actually reduces load and latency, without serving stale data or collapsing the origin the moment the cache misses."
 ---
-<!-- prompticorn: unit=skill/distributed-caching-design/verbose layer=builtin version=0.0.0-dev.0 digest=fc27dbb38004fefc935250c8914df89084a7d3a4b22ef946171ad7b55934a94d -->
+<!-- prompticorn: unit=skill/distributed-caching-design/verbose layer=builtin version=0.0.0-dev.0 digest=cf72d243cff13842cd00681896c5f8bc950b85e99b13889bfd3ed6d693df3535 -->
 
 # Distributed Caching Design (Verbose)
 

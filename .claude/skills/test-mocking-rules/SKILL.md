@@ -1,11 +1,11 @@
 ---
 name: test-mocking-rules
-description: Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests
+description: Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests.
 languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [test/unit, test/integration]
 tools_needed: []
 ---
-<!-- prompticorn: unit=skill/test-mocking-rules/verbose layer=builtin version=0.0.0-dev.0 digest=b734b75d0040edc12c130f400a43a4150850fc172c4cebcf776247e6af68b09e -->
+<!-- prompticorn: unit=skill/test-mocking-rules/verbose layer=builtin version=0.0.0-dev.0 digest=fab2223eb0fb86f5728a45fc76083f58ea2bf34a21efbdb0d86f93d8eebd6958 -->
 
 ## Test Mocking Rules
 

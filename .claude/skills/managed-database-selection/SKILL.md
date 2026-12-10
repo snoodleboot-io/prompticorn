@@ -1,8 +1,8 @@
 ---
 name: managed-database-selection
-description: "The most expensive database mistakes are made before a single row is written, by"
+description: "Choose a managed database by the access pattern the data will actually see — not by which engine is most familiar or most talked about."
 ---
-<!-- prompticorn: unit=skill/managed-database-selection/verbose layer=builtin version=0.0.0-dev.0 digest=443dc07a801c28a88da4ed48c3918ca43b62b09ed5c5a235b2d4d957ccc3be03 -->
+<!-- prompticorn: unit=skill/managed-database-selection/verbose layer=builtin version=0.0.0-dev.0 digest=726fb974da30ffecfc886b849291719fdb9a38454e3449fcf1d25be2d70b3d34 -->
 
 # Managed Database Selection (Verbose)
 

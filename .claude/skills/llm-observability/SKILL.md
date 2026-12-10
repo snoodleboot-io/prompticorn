@@ -1,8 +1,8 @@
 ---
 name: llm-observability
-description: "The model is a dependency you do not control and cannot version-pin by default,"
+description: "Know what your LLM feature costs, how slow it is, and when its quality moved — on a system with no ground truth and a dependency whose behaviour can change without a deploy on your side."
 ---
-<!-- prompticorn: unit=skill/llm-observability/verbose layer=builtin version=0.0.0-dev.0 digest=0f4f62a320374b92be118856d2ac64cc382b8b20adbe71d64670bd43b868579e -->
+<!-- prompticorn: unit=skill/llm-observability/verbose layer=builtin version=0.0.0-dev.0 digest=f4dbfaac2e502fd5302be1d0b34edf5e08fff20a98acce3886b39d2aec86003a -->
 
 # LLM Observability (Verbose)
 

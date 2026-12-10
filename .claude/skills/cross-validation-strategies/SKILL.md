@@ -1,8 +1,8 @@
 ---
 name: cross-validation-strategies
-description: "Cross-validation only estimates generalization if the split mimics the gap between"
+description: "Estimate how a model will perform on data it has not seen, without letting information from the validation fold leak into training."
 ---
-<!-- prompticorn: unit=skill/cross-validation-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=cd27b441d8906d807565768a90847755ac9f3bd55daddd0a4613b6022e80a1d1 -->
+<!-- prompticorn: unit=skill/cross-validation-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=7eaec5af5149c6d3dcfd13e339ce53494824da8190a2b531430ccac1c214b21e -->
 
 # Cross Validation Strategies (Verbose)
 

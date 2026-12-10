@@ -1,8 +1,8 @@
 ---
 name: mutation-testing
-description: "Line coverage answers \"did this line execute during the test run\"."
+description: "Test the tests: deliberately break the production code and check that some test notices."
 ---
-<!-- prompticorn: unit=skill/mutation-testing/verbose layer=builtin version=0.0.0-dev.0 digest=c909cc39e90c0e37168e38b9545ac3f42c0439c85b02a4abdbd353756f487b3f -->
+<!-- prompticorn: unit=skill/mutation-testing/verbose layer=builtin version=0.0.0-dev.0 digest=d30ac6b06dd9ba92a6980f2a3139863df247bf77f321383a42f16bab914bfad7 -->
 
 # Mutation Testing (Verbose)
 

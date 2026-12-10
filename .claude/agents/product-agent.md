@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=113bd5589b0a68a213b10a3eddb20f6fbe25552d512a02783590adacfb66c937 -->
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=307230961c859158b02d88c5cb0e0151483469d6893ba33ddca7cee2d734e07e -->
 # Product
 
 **Purpose:** Drive product strategy, requirements, roadmap planning, and metrics  
@@ -114,26 +114,26 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
-| Competitor Analysis | Ask a team to name their competitors and you get three funded startups they read | .claude/skills/competitor-analysis/SKILL.md | When workflow requires competitor-analysis |
-| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
-| Launch Readiness Checklist | The purpose of a readiness review is to produce a decision that could have gone | .claude/skills/launch-readiness-checklist/SKILL.md | When workflow requires launch-readiness-checklist |
-| Problem Decomposition | A stakeholder asks to make search faster. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
-| Product Analytics Setup | An analytics implementation degrades along a predictable path: it starts clean, | .claude/skills/product-analytics-setup/SKILL.md | When workflow requires product-analytics-setup |
-| Requirements Specification | A requirement earns the name only if someone could write a check that fails. | .claude/skills/requirements-specification/SKILL.md | When workflow requires requirements-specification |
-| Roadmap Prioritization | Prioritization arguments are usually capacity arguments in disguise. | .claude/skills/roadmap-prioritization/SKILL.md | When workflow requires roadmap-prioritization |
-| Stakeholder Communication | A stakeholder is anyone whose plans change based on what your team does. | .claude/skills/stakeholder-communication/SKILL.md | When workflow requires stakeholder-communication |
-| Success Metrics Definition | A metric is not a name and a number. | .claude/skills/success-metrics-definition/SKILL.md | When workflow requires success-metrics-definition |
-| Team Collaboration | Ownership models are usually inherited rather than chosen, and the inherited one | .claude/skills/team-collaboration/SKILL.md | When workflow requires team-collaboration |
-| Technical Communication | Before writing anything, answer three questions: who reads this, what do they | .claude/skills/technical-communication/SKILL.md | When workflow requires technical-communication |
-| User Needs Discovery | The name comes from a simple test — could you ask this question of your own | .claude/skills/user-needs-discovery/SKILL.md | When workflow requires user-needs-discovery |
-| User Testing Methods | Start from the question, in writing, before choosing anything. | .claude/skills/user-testing-methods/SKILL.md | When workflow requires user-testing-methods |
-| Ux Writing Guidelines | An error message has exactly one job: get the user unstuck. | .claude/skills/ux-writing-guidelines/SKILL.md | When workflow requires ux-writing-guidelines |
-| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
-| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
-| Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
-| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
-| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
-| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
+| Competitor Analysis | Work out where you can win rather than cataloguing what everyone else shipped — and remember that the thing beating you is usually a spreadsheet, not a rival. | .claude/skills/competitor-analysis/SKILL.md | When workflow requires competitor-analysis |
+| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance. | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Launch Readiness Checklist | Decide whether to ship using criteria agreed before anyone was emotionally invested, and keep the ability to undo the decision cheaply. | .claude/skills/launch-readiness-checklist/SKILL.md | When workflow requires launch-readiness-checklist |
+| Problem Decomposition | Turn a vague request into a tree of sub-problems that are individually measurable, independently solvable, and small enough to finish. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
+| Product Analytics Setup | Instrument a product so the numbers survive contact with a real question — consistent names, stable definitions, and a source of truth you can bill against. | .claude/skills/product-analytics-setup/SKILL.md | When workflow requires product-analytics-setup |
+| Requirements Specification | Write requirements a stranger could implement and a tester could falsify, so "done" is a fact rather than an argument in review. | .claude/skills/requirements-specification/SKILL.md | When workflow requires requirements-specification |
+| Roadmap Prioritization | Turn a list of things everyone wants into an ordered sequence you can defend, and make the cost of every "yes" visible as a specific "no". | .claude/skills/roadmap-prioritization/SKILL.md | When workflow requires roadmap-prioritization |
+| Stakeholder Communication | Keep the people who depend on your work informed on their terms — impact and dates, not mechanism — so they never have to ask, and never learn of a slip late. | .claude/skills/stakeholder-communication/SKILL.md | When workflow requires stakeholder-communication |
+| Success Metrics Definition | Define metrics precisely enough that two people computing them independently get the same number, and that moving one cannot quietly damage the business. | .claude/skills/success-metrics-definition/SKILL.md | When workflow requires success-metrics-definition |
+| Team Collaboration | The mechanics that let several engineers change one codebase without blocking, duplicating, or silently diverging from each other. | .claude/skills/team-collaboration/SKILL.md | When workflow requires team-collaboration |
+| Technical Communication | Write so a skimming reader gets the decision in the first two lines and the evidence only if they want it. | .claude/skills/technical-communication/SKILL.md | When workflow requires technical-communication |
+| User Needs Discovery | Find out what people actually struggle with by asking about their past, not their future — because everyone says yes to a hypothetical and almost nobody buys it. | .claude/skills/user-needs-discovery/SKILL.md | When workflow requires user-needs-discovery |
+| User Testing Methods | Pick the testing method that can actually answer your question, and size it correctly — most bad research is a good method aimed at the wrong question. | .claude/skills/user-testing-methods/SKILL.md | When workflow requires user-testing-methods |
+| Ux Writing Guidelines | Write interface copy that tells the user what happened and what to do next, in the fewest words that still leave no decision unexplained. | .claude/skills/ux-writing-guidelines/SKILL.md | When workflow requires ux-writing-guidelines |
+| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards. | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation. | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
+| Python Typing And Async | Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have. | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
+| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance. | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
+| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing. | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
+| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests. | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
 
 **Loading Instructions:**
 - Skills are loaded on-demand

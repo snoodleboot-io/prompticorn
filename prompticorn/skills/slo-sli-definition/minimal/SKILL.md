@@ -1,5 +1,9 @@
 # SLO/SLI Definition (Minimal)
 
+## Purpose
+Define service level objectives and the indicators that measure them, and use
+the resulting error budget to decide when reliability work takes priority.
+
 ## Key Terms
 
 **SLO (Service Level Objective):** Target (99.9% availability)  

@@ -1,8 +1,8 @@
 ---
 name: compliance-automation
-description: "The annual compliance scramble exists because controls are tested once, by"
+description: "Make controls prove themselves continuously — checked by code, evidenced by machines — instead of reconstructing a year of assurance in the four weeks before an audit."
 ---
-<!-- prompticorn: unit=skill/compliance-automation/verbose layer=builtin version=0.0.0-dev.0 digest=f1d36e505859965ba8fac00730fede708fdf5637bbb8753c1748dba7e2bc891b -->
+<!-- prompticorn: unit=skill/compliance-automation/verbose layer=builtin version=0.0.0-dev.0 digest=eb2531da511730cf4f21fdb22cae1da9eb83588755fe8a8cd8824d0a64dc40f1 -->
 
 # Compliance Automation (Verbose)
 

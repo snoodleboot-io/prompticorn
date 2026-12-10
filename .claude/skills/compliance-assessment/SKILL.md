@@ -1,8 +1,8 @@
 ---
 name: compliance-assessment
-description: "Scope is the first and most consequential decision in an assessment."
+description: "Measure honestly where your systems stand against a framework's control intent, so remediation is planned from evidence rather than discovered during an audit."
 ---
-<!-- prompticorn: unit=skill/compliance-assessment/verbose layer=builtin version=0.0.0-dev.0 digest=465a378f7dc661ac57ee38c21511bdfba930533d04e6c8ed835bfcd60fe9053c -->
+<!-- prompticorn: unit=skill/compliance-assessment/verbose layer=builtin version=0.0.0-dev.0 digest=0f6f6d8ad8ea6789f16768c8e96581cbaeed0d19f5717161215816e7f6278e9a -->
 
 # Compliance Assessment (Verbose)
 

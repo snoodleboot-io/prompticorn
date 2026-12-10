@@ -1,8 +1,8 @@
 ---
 name: data-validation-pipelines
-description: "A validation *boundary* is any point where data crosses from a system you do not"
+description: "Catch bad data at the point it enters your system, so downstream tables, dashboards, and models fail loudly instead of quietly producing wrong numbers."
 ---
-<!-- prompticorn: unit=skill/data-validation-pipelines/verbose layer=builtin version=0.0.0-dev.0 digest=cff06609a4a8aa078fca3091359dcd3f2f20afc4750cf19c7e085894ddc67e2f -->
+<!-- prompticorn: unit=skill/data-validation-pipelines/verbose layer=builtin version=0.0.0-dev.0 digest=0ba4abb4c51deb8c8220b265db36ae13e2fa45950bccc83373f642d072b4e319 -->
 
 # Data Validation Pipelines (Verbose)
 

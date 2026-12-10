@@ -1,8 +1,8 @@
 ---
 name: dimensional-modeling
-description: "**Structure:**"
+description: "Model analytical data as fact tables surrounded by dimension tables, so business questions become simple, fast joins over a star or snowflake schema."
 ---
-<!-- prompticorn: unit=skill/dimensional-modeling/verbose layer=builtin version=0.0.0-dev.0 digest=3e8f69f3196ca418fadf0e7c5e47f4a652c4c82aace8238abdd5926d92802fd5 -->
+<!-- prompticorn: unit=skill/dimensional-modeling/verbose layer=builtin version=0.0.0-dev.0 digest=0d2e429364e2c73df2b0320949711953ccc5656d9c9586310e9fcb3623bcbc5b -->
 
 # Dimensional Modeling (Verbose)
 

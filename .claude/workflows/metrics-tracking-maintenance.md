@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=1841f655b9e516b66aa43cb6a1609b9e1263b915712a0fae487acb10324e0681 -->
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=8a915ec9839939d8bac993f8493025f0a63efe3700d6415cdcf4fdd93e4af189 -->
 # Metrics & Monitoring Workflow
 name: "metrics-tracking-maintenance"
 
@@ -14,7 +14,7 @@ name: "metrics-tracking-maintenance"
 ### Weekly Metrics Collection (30 min)
 
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
+cd "$(git rev-parse --show-toplevel)"
 
 # Collect all metrics
 echo "=== Metrics for Week of $(date +%Y-%m-%d) ===" >> metrics-log.csv

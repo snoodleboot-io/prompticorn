@@ -1,8 +1,8 @@
 ---
 name: secure-code-review
-description: "Every review starts the same way: enumerate the sources of attacker-controlled"
+description: "Read code as an attacker would, at the line level, and find the flaws scanners structurally cannot see — missing authorization, broken business logic, misused crypto."
 ---
-<!-- prompticorn: unit=skill/secure-code-review/verbose layer=builtin version=0.0.0-dev.0 digest=2a0209859ae10307bd90a5ae8554277bc789e7d34a0ed3997b30e70d97ceb1ac -->
+<!-- prompticorn: unit=skill/secure-code-review/verbose layer=builtin version=0.0.0-dev.0 digest=5de0dee917f65fd1eec660bc8a6b2d49ec232ed3470e838b3e0aa7582ccf57e6 -->
 
 # Secure Code Review (Verbose)
 

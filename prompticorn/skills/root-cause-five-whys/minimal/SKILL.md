@@ -1,5 +1,9 @@
 # Root Cause Analysis: Five Whys (Minimal)
 
+## Purpose
+Trace an incident from its surface symptom to a fixable root cause by repeatedly
+asking why, and separate that cause from the factors that merely contributed.
+
 ## Process
 
 Start with surface symptom, ask "Why?" 5 times:

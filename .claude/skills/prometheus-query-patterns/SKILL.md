@@ -1,8 +1,8 @@
 ---
 name: prometheus-query-patterns
-description: "rate(http_requests_total[5m])"
+description: "Write PromQL for the core service signals (request rate, error rate, latency percentiles, and availability) and turn them into alerts."
 ---
-<!-- prompticorn: unit=skill/prometheus-query-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=39f3c6401e9b7fe044f710bff83fd3fca956150893d015137c73e5c916a333c3 -->
+<!-- prompticorn: unit=skill/prometheus-query-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=d428df9bd58acc11c6960b0e1a2302ade6a15b0faea4239721afebd6d64efd55 -->
 
 # Prometheus Query Patterns (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: root-cause-five-whys
-description: "1."
+description: "Trace an incident from its surface symptom to a fixable root cause by repeatedly asking why, and separate that cause from the factors that merely contributed."
 ---
-<!-- prompticorn: unit=skill/root-cause-five-whys/verbose layer=builtin version=0.0.0-dev.0 digest=b63a7d09797d10f64ef572bae2b1a346f8deea1be40407a9f42aca668dcbdc4f -->
+<!-- prompticorn: unit=skill/root-cause-five-whys/verbose layer=builtin version=0.0.0-dev.0 digest=513c39136d95c807224f4f72d87a4d3fd81eaceab911c85c28be39474f055699 -->
 
 # Root Cause Analysis: Five Whys (Verbose)
 

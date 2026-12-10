@@ -10,37 +10,42 @@ name: "coverage-improvement-maintenance"
 
 ## Quick Reference
 
-### Weekly Coverage Check (20 min)
+Every step is phrased in terms of the project's own **test runner** and
+**coverage tool**. Run them from the repository root:
 
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
-
-# Generate coverage report
-pytest --cov=prompticorn --cov-report=html --cov-report=term -q
-
-# View results
-open htmlcov/index.html  # or browse to it
-
-# Check per-module breakdown
-cat .coverage
-
-# Identify lowest coverage modules
-pytest --cov=prompticorn --cov-report=term-missing -q | grep -E "^prompticorn.*[0-9]{1,2}%"
+cd "$(git rev-parse --show-toplevel)"
 ```
+
+| Ecosystem | Coverage report with missing lines | HTML report location |
+|-----------|------------------------------------|----------------------|
+| Python (pytest-cov) | `pytest --cov=<package> --cov-report=term-missing --cov-report=html` | `htmlcov/index.html` |
+| JavaScript/TypeScript (Jest) | `jest --coverage` | `coverage/lcov-report/index.html` |
+| JavaScript/TypeScript (Vitest) | `vitest run --coverage` | `coverage/index.html` |
+| Go | `go test -coverprofile=coverage.out ./... && go tool cover -func=coverage.out` | `go tool cover -html=coverage.out` |
+| Rust | `cargo llvm-cov --html` (or `cargo tarpaulin --out Html`) | `target/llvm-cov/html/index.html` |
+| Java (JaCoCo) | `mvn test jacoco:report` | `target/site/jacoco/index.html` |
+| .NET (coverlet) | `dotnet test --collect:"XPlat Code Coverage"` + `reportgenerator` | the `reportgenerator` target directory |
+
+### Weekly Coverage Check (20 min)
+1. Generate the coverage report, including per-file missing lines.
+2. Open the HTML report to see uncovered lines and branches in context.
+3. Sort modules by coverage and note the lowest ones.
 
 ---
 
-## Current Coverage Status
+## Record the Baseline
 
-**Overall:** 64.3% (2,001 / 5,606 lines)
-**Target:** 85%+ overall, 90% per-class minimum
+Before improving coverage, write down where it stands so progress is measurable:
+
+```markdown
+**Overall:** X% (covered lines / total lines)
+**Target:** [team target, e.g. 85% overall, 90% for critical modules]
 
 **Lowest Coverage (Priority 1):**
-- `prompticorn/ui/_selector.py` - 32% (138 lines)
-- `prompticorn/ui/input/windows.py` - 25% (62 lines)
-- `prompticorn/ui/input/unix.py` - 20% (66 lines)
-- `prompticorn/ui/pipeline/orchestrator.py` - 24% (41 lines)
-- `prompticorn/registry.py` - 53% (117 lines)
+- `path/to/module_a` - X% (N lines)
+- `path/to/module_b` - X% (N lines)
+```
 
 ---
 
@@ -51,7 +56,7 @@ pytest --cov=prompticorn --cov-report=term-missing -q | grep -E "^prompticorn.*[
 # Coverage Report - Week of YYYY-MM-DD
 
 ## Overall Metrics
-- Overall coverage: X% (target: 85%+)
+- Overall coverage: X% (target: Y%)
 - Trend: [Up/Down/Stable]
 - New coverage added: X%
 
@@ -69,9 +74,9 @@ pytest --cov=prompticorn --cov-report=term-missing -q | grep -E "^prompticorn.*[
 - X edge case tests
 
 ## Coverage Targets Met
-- [ ] 90% for core modules (critical paths)
-- [ ] 80% for most modules
-- [ ] 85% overall minimum
+- [ ] Target for core modules (critical paths)
+- [ ] Target for most modules
+- [ ] Overall minimum
 
 ## Blockers
 [Any issues preventing coverage increase]
@@ -83,19 +88,13 @@ pytest --cov=prompticorn --cov-report=term-missing -q | grep -E "^prompticorn.*[
 
 ### Phase 1: Analyze Gaps (1 hour)
 
-```bash
-# Generate detailed HTML report
-pytest --cov=prompticorn --cov-report=html -q
-
-# Open in browser and identify:
-# 1. Untested functions
-# 2. Untested error paths
-# 3. Edge cases not covered
-# 4. Integration gaps
-
-# Export for analysis
-pytest --cov=prompticorn --cov-report=term-missing -q > coverage-analysis.txt
-```
+1. Generate the detailed HTML report with the coverage tool.
+2. Export the per-file missing-lines report to a file for analysis.
+3. In the HTML report, identify:
+   - Untested functions
+   - Untested error paths
+   - Edge cases not covered
+   - Integration gaps
 
 **What to look for:**
 - Missing tests for error conditions
@@ -116,7 +115,7 @@ For each low-coverage module:
 ```
 Module: [name]
 Current coverage: X%
-Target: 90%
+Target: Y%
 Gap: X lines to cover
 
 Functions needing tests:
@@ -130,27 +129,14 @@ Priority: [P0/P1/P2]
 
 ### Phase 3: Implement Tests (1.5 hours + ongoing)
 
-See TEST_CONVENTIONS.md for test structure.
-
-```bash
-# Create test file
-touch tests/unit/[module]/test_[file].py
-
-# Follow test class structure
-class Test[ClassName]:
-    def test_[method]_[scenario](self):
-        # Arrange, Act, Assert
-        pass
-```
+Follow the project's test conventions: its test directory layout, file naming
+(`test_*.py`, `*.test.ts`, `*_test.go`, ...), and Arrange-Act-Assert structure.
+One test per behaviour, named for the scenario it covers.
 
 ### Phase 4: Verify (30 min)
 
-```bash
-# Run tests with coverage
-pytest tests/unit/[module]/test_[file].py --cov=prompticorn.[module] --cov-report=term-missing
-
-# Should see no uncovered lines
-```
+Run only the new tests with coverage scoped to the module under test, and
+confirm the lines you targeted are no longer reported as missing.
 
 ---
 
@@ -158,11 +144,9 @@ pytest tests/unit/[module]/test_[file].py --cov=prompticorn.[module] --cov-repor
 
 | Month | Target | Actual | Status | Focus Area |
 |-------|--------|--------|--------|-----------|
-| April | 60% | 64.3% | ✅ | Critical files baseline |
-| May | 70% | - | 🔄 | UI components (32-62%) |
-| June | 80% | - | 🔄 | Integration tests |
-| July | 85% | - | 🔄 | Edge cases & error paths |
-| Aug | 90% | - | 🔄 | Per-class compliance |
+| Month 1 | baseline + 5% | - | | Critical files |
+| Month 2 | baseline + 10% | - | | Lowest-coverage modules |
+| Month 3 | team target | - | | Integration tests, error paths |
 
 ---
 
@@ -180,95 +164,59 @@ pytest tests/unit/[module]/test_[file].py --cov=prompticorn.[module] --cov-repor
 - YES: P0 priority, block releases
 - NO: Normal maintenance
 
-**Coverage below 80% overall?**
+**Coverage below the team target overall?**
 - YES: Make test expansion a priority
 - NO: Maintain current pace
 
 ---
 
-## Tools & Commands
-
-### pytest-cov
-```bash
-# Full report (HTML)
-pytest --cov=prompticorn --cov-report=html
-
-# Terminal with missing lines
-pytest --cov=prompticorn --cov-report=term-missing
-
-# JSON for processing
-pytest --cov=prompticorn --cov-report=json
-```
-
-### Coverage.py (underlying tool)
-```bash
-# Erase previous coverage data
-coverage erase
-
-# Run and collect coverage
-coverage run -m pytest
-
-# Report
-coverage report
-
-# HTML report
-coverage html
-open htmlcov/index.html
-```
+## Tools
 
 ### Mutation Testing (verify test quality)
-```bash
-pip install mutmut
 
-# Run mutation tests
-mutmut run --tests-dir tests
+Coverage shows a line ran, not that a test would catch it breaking. Mutation
+testing checks the latter.
 
-# See results
-mutmut results
-```
+| Ecosystem | Tool |
+|-----------|------|
+| Python | `mutmut`, `cosmic-ray` |
+| JavaScript/TypeScript | Stryker (`npx stryker run`) |
+| Java | PIT (`mvn org.pitest:pitest-maven:mutationCoverage`) |
+| Rust | `cargo mutants` |
+| Go | `go-mutesting` |
+| .NET | Stryker.NET (`dotnet stryker`) |
 
 ---
 
 ## Setting Coverage Thresholds
 
-In `pyproject.toml`:
-```toml
-[tool.coverage.run]
-source = ["prompticorn"]
-branch = true
+Enforce the minimum in configuration so CI fails when coverage regresses:
 
-[tool.coverage.report]
-# Minimum coverage percentages
-fail_under = 85  # Overall minimum
-exclude_lines = [
-    "pragma: no cover",
-    "raise NotImplementedError",
-    "if __name__ == .__main__.:",
-]
+| Ecosystem | Where the threshold lives |
+|-----------|---------------------------|
+| Python (coverage.py) | `[tool.coverage.report] fail_under = 85` in `pyproject.toml` |
+| Jest | `coverageThreshold: { global: { lines: 85, branches: 80 } }` in `jest.config` |
+| Vitest | `test.coverage.thresholds` in `vitest.config` |
+| Java (JaCoCo) | a `check` execution with `<minimum>` rules in `pom.xml` |
+| Go | a CI step comparing `go tool cover -func` total against the target |
 
-[tool.coverage.html]
-directory = "htmlcov"
-```
+Exclude only code that genuinely cannot be tested (platform guards, abstract
+stubs), and keep the exclusion list short and commented.
 
 ---
 
 ## Coverage Improvement Action Plan
 
-**Week 1: Critical Files (5 days)**
-- `_selector.py` (32% → 90%)
-- `windows.py` (25% → 90%)
-- `unix.py` (20% → 90%)
-- `orchestrator.py` (24% → 90%)
+**Week 1: Critical Files**
+- The lowest-coverage modules on the critical path, raised to the target
 
-**Week 2: Important Modules (5 days)**
-- `registry.py` (53% → 90%)
-- Other medium-priority modules
+**Week 2: Important Modules**
+- Remaining modules below target, ordered by risk
 
-**Week 3: Integration & Edge Cases (5 days)**
+**Week 3: Integration & Edge Cases**
 - Add integration tests
 - Edge case coverage
 - Error path coverage
-- Final verification
+- Final verification against the baseline
 
-**Result:** Overall coverage 64.3% → 85%+
-
+**Result:** Overall coverage from baseline to the team target.

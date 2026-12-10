@@ -10,7 +10,11 @@ Reference: PRO-160
 
 import pytest
 
-from prompticorn.builders.claude_md import NO_PERSONA_LABEL, generate_claude_md
+from prompticorn.builders.claude_md import (
+    NO_PERSONA_LABEL,
+    UNIVERSAL_ONLY_LABEL,
+    generate_claude_md,
+)
 from prompticorn.personas.registry import DeprecatedPersonaWarning
 from prompticorn.prompt_builder import _describe_personas
 
@@ -19,13 +23,53 @@ from prompticorn.prompt_builder import _describe_personas
 def test_no_selection_does_not_claim_a_persona(config):
     """With nothing selected the honest header is 'none', not a real persona."""
     label = _describe_personas(config)
-    assert label == NO_PERSONA_LABEL
+    assert label in (NO_PERSONA_LABEL, UNIVERSAL_ONLY_LABEL)
     assert "Software Engineer" not in label
+
+
+def test_filtering_off_is_labelled_all_agents():
+    """`active_personas: null` disables filtering, so every agent is built."""
+    assert _describe_personas({"active_personas": None}) == NO_PERSONA_LABEL
+
+
+@pytest.mark.parametrize("config", [None, {}, {"active_personas": []}])
+def test_empty_selection_is_labelled_universal_only(config):
+    """An empty selection filters down to the universal agents. The header used
+    to say "all agents" here, for a build that emitted five. (PRO-190)
+    """
+    label = _describe_personas(config)
+    assert label == UNIVERSAL_ONLY_LABEL
+    assert "all agents" not in label
+
+
+@pytest.mark.parametrize(
+    ("active_personas", "label"),
+    [(None, NO_PERSONA_LABEL), ([], UNIVERSAL_ONLY_LABEL)],
+)
+def test_label_matches_the_agents_a_build_emits(tmp_path, active_personas, label):
+    """The header and the build must agree on what "no persona" means."""
+    from prompticorn.personas import PersonaRegistry
+    from prompticorn.prompt_builder import PromptBuilder
+
+    PromptBuilder("claude").build(
+        tmp_path, {"variant": "minimal", "active_personas": active_personas}, dry_run=False
+    )
+    claude_md = (tmp_path / "CLAUDE.md").read_text(encoding="utf-8")
+    emitted = {
+        p.stem.removesuffix("-agent") for p in (tmp_path / ".claude" / "agents").glob("*.md")
+    }
+    universal = set(PersonaRegistry.from_resolver().get_universal_agents())
+
+    assert f"**Persona:** {label}" in claude_md
+    if label == UNIVERSAL_ONLY_LABEL:
+        assert emitted == universal
+    else:
+        assert emitted > universal
 
 
 def test_reads_active_personas_not_the_singular_key():
     """The exact bug: a `persona` key is not what the CLI writes."""
-    assert _describe_personas({"persona": "qa_tester"}) == NO_PERSONA_LABEL
+    assert _describe_personas({"persona": "qa_tester"}) == UNIVERSAL_ONLY_LABEL
     assert _describe_personas({"active_personas": ["qa_tester"]}) == "QA / Tester"
 
 
@@ -66,3 +110,32 @@ def test_a_deprecated_alias_renders_as_the_persona_it_resolves_to():
         label = _describe_personas({"active_personas": ["software_engineer"]})
 
     assert label == "Fullstack Software Engineer"
+
+
+@pytest.mark.parametrize(
+    "selection",
+    [
+        ["software_engineer", "fullstack_software_engineer"],
+        ["fullstack_software_engineer", "software_engineer"],
+        ["software_engineer", "software_engineer"],
+    ],
+)
+def test_an_alias_and_its_target_are_named_once(selection):
+    """Both spellings resolve to one persona, so the header names it once. (PRO-191)"""
+    with pytest.warns(DeprecatedPersonaWarning):
+        label = _describe_personas({"active_personas": selection})
+
+    assert label == "Fullstack Software Engineer"
+
+
+def test_deduplication_keeps_first_seen_order():
+    selection = ["qa_tester", "software_engineer", "fullstack_software_engineer"]
+    with pytest.warns(DeprecatedPersonaWarning):
+        label = _describe_personas({"active_personas": selection})
+
+    assert label == "QA / Tester, Fullstack Software Engineer"
+
+
+def test_fallback_ids_are_deduplicated_too():
+    """The registry-failure fallback renders raw ids; those collapse as well."""
+    assert _describe_personas({"active_personas": ["nope", "nope"]}) == "nope"

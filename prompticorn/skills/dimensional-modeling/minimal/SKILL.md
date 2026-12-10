@@ -1,5 +1,9 @@
 # Dimensional Modeling (Minimal)
 
+## Purpose
+Model analytical data as fact tables surrounded by dimension tables, so business
+questions become simple, fast joins over a star or snowflake schema.
+
 ## Core Concepts
 
 ### Star Schema

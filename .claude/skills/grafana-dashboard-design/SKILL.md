@@ -1,8 +1,8 @@
 ---
 name: grafana-dashboard-design
-description: "**Level 1: Executive Dashboard**"
+description: "Lay out Grafana dashboards so service health is visible at a glance and the detail needed to diagnose a problem is one scroll away."
 ---
-<!-- prompticorn: unit=skill/grafana-dashboard-design/verbose layer=builtin version=0.0.0-dev.0 digest=6c1a45b9ead2ca84ece7dea1498085985d33e43f7e6529c0276ce5f990918fab -->
+<!-- prompticorn: unit=skill/grafana-dashboard-design/verbose layer=builtin version=0.0.0-dev.0 digest=6a1723238237a74e7dd722c9e74d73283f3e15d55a07b562bfc0f47b24898ab7 -->
 
 # Grafana Dashboard Design (Verbose)
 

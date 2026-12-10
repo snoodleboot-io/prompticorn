@@ -1,6 +1,6 @@
 ---
 name: post-implementation-checklist
-description: Comprehensive checklist for documenting follow-up work and testing needs after implementation
+description: Comprehensive checklist for documenting follow-up work and testing needs after implementation.
 languages: [all]
 subagents: [code/feature, code/refactor, architect/data-model]
 tools_needed: []

@@ -1,8 +1,8 @@
 ---
 name: kubernetes-resource-management
-description: "Two numbers with two different audiences."
+description: "Size, cap, and scale workloads so pods get the CPU and memory they need without starving the node."
 ---
-<!-- prompticorn: unit=skill/kubernetes-resource-management/verbose layer=builtin version=0.0.0-dev.0 digest=07d22ef790dcd248421fcdf897ed2a34e05b1e96101c07fbd8bf9743eca976ef -->
+<!-- prompticorn: unit=skill/kubernetes-resource-management/verbose layer=builtin version=0.0.0-dev.0 digest=769b2e56d4d6d395d397dfbdda6e257b0c801eedde30ae534a0cbd82ddc25ac0 -->
 
 # Kubernetes Resource Management (Verbose)
 

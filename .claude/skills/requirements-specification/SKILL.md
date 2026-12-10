@@ -1,8 +1,8 @@
 ---
 name: requirements-specification
-description: "A requirement earns the name only if someone could write a check that fails."
+description: "Write requirements a stranger could implement and a tester could falsify, so \"done\" is a fact rather than an argument in review."
 ---
-<!-- prompticorn: unit=skill/requirements-specification/verbose layer=builtin version=0.0.0-dev.0 digest=c06bd6c023b670342e28619b76e85c2d732e922b76576769b7b36ad92f954af2 -->
+<!-- prompticorn: unit=skill/requirements-specification/verbose layer=builtin version=0.0.0-dev.0 digest=3d01b60007e5267e8da3951d83ea6c436b62dee5806c411fb34314fcef6ce321 -->
 
 # Requirements Specification (Verbose)
 

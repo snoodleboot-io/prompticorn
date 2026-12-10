@@ -1,8 +1,8 @@
 ---
 name: python-typing-and-async
-description: "Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython"
+description: "Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have."
 ---
-<!-- prompticorn: unit=skill/python-typing-and-async/verbose layer=builtin version=0.0.0-dev.0 digest=b81f8fa81a75bcd382a3361f61f8802a1cbfbe33efdbbad5efc7a60349f6ac24 -->
+<!-- prompticorn: unit=skill/python-typing-and-async/verbose layer=builtin version=0.0.0-dev.0 digest=5b91327cb8ca2a0e436c91bbeeee518a753114113db165653b9a3391bbd92dd6 -->
 
 # Python Typing And Async (Verbose)
 

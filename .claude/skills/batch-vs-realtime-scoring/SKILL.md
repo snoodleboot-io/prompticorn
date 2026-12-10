@@ -1,8 +1,8 @@
 ---
 name: batch-vs-realtime-scoring
-description: "The choice is not about scale or sophistication."
+description: "Choose between precomputing predictions on a schedule and computing them per request — a decision driven by how fresh the *inputs* must be, not by how modern the architecture looks."
 ---
-<!-- prompticorn: unit=skill/batch-vs-realtime-scoring/verbose layer=builtin version=0.0.0-dev.0 digest=09f8360cd62f2ee93159fb91a2c37ac13d0e28e7b4b5f5d9d8d01e693eb555c9 -->
+<!-- prompticorn: unit=skill/batch-vs-realtime-scoring/verbose layer=builtin version=0.0.0-dev.0 digest=e986312cd3d3cbc9b0ed1ff26a8fdc99477bbca884281ce8f15c8ae4cf47161d -->
 
 # Batch vs Realtime Scoring (Verbose)
 

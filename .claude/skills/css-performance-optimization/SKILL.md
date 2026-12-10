@@ -1,8 +1,8 @@
 ---
 name: css-performance-optimization
-description: "Every visual change enters the pipeline at one of four stages, and the stage"
+description: "Keep style and layout work off the main thread so scrolling and animation hold 60fps, and stop CSS from blocking first paint."
 ---
-<!-- prompticorn: unit=skill/css-performance-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=33517e174c500d7b2180dc87310279d6294387e4512c4ea0c1a7155c6ce79987 -->
+<!-- prompticorn: unit=skill/css-performance-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=b9662534e9c341760a1427cd01997735edbb7ffe1899c9b5cd42e796645e0c0d -->
 
 # CSS Performance Optimization (Verbose)
 

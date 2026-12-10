@@ -1,5 +1,9 @@
 # Data Partitioning (Minimal)
 
+## Purpose
+Split large tables by time, range, or list so queries prune to the partitions
+they need and old data can be archived cheaply.
+
 ## Key Strategies
 
 ### Time-Based Partition

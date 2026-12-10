@@ -1,8 +1,8 @@
 ---
 name: user-testing-methods
-description: "Start from the question, in writing, before choosing anything."
+description: "Pick the testing method that can actually answer your question, and size it correctly — most bad research is a good method aimed at the wrong question."
 ---
-<!-- prompticorn: unit=skill/user-testing-methods/verbose layer=builtin version=0.0.0-dev.0 digest=ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d -->
+<!-- prompticorn: unit=skill/user-testing-methods/verbose layer=builtin version=0.0.0-dev.0 digest=23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184 -->
 
 # User Testing Methods (Verbose)
 

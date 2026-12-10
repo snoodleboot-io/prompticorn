@@ -1,8 +1,8 @@
 ---
 name: vector-store-selection
-description: "Most teams reach for a vector database at a scale where a Postgres extension"
+description: "Choose where embeddings live by starting from corpus size, filter requirements, and re-embedding cadence — not from the assumption that vectors need a vector database."
 ---
-<!-- prompticorn: unit=skill/vector-store-selection/verbose layer=builtin version=0.0.0-dev.0 digest=01c37927f10ff3837d41dc656cb6cb2d5fa833d9ea85c7b5cf14539be3cf4977 -->
+<!-- prompticorn: unit=skill/vector-store-selection/verbose layer=builtin version=0.0.0-dev.0 digest=b7962efdeb94cf80fa727ba3ab4cfe7241752e95372931ad630e250c46f2ac4f -->
 
 # Vector Store Selection (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: key-management
-description: "The central pattern."
+description: "Manage the lifecycle of encryption keys — generation, storage, rotation, revocation — so that a key compromise is survivable and rotation does not require re-encrypting the world."
 ---
-<!-- prompticorn: unit=skill/key-management/verbose layer=builtin version=0.0.0-dev.0 digest=b686eb75d93580a9f473fb87dc5fba873549bae68737031211189bb902272356 -->
+<!-- prompticorn: unit=skill/key-management/verbose layer=builtin version=0.0.0-dev.0 digest=0b5311937acdaa3dfcc03148912e87e78479a13181efeea5b4e043856882c917 -->
 
 # Key Management (Verbose)
 

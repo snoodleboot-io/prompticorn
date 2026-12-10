@@ -1,8 +1,8 @@
 ---
 name: mlops-pipeline-design
-description: "Software CI assumes a git sha plus a lockfile determines the build."
+description: "Design the automated path from raw data to a registered, deployable model — reproducibly, so any past model can be rebuilt from what you recorded."
 ---
-<!-- prompticorn: unit=skill/mlops-pipeline-design/verbose layer=builtin version=0.0.0-dev.0 digest=963fd67f336fd6535e3e795989aecaa136841d7561cd7bbe6cadbe5a6d202ff0 -->
+<!-- prompticorn: unit=skill/mlops-pipeline-design/verbose layer=builtin version=0.0.0-dev.0 digest=53cdb344d18110dfcef62e643cf6fa954dc9d989a8344bcf1d91c55cbb304eca -->
 
 # MLOps Pipeline Design (Verbose)
 

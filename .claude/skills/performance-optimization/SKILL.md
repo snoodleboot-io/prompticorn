@@ -1,8 +1,8 @@
 ---
 name: performance-optimization
-description: "The instruction to profile before optimizing survives because intuition about"
+description: "Make a system measurably faster by finding where the time actually goes, rather than where you assume it goes."
 ---
-<!-- prompticorn: unit=skill/performance-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=59085e58322935f3255173b21a256ff7372d3646284bfb7324064639405c802a -->
+<!-- prompticorn: unit=skill/performance-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=46a18304c6d568ebaf4606ddc50c94bb47c483d532989dd8cbd342d8d56e2c9f -->
 
 # Performance Optimization (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: user-needs-discovery
-description: "The name comes from a simple test — could you ask this question of your own"
+description: "Find out what people actually struggle with by asking about their past, not their future — because everyone says yes to a hypothetical and almost nobody buys it."
 ---
-<!-- prompticorn: unit=skill/user-needs-discovery/verbose layer=builtin version=0.0.0-dev.0 digest=5ca2076d82f08a311eb0d534b6845b27420373be936e03cac01ba4b70a475208 -->
+<!-- prompticorn: unit=skill/user-needs-discovery/verbose layer=builtin version=0.0.0-dev.0 digest=83caf6b0f868ad9ebbd378ab5e4ce81c5165455d168928c33937d5fab403c9ea -->
 
 # User Needs Discovery (Verbose)
 

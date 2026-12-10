@@ -1,8 +1,8 @@
 ---
 name: edge-and-cdn-delivery
-description: "A CDN is a cache that obeys your origin's instructions."
+description: "Serve content from the edge so it is fast and cheap — which depends entirely on getting cache headers, keys, and invalidation right, not on merely turning a CDN on."
 ---
-<!-- prompticorn: unit=skill/edge-and-cdn-delivery/verbose layer=builtin version=0.0.0-dev.0 digest=3db1c538a6a8d172c073ec8fe49b0b8f24a0750e3c1e4729eb6d44a8229f3a38 -->
+<!-- prompticorn: unit=skill/edge-and-cdn-delivery/verbose layer=builtin version=0.0.0-dev.0 digest=80bdf5e90a47e11545eaee30badf1ca4cbf2e6b48699becf54ca09c9a036d6ee -->
 
 # Edge And CDN Delivery (Verbose)
 

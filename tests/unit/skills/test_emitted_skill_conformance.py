@@ -160,6 +160,110 @@ class TestDescriptionExtractionMutationCoverage:
         assert self._desc("s", body) == "Kept"
 
     def test_fallback_skips_code_fence_lines(self):
-        # No Purpose; a fence precedes the first real prose line, which must win.
-        body = "# H\n\n```\n\nActual prose wins.\n"
+        # No Purpose; a fenced block precedes the first real prose line, which
+        # must win. The code *inside* the fence is skipped too, not just the
+        # fence markers — a description of "CREATE TABLE events (" is no use.
+        body = "# H\n\n```\nCREATE TABLE events (\n```\n\nActual prose wins.\n"
         assert self._desc("s", body) == "Actual prose wins."
+
+
+def _emitted_description(skills_dir, skill: str, variant: str) -> str:
+    """The description a skill's ``variant`` emits with, as a real build does."""
+    import yaml
+
+    other = "verbose" if variant == "minimal" else "minimal"
+    content = (skills_dir / skill / variant / "SKILL.md").read_text(encoding="utf-8")
+    alternate = (skills_dir / skill / other / "SKILL.md").read_text(encoding="utf-8")
+    emitted = ensure_frontmatter(skill, content, [alternate])
+    end = emitted.find("\n---", 3)
+    return str(yaml.safe_load(emitted[3:end])["description"])
+
+
+@pytest.mark.unit
+class TestDescriptionsAreCompleteSentences:
+    """A skill's description is a whole sentence, never a fragment (PRO-171).
+
+    Verbose bodies carry no Purpose section and their prose is hard-wrapped, so
+    the old fallback took the first *physical* line: 48 of 70 verbose skills
+    shipped a description cut off mid-sentence ("An ADR records one decision at
+    the moment it is made, with the information that") or a bare bold label
+    ("**Pattern:**").
+    """
+
+    def _desc(self, body, alternates=()):
+        from prompticorn.builders.skill_emitter import extract_description
+
+        return extract_description("s", body, alternates)
+
+    def test_hard_wrapped_paragraph_is_joined_before_taking_a_sentence(self):
+        body = "# T\n\n## Core\n\nAn ADR records one decision at the moment it is made, with\nthe information that was available. More.\n"
+        assert self._desc(body) == (
+            "An ADR records one decision at the moment it is made, with the information "
+            "that was available."
+        )
+
+    def test_bold_labels_and_code_introductions_are_skipped(self):
+        body = (
+            "# T\n\n**Monthly Partitions:**\n```sql\nSELECT 1;\n```\n\n"
+            "**SLO:** What we promise (99.9%)\n\n"
+            "Always start with EXPLAIN ANALYZE:\n```sql\nEXPLAIN SELECT 1;\n```\n\n"
+            "- a list item.\n1. a numbered item.\n\n"
+            "Partitioning keeps queries fast.\n"
+        )
+        assert self._desc(body) == "Partitioning keeps queries fast."
+
+    def test_alternate_purpose_beats_own_prose(self):
+        verbose = "# T (Verbose)\n\nAn opening remark about one sub-topic.\n"
+        minimal = "# T (Minimal)\n\n## Purpose\nWhat the whole skill is for.\n"
+        assert self._desc(verbose, [minimal]) == "What the whole skill is for."
+
+    def test_own_purpose_beats_alternate_purpose(self):
+        own = "## Purpose\nMine.\n"
+        other = "## Purpose\nTheirs.\n"
+        assert self._desc(own, [other]) == "Mine."
+
+    def test_incomplete_purpose_falls_through_to_a_complete_alternate(self):
+        own = "## Purpose\nCut off before the\n"
+        other = "## Purpose\nA whole sentence.\n"
+        assert self._desc(own, [other]) == "A whole sentence."
+
+    def test_alternate_prose_used_when_own_has_none(self):
+        own = "# T\n\n**Label:**\n```\ncode\n```\n"
+        other = "# T\n\nA usable sentence here.\n"
+        assert self._desc(own, [other]) == "A usable sentence here."
+
+    def test_alternate_frontmatter_is_not_mistaken_for_prose(self):
+        other = "---\nname: s\ndescription: x\n---\n\nReal prose.\n"
+        assert self._desc("# T\n", [other]) == "Real prose."
+
+    @pytest.mark.parametrize("variant", ["minimal", "verbose"])
+    def test_every_bundled_skill_description_is_a_complete_sentence(self, skills_dir, variant):
+        """The real corpus, both variants, through the same path a build takes."""
+        from prompticorn.builders.skill_emitter import _DESCRIPTION_MAX
+
+        bad = {}
+        for skill in sorted(p.name for p in skills_dir.iterdir() if p.is_dir()):
+            description = _emitted_description(skills_dir, skill, variant)
+            if (
+                not description.endswith((".", "!", "?"))
+                or description.startswith("**")
+                or len(description) > _DESCRIPTION_MAX
+            ):
+                bad[skill] = description
+        assert not bad, f"{variant} skills with a fragment for a description: {bad}"
+
+    def test_a_skill_describes_itself_the_same_way_in_both_variants(self, skills_dir):
+        """The trigger for loading a skill should not depend on the variant built.
+
+        Skills with authored frontmatter state their own per-variant text and are
+        exempt; every synthesized description must agree across variants.
+        """
+        differing = {}
+        for skill in sorted(p.name for p in skills_dir.iterdir() if p.is_dir()):
+            minimal_src = (skills_dir / skill / "minimal" / "SKILL.md").read_text(encoding="utf-8")
+            if minimal_src.startswith("---"):
+                continue
+            pair = tuple(_emitted_description(skills_dir, skill, v) for v in ("minimal", "verbose"))
+            if pair[0] != pair[1]:
+                differing[skill] = pair
+        assert not differing, differing

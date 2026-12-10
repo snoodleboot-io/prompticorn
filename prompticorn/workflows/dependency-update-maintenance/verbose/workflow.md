@@ -10,29 +10,45 @@ name: "dependency-update-maintenance"
 
 ## Quick Reference
 
-### Weekly Dependency Check
+Every step below is phrased in terms of the project's own tooling: its
+**package manager**, its **manifest** (the file that declares dependencies), its
+**lockfile** (the file that pins resolved versions), its **vulnerability
+auditor**, and its **test runner**. Run them from the repository root:
+
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
-uv pip list --outdated
-uv pip compile pyproject.toml --dry-run
+cd "$(git rev-parse --show-toplevel)"
 ```
+
+Identify the ecosystem from the manifest present at the root, then use the
+matching commands. Projects with more than one ecosystem (for example a Python
+backend and a TypeScript frontend) run the workflow once per manifest.
+
+| Ecosystem | List outdated | Upgrade + relock | Vulnerability audit | Manifest + lockfile |
+|-----------|---------------|------------------|---------------------|---------------------|
+| Python (uv) | `uv pip list --outdated` | `uv lock --upgrade && uv sync` | `pip-audit` | `pyproject.toml`, `uv.lock` |
+| Python (pip) | `pip list --outdated` | `pip install -U -r requirements.in` + `pip-compile` | `pip-audit` | `requirements.in`, `requirements.txt` |
+| Node (npm) | `npm outdated` | `npm update` | `npm audit` | `package.json`, `package-lock.json` |
+| Node (pnpm) | `pnpm outdated` | `pnpm update` | `pnpm audit` | `package.json`, `pnpm-lock.yaml` |
+| Go | `go list -m -u all` | `go get -u ./... && go mod tidy` | `govulncheck ./...` | `go.mod`, `go.sum` |
+| Rust | `cargo outdated` | `cargo update` | `cargo audit` | `Cargo.toml`, `Cargo.lock` |
+| Java (Maven) | `mvn versions:display-dependency-updates` | `mvn versions:use-latest-releases` | OWASP `dependency-check` | `pom.xml` |
+| .NET | `dotnet list package --outdated` | `dotnet add package <name>` per package | `dotnet list package --vulnerable` | `*.csproj`, `packages.lock.json` |
+
+### Weekly Dependency Check
+1. List outdated dependencies with the package manager.
+2. Separate major version bumps (possible breaking changes) from minor and patch.
 
 ### Monthly Security Audit
-```bash
-pip-audit  # Check for known vulnerabilities
-```
+Run the ecosystem's vulnerability auditor and triage every finding.
 
 ### Update Command
+1. Upgrade dependencies and regenerate the lockfile.
+2. Run the full test suite, with coverage if the project measures it.
+3. If tests pass, commit the manifest and lockfile together:
+
 ```bash
-# Update all dependencies
-uv sync --upgrade
-
-# Test after update
-pytest --cov
-
-# If tests pass: commit changes
-git add pyproject.toml uv.lock
-git commit -m "chore(deps): Update dependencies [automated]"
+git add <manifest> <lockfile>
+git commit -m "chore(deps): update dependencies"
 ```
 
 ---
@@ -42,32 +58,32 @@ git commit -m "chore(deps): Update dependencies [automated]"
 **Timeline:** 2 hours
 
 1. **Check outdated packages** (5 min)
-   - Run: `uv pip list --outdated`
+   - List outdated dependencies with the package manager
    - Identify major vs minor updates
    - Flag breaking changes (major version bumps)
 
 2. **Update dependencies** (10 min)
-   - Run: `uv sync --upgrade`
-   - Review lock file changes
+   - Upgrade and regenerate the lockfile
+   - Review the lockfile diff for unexpected transitive changes
 
 3. **Run test suite** (20 min)
-   - Full: `pytest --cov` (should complete in ~20 sec)
+   - Run the full suite with the project's test runner, with coverage if measured
    - If failures: investigate, may need code changes
    - Check coverage hasn't dropped
 
 4. **Security audit** (5 min)
-   - Run: `pip-audit`
+   - Run the vulnerability auditor
    - Flag any CVEs in dependencies
 
 5. **Commit and document** (10 min)
-   - Commit: `git commit -m "chore(deps): Monthly dependency update [automated]"`
-   - Update MAINTENANCE_LOG.md with summary
+   - Commit: `git commit -m "chore(deps): monthly dependency update"`
+   - Record a summary wherever the team logs maintenance
    - Log: # of packages updated, vulnerabilities fixed
 
 6. **Verify in CI** (5 min)
-   - Push to main
-   - Wait for GitHub Actions to pass
-   - Confirm all workflows green
+   - Push the branch and open a pull request
+   - Wait for CI to pass
+   - Confirm all checks green
 
 ---
 
@@ -75,16 +91,13 @@ git commit -m "chore(deps): Update dependencies [automated]"
 
 **Timeline:** 15 minutes
 
-```bash
-# Check for vulnerabilities
-pip-audit --desc
+Run the vulnerability auditor with descriptions enabled. If vulnerabilities are
+found:
 
-# If vulnerabilities found:
-# 1. Update the vulnerable package
-# 2. Rerun tests
-# 3. Commit immediately
-# 4. Alert team if critical
-```
+1. Update the vulnerable package (or pin a patched version)
+2. Rerun tests
+3. Commit immediately
+4. Alert the team if critical
 
 ---
 
@@ -106,19 +119,19 @@ pip-audit --desc
 
 ## Rollback Procedure
 
-If update breaks something:
+If an update breaks something:
+
 ```bash
-# Revert lock file
-git checkout HEAD~1 uv.lock pyproject.toml
+# Restore the previous manifest and lockfile
+git checkout HEAD~1 -- <manifest> <lockfile>
+```
 
-# Reinstall previous versions
-uv sync
+Then reinstall from the restored lockfile with the package manager (for example
+`uv sync`, `npm ci`, `cargo build`), confirm the test suite passes, and commit
+the rollback with an explanation:
 
-# Verify tests pass
-pytest
-
-# Commit rollback with explanation
-git commit -m "chore(deps): Revert update to X due to breaking changes
+```bash
+git commit -m "chore(deps): revert update to X due to breaking changes
 
 - Specific issue encountered
 - Need to evaluate alternative approach"
@@ -136,10 +149,10 @@ git commit -m "chore(deps): Revert update to X due to breaking changes
 **Issue:** Security tool shows CVE but package says resolved
 - Verify CVE date vs package release date
 - May be false positive or tool lag
-- Check GitHub security advisory
+- Check the upstream security advisory
 
 **Issue:** Update blocked by version conflict
-- Use `uv pip show [package]` to see dependency tree
+- Inspect the dependency tree (`uv tree`, `npm ls <package>`, `go mod graph`,
+  `cargo tree`, `mvn dependency:tree`)
 - May need to constrain version of other package
 - Document constraint and reason in code comment
-

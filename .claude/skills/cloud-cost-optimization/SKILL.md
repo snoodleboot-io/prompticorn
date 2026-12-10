@@ -1,8 +1,8 @@
 ---
 name: cloud-cost-optimization
-description: "Almost every cloud estate is over-provisioned."
+description: "Cut the cloud bill through the levers that actually move it — right-sizing, commitment discounts, storage tiering, killing idle resources, and controlling egress — not by micro-optimizing individual line items."
 ---
-<!-- prompticorn: unit=skill/cloud-cost-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=31e8aabc72f0c5af3d93cedb2c8341c348d7426b9dd1ffb9832e28d13cebb63c -->
+<!-- prompticorn: unit=skill/cloud-cost-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=b7ea113202c9c59568dd0f9aabe08c94db53c3dc65975fa44ea36eed29357f51 -->
 
 # Cloud Cost Optimization (Verbose)
 

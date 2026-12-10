@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=07e571b4b8792b2be94d0175722483dc3a4f90e7a6fb424e0170a4056e813893 -->
+<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=217cbaadb4bbf147f9205abbe589589c455fd37e3a8686ce4608ba3316953502 -->
 # Compliance
 
 **Purpose:** SOC 2, ISO 27001, GDPR, HIPAA, PCI-DSS compliance  
@@ -46,18 +46,18 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
-| Compliance Assessment | Scope is the first and most consequential decision in an assessment. | .claude/skills/compliance-assessment/SKILL.md | When workflow requires compliance-assessment |
-| Compliance Automation | The annual compliance scramble exists because controls are tested once, by | .claude/skills/compliance-automation/SKILL.md | When workflow requires compliance-automation |
-| Documentation Best Practices | Almost all bad documentation is well-intentioned writing in which two or more | .claude/skills/documentation-best-practices/SKILL.md | When workflow requires documentation-best-practices |
-| Quality Assurance | "Quality" is unmanageable until it is a set of numbers with agreed definitions. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
-| Technical Communication | Before writing anything, answer three questions: who reads this, what do they | .claude/skills/technical-communication/SKILL.md | When workflow requires technical-communication |
-| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
-| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
-| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
-| Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
-| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
-| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
-| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
+| Compliance Assessment | Measure honestly where your systems stand against a framework's control intent, so remediation is planned from evidence rather than discovered during an audit. | .claude/skills/compliance-assessment/SKILL.md | When workflow requires compliance-assessment |
+| Compliance Automation | Make controls prove themselves continuously — checked by code, evidenced by machines — instead of reconstructing a year of assurance in the four weeks before an audit. | .claude/skills/compliance-automation/SKILL.md | When workflow requires compliance-automation |
+| Documentation Best Practices | Separate the four kinds of documentation, generate everything that can rot, and delete the pages nobody reads. | .claude/skills/documentation-best-practices/SKILL.md | When workflow requires documentation-best-practices |
+| Quality Assurance | Make quality a measured property of the delivery system rather than an opinion held at the end of a sprint. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
+| Technical Communication | Write so a skimming reader gets the decision in the first two lines and the evidence only if they want it. | .claude/skills/technical-communication/SKILL.md | When workflow requires technical-communication |
+| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance. | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards. | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation. | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
+| Python Typing And Async | Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have. | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
+| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance. | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
+| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing. | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
+| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests. | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
 
 **Loading Instructions:**
 - Skills are loaded on-demand

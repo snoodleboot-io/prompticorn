@@ -1,8 +1,8 @@
 ---
 name: incident-timeline-creation
-description: "**Server Logs:**"
+description: "Reconstruct an incident as an accurate, timestamped sequence of events, decisions, and actions that a postmortem can reason from."
 ---
-<!-- prompticorn: unit=skill/incident-timeline-creation/verbose layer=builtin version=0.0.0-dev.0 digest=ba8cab212e1e22cd21739c98f895ff23b80044ea918c180ab78b3710019e22eb -->
+<!-- prompticorn: unit=skill/incident-timeline-creation/verbose layer=builtin version=0.0.0-dev.0 digest=bcf582c69f80e03526fc8105d7bdaebcf3a1924c1fbf3c324aeb856850bdba79 -->
 
 # Incident Timeline Creation (Verbose)
 

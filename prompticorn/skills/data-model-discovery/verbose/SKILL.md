@@ -1,6 +1,6 @@
 ---
 name: data-model-discovery
-description: Comprehensive process for discovering and validating data model requirements before design
+description: Comprehensive process for discovering and validating data model requirements before design.
 languages: [all]
 subagents: [architect/data-model]
 tools_needed: []

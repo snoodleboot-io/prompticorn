@@ -1,8 +1,8 @@
 ---
 name: time-series-preprocessing
-description: "Almost every downstream bug traces back to an index that was assumed regular and"
+description: "Prepare temporal data for modeling without letting information from the future reach a model that will only ever see the past."
 ---
-<!-- prompticorn: unit=skill/time-series-preprocessing/verbose layer=builtin version=0.0.0-dev.0 digest=78410f45196a8ee1a95301290573ccd95696d0e8cde168341091b5b04f271edf -->
+<!-- prompticorn: unit=skill/time-series-preprocessing/verbose layer=builtin version=0.0.0-dev.0 digest=6ae6efed1e6f0758e6ad439a073e954b24b71318791a5399205df51e4d86ed85 -->
 
 # Time Series Preprocessing (Verbose)
 

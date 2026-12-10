@@ -1,8 +1,8 @@
 ---
 name: data-versioning-reproducibility
-description: "A git SHA pins the transformation."
+description: "Make any past result — a model, a report, a number in a board deck — regenerable months later, by pinning the data as rigorously as the code."
 ---
-<!-- prompticorn: unit=skill/data-versioning-reproducibility/verbose layer=builtin version=0.0.0-dev.0 digest=72ee56363c9e4a8248f8a4716acdfeae51df1f8f48f8b658d6fe2e937142022d -->
+<!-- prompticorn: unit=skill/data-versioning-reproducibility/verbose layer=builtin version=0.0.0-dev.0 digest=b93594c6a3572dcc895d86e4f927716ef1cf1d55177e2395c6aa76a79a80e6df -->
 
 # Data Versioning Reproducibility (Verbose)
 

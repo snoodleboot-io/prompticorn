@@ -1,8 +1,8 @@
 ---
 name: feature-store-design
-description: "The pitch is often \"a central place to store features,\" which undersells it into"
+description: "Serve the same feature values to training and to inference, computed by the same code, so a model that scored 0.89 offline does not score 0.71 in production."
 ---
-<!-- prompticorn: unit=skill/feature-store-design/verbose layer=builtin version=0.0.0-dev.0 digest=a62cf3f39448742706115d342ac45cfe1d14cf3fa794aba15135b663f80a8536 -->
+<!-- prompticorn: unit=skill/feature-store-design/verbose layer=builtin version=0.0.0-dev.0 digest=02960a2db1b66a9f7f5c5725b23c23f67d57f1678826aa3f111ffe15830d06da -->
 
 # Feature Store Design (Verbose)
 

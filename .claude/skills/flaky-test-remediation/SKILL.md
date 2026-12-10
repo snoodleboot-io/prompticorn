@@ -1,8 +1,8 @@
 ---
 name: flaky-test-remediation
-description: "A flaky test is one that produces different results on unchanged code and an"
+description: "Diagnose why a test passes and fails on identical code, and fix the cause rather than the symptom."
 ---
-<!-- prompticorn: unit=skill/flaky-test-remediation/verbose layer=builtin version=0.0.0-dev.0 digest=ca7c9f077edb801edb65267e95f87cb9ffd90658ad17e1f06c2f52d77eec78a0 -->
+<!-- prompticorn: unit=skill/flaky-test-remediation/verbose layer=builtin version=0.0.0-dev.0 digest=6e45641b0848c29e535024765fc20cbee6eb001d624ee99a7fef40594c9e1849 -->
 
 # Flaky Test Remediation (Verbose)
 

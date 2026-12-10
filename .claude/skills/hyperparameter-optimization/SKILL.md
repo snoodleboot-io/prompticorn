@@ -1,8 +1,8 @@
 ---
 name: hyperparameter-optimization
-description: "The search algorithm matters far less than the budget and the space you give it,"
+description: "Search hyperparameter space efficiently, and get an honest estimate of how the tuned model will actually perform."
 ---
-<!-- prompticorn: unit=skill/hyperparameter-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=5556a017cd8ac34ff85fd9a6df300cfd4867b7be896e49021441c22e231e397e -->
+<!-- prompticorn: unit=skill/hyperparameter-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=08df920114eb9c6e9d34e1d7003e628422d2d58531de2086a15383b8da26ef13 -->
 
 # Hyperparameter Optimization (Verbose)
 

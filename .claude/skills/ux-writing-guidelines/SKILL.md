@@ -1,8 +1,8 @@
 ---
 name: ux-writing-guidelines
-description: "An error message has exactly one job: get the user unstuck."
+description: "Write interface copy that tells the user what happened and what to do next, in the fewest words that still leave no decision unexplained."
 ---
-<!-- prompticorn: unit=skill/ux-writing-guidelines/verbose layer=builtin version=0.0.0-dev.0 digest=e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649 -->
+<!-- prompticorn: unit=skill/ux-writing-guidelines/verbose layer=builtin version=0.0.0-dev.0 digest=2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c -->
 
 # UX Writing Guidelines (Verbose)
 

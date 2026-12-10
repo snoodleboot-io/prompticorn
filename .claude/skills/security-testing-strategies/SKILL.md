@@ -1,8 +1,8 @@
 ---
 name: security-testing-strategies
-description: "Every category of tool has a blind spot that follows from its mechanism, not from"
+description: "Choose and place automated security tools so each covers a class of defect the others structurally cannot, without drowning the pipeline in false positives."
 ---
-<!-- prompticorn: unit=skill/security-testing-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=c205ef284a88093579977e3ab3c6462b15d676343e4d6ae0a939700a3c477560 -->
+<!-- prompticorn: unit=skill/security-testing-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=cbf0f5e4d3210d4341972bf71c723851be1a20bb07379fcc53fdf63ba56c663b -->
 
 # Security Testing Strategies (Verbose)
 

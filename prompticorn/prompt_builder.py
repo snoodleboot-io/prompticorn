@@ -12,10 +12,15 @@ from prompticorn.agent_registry.registry import Registry
 from prompticorn.artifact.package_version import bundled_version
 from prompticorn.builders.agents_md import generate_agents_md
 from prompticorn.builders.base import BuildOptions
-from prompticorn.builders.claude_md import NO_PERSONA_LABEL, generate_claude_md
+from prompticorn.builders.claude_md import (
+    NO_PERSONA_LABEL,
+    UNIVERSAL_ONLY_LABEL,
+    generate_claude_md,
+)
 from prompticorn.builders.convention_generator import generate_all_conventions
 from prompticorn.builders.factory import BuilderFactory
 from prompticorn.builders.layouts import get_layout
+from prompticorn.builders.skill_emitter import ensure_frontmatter, other_variant_texts
 from prompticorn.builders.template_handlers.primary_agents_handler import PrimaryAgentsHandler
 from prompticorn.content.content_resolver import default_resolver, read_variant_unit
 from prompticorn.content.errors import (
@@ -101,20 +106,34 @@ def _describe_personas(config: dict | None) -> str:
     advertising an id that is on its way out, and would describe the build as
     something other than what was built. (PRO-159)
 
+    The label must describe what :meth:`PromptBuilder.build` actually does with
+    the selection, which turns on ``None`` versus empty: an explicit
+    ``active_personas: null`` switches filtering off and builds every agent,
+    while an empty list — or no key, or no config — filters down to the
+    universal agents alone. Both used to read "all agents". (PRO-190)
+
+    Names are de-duplicated after alias resolution, keeping first-seen order:
+    an alias selected alongside the persona it resolves to is one persona —
+    :class:`PersonaFilter` already builds it once — and listing it twice read
+    as two. (PRO-191)
+
     Falls back to the raw ids if the registry will not load, since a cosmetic
     header must never fail a build.
     """
+    if config and "active_personas" in config and config["active_personas"] is None:
+        return NO_PERSONA_LABEL
     selected = (config or {}).get("active_personas") or []
     if not selected:
-        return NO_PERSONA_LABEL
+        return UNIVERSAL_ONLY_LABEL
 
     try:
         registry = PersonaRegistry.from_resolver()
         source = config_file_naming(selected)
         resolved = [registry.resolve_persona(name, source=source) for name in selected]
-        return ", ".join(registry.get_display_name(name) for name in resolved)
+        names = [registry.get_display_name(name) for name in dict.fromkeys(resolved)]
     except (ContentError, KeyError, OSError, yaml.YAMLError):
-        return ", ".join(selected)
+        names = list(selected)
+    return ", ".join(dict.fromkeys(names))
 
 
 class PromptBuilder:
@@ -882,10 +901,15 @@ class PromptBuilder:
                 )
                 continue
 
-            # Parse to extract name and content
+            # Synthesize the frontmatter here rather than in the layout, because
+            # only here is the other variant at hand: verbose bodies have no
+            # Purpose section, and the minimal variant's is the honest one-line
+            # description of the same skill. (PRO-171)
             skill_data = {
                 "name": skill_name,
-                "full_content": skill_content,
+                "full_content": ensure_frontmatter(
+                    skill_name, skill_content, other_variant_texts(skill_name, variant)
+                ),
             }
 
             # Write skill to tool-specific location

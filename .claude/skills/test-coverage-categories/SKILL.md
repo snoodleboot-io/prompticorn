@@ -1,11 +1,11 @@
 ---
 name: test-coverage-categories
-description: Comprehensive systematic approach to achieving complete test coverage through structured category-based testing
+description: Comprehensive systematic approach to achieving complete test coverage through structured category-based testing.
 languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [test/unit, test/integration, code/feature]
 tools_needed: [read, write]
 ---
-<!-- prompticorn: unit=skill/test-coverage-categories/verbose layer=builtin version=0.0.0-dev.0 digest=2fdc372ca80ff46ba0df367a1c6d7751a0b367d4abcfc1d5113aa3718fee2d72 -->
+<!-- prompticorn: unit=skill/test-coverage-categories/verbose layer=builtin version=0.0.0-dev.0 digest=d6c388ea0fe37d80557d2f2798e2fb7afac3e8f7340c4cc975d50131a8c05d0b -->
 
 ## Coverage Categories
 

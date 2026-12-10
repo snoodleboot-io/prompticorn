@@ -1,8 +1,8 @@
 ---
 name: incident-automation
-description: "A runbook written in a wiki decays silently: the dashboard is renamed, the"
+description: "Automate the mechanical parts of incident response — routing, setup, remediation, record-keeping — so responders spend their attention on diagnosis rather than logistics."
 ---
-<!-- prompticorn: unit=skill/incident-automation/verbose layer=builtin version=0.0.0-dev.0 digest=0318e60ef95e9d84c98e76b565663a6f47342384977314dfb299d724e601a509 -->
+<!-- prompticorn: unit=skill/incident-automation/verbose layer=builtin version=0.0.0-dev.0 digest=70dcc205c0859169f95d3fa486d4975209e218cc7dc4b700cf6455df3bbc3d54 -->
 
 # Incident Automation (Verbose)
 

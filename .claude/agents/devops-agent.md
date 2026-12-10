@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=bc28126aa657fa6221dd20e10cb396676f2c94fc6469a433ef401886d868254e -->
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=39cf95d4d7c3ddd291d8056f2093820e3a435b2b8e2e603ddc543019cadd9c95 -->
 # Devops
 
 **Purpose:** Automate deployment, infrastructure, CI/CD pipelines, and cloud operations  
@@ -48,30 +48,30 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
-| Autoscaling Strategies | Every autoscaling decision is driven by one of three trigger types, and mature | .claude/skills/autoscaling-strategies/SKILL.md | When workflow requires autoscaling-strategies |
-| Cloud Cost Optimization | Almost every cloud estate is over-provisioned. | .claude/skills/cloud-cost-optimization/SKILL.md | When workflow requires cloud-cost-optimization |
-| Cloud Iam Design | Least privilege is easy to state and hard to hold: grant each identity only the | .claude/skills/cloud-iam-design/SKILL.md | When workflow requires cloud-iam-design |
-| Cloud Migration Strategy | There is no such thing as "the migration." An estate is a collection of | .claude/skills/cloud-migration-strategy/SKILL.md | When workflow requires cloud-migration-strategy |
-| Cloud Networking Design | A VPC is a private IP space you own inside a region. | .claude/skills/cloud-networking-design/SKILL.md | When workflow requires cloud-networking-design |
-| Container Security Hardening | A container image is an attack surface you chose. | .claude/skills/container-security-hardening/SKILL.md | When workflow requires container-security-hardening |
-| Continuous Improvement | The purpose of a postmortem is to change the system, and that only works if people | .claude/skills/continuous-improvement/SKILL.md | When workflow requires continuous-improvement |
-| Deployment Rollback Strategies | The relevant axis is not "how do we deploy" but "how fast and how cheaply can we | .claude/skills/deployment-rollback-strategies/SKILL.md | When workflow requires deployment-rollback-strategies |
-| Disaster Recovery Planning | Disaster recovery has exactly two quantitative inputs, and every architectural | .claude/skills/disaster-recovery-planning/SKILL.md | When workflow requires disaster-recovery-planning |
-| Documentation Best Practices | Almost all bad documentation is well-intentioned writing in which two or more | .claude/skills/documentation-best-practices/SKILL.md | When workflow requires documentation-best-practices |
-| Iac Best Practices | State is the map between your code and real resources. | .claude/skills/iac-best-practices/SKILL.md | When workflow requires iac-best-practices |
-| Infrastructure Drift Detection | Drift is the divergence between declared infrastructure and live infrastructure. | .claude/skills/infrastructure-drift-detection/SKILL.md | When workflow requires infrastructure-drift-detection |
-| Kubernetes Resource Management | Two numbers with two different audiences. | .claude/skills/kubernetes-resource-management/SKILL.md | When workflow requires kubernetes-resource-management |
-| Managed Database Selection | The most expensive database mistakes are made before a single row is written, by | .claude/skills/managed-database-selection/SKILL.md | When workflow requires managed-database-selection |
-| Object Storage Patterns | Almost every object-storage mistake comes from carrying filesystem instincts into | .claude/skills/object-storage-patterns/SKILL.md | When workflow requires object-storage-patterns |
-| Secret Management | Every secret system faces the same bootstrap problem: to fetch a secret you need | .claude/skills/secret-management/SKILL.md | When workflow requires secret-management |
-| Technical Decision Making | The single most useful question before analysing anything is: *what does it cost | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
-| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
-| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
-| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
-| Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
-| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
-| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
-| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
+| Autoscaling Strategies | Match capacity to demand automatically, on a signal that actually tracks load, without flapping or starving requests during the ramp. | .claude/skills/autoscaling-strategies/SKILL.md | When workflow requires autoscaling-strategies |
+| Cloud Cost Optimization | Cut the cloud bill through the levers that actually move it — right-sizing, commitment discounts, storage tiering, killing idle resources, and controlling egress — not by micro-optimizing individual line items. | .claude/skills/cloud-cost-optimization/SKILL.md | When workflow requires cloud-cost-optimization |
+| Cloud Iam Design | Grant each identity the least authority it needs, from short-lived credentials, so that a single compromised identity cannot become a full breach. | .claude/skills/cloud-iam-design/SKILL.md | When workflow requires cloud-iam-design |
+| Cloud Migration Strategy | Move workloads to the cloud with a per-application decision, sequenced to reduce risk — not one big-bang rewrite of everything at once. | .claude/skills/cloud-migration-strategy/SKILL.md | When workflow requires cloud-migration-strategy |
+| Cloud Networking Design | Lay out VPCs, subnets, routing, and private connectivity so traffic reaches only what it should — without paying a fortune to cross an availability-zone boundary. | .claude/skills/cloud-networking-design/SKILL.md | When workflow requires cloud-networking-design |
+| Container Security Hardening | Reduce what a container can do and what it contains, so that code execution inside it yields as little as possible. | .claude/skills/container-security-hardening/SKILL.md | When workflow requires container-security-hardening |
+| Continuous Improvement | Turn incidents, delivery friction, and retro complaints into tracked changes that measurably move a number — instead of into documents nobody reads twice. | .claude/skills/continuous-improvement/SKILL.md | When workflow requires continuous-improvement |
+| Deployment Rollback Strategies | Make "undo" a fast, boring, rehearsed operation — so shipping is cheap and a bad release costs minutes rather than an outage. | .claude/skills/deployment-rollback-strategies/SKILL.md | When workflow requires deployment-rollback-strategies |
+| Disaster Recovery Planning | Define how much data loss and downtime the business can survive, then choose the cheapest recovery pattern that meets those numbers — and prove it works. | .claude/skills/disaster-recovery-planning/SKILL.md | When workflow requires disaster-recovery-planning |
+| Documentation Best Practices | Separate the four kinds of documentation, generate everything that can rot, and delete the pages nobody reads. | .claude/skills/documentation-best-practices/SKILL.md | When workflow requires documentation-best-practices |
+| Iac Best Practices | Write infrastructure code that a second engineer can change safely on a Friday — versioned, reviewed, and with a plan you read before you apply. | .claude/skills/iac-best-practices/SKILL.md | When workflow requires iac-best-practices |
+| Infrastructure Drift Detection | Find the gap between what your code says the infrastructure is and what it actually is — on a schedule, before an unrelated deploy discovers it for you. | .claude/skills/infrastructure-drift-detection/SKILL.md | When workflow requires infrastructure-drift-detection |
+| Kubernetes Resource Management | Size, cap, and scale workloads so pods get the CPU and memory they need without starving the node. | .claude/skills/kubernetes-resource-management/SKILL.md | When workflow requires kubernetes-resource-management |
+| Managed Database Selection | Choose a managed database by the access pattern the data will actually see — not by which engine is most familiar or most talked about. | .claude/skills/managed-database-selection/SKILL.md | When workflow requires managed-database-selection |
+| Object Storage Patterns | Use object storage (S3, GCS, Blob) for what it is — a flat, HTTP key-value store of immutable blobs — and stop treating it like a filesystem. | .claude/skills/object-storage-patterns/SKILL.md | When workflow requires object-storage-patterns |
+| Secret Management | Keep application credentials — database passwords, API tokens, webhook signing keys — out of source, out of logs, and short-lived enough that a leak has a deadline. | .claude/skills/secret-management/SKILL.md | When workflow requires secret-management |
+| Technical Decision Making | Spend analysis where it pays — heavily on decisions that are expensive to reverse, barely at all on the ones you can undo next sprint. | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
+| Feature Planning | Plan before implementing - understand scope and approach with detailed guidance. | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards. | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation. | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
+| Python Typing And Async | Use type hints where they catch real bugs, and write async code that actually runs concurrently — without blocking the one event loop you have. | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |
+| Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance. | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
+| Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing. | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
+| Test Mocking Rules | Comprehensive guidelines for when and how to use mocks, stubs, and fakes in tests. | .claude/skills/test-mocking-rules/SKILL.md | When workflow requires test-mocking-rules |
 
 **Loading Instructions:**
 - Skills are loaded on-demand

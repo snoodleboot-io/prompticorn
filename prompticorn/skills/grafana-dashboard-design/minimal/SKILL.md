@@ -1,5 +1,9 @@
 # Grafana Dashboard Design (Minimal)
 
+## Purpose
+Lay out Grafana dashboards so service health is visible at a glance and the
+detail needed to diagnose a problem is one scroll away.
+
 ## Dashboard Layout
 
 **Top Section:** Overview

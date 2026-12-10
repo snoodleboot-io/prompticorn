@@ -1,8 +1,8 @@
 ---
 name: llm-evaluation-and-testing
-description: "You cannot improve what you cannot score, and \"it looks better\" does not survive a"
+description: "Put a number on the quality of a non-deterministic system so a prompt change, a retrieval change, or a model upgrade can be accepted or rejected on evidence rather than on whether the last three outputs looked good."
 ---
-<!-- prompticorn: unit=skill/llm-evaluation-and-testing/verbose layer=builtin version=0.0.0-dev.0 digest=459b563ee8dbb5c34339aed5c4583927cbac7e6b06187b08379b5cf556df62b5 -->
+<!-- prompticorn: unit=skill/llm-evaluation-and-testing/verbose layer=builtin version=0.0.0-dev.0 digest=c216a8156c47f2c0303af297c0e6dab7b337248753a3c8e8af5a471c094f1ee4 -->
 
 # LLM Evaluation and Testing (Verbose)
 

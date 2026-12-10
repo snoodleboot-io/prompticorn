@@ -1,8 +1,8 @@
 ---
 name: authorization-patterns
-description: "RBAC assigns permissions to roles and roles to subjects."
+description: "Choose an access-control model — RBAC, ABAC, or ReBAC — and enforce it in one place that no code path can route around."
 ---
-<!-- prompticorn: unit=skill/authorization-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=28bbc8e3fd7dce259fdf58a10f22ca15511bd1383e62eaa0db056697760872ec -->
+<!-- prompticorn: unit=skill/authorization-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=9dadbca23c7e911d745b542bfa74c6b29fe5797bd9dd11c1de14b9c3c0082570 -->
 
 # Authorization Patterns (Verbose)
 

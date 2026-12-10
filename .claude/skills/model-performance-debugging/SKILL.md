@@ -1,8 +1,8 @@
 ---
 name: model-performance-debugging
-description: "Run this before anything else."
+description: "Diagnose why a model underperforms by isolating the cause — data bug, capacity limit, optimization failure, or irreducible noise — before changing anything."
 ---
-<!-- prompticorn: unit=skill/model-performance-debugging/verbose layer=builtin version=0.0.0-dev.0 digest=25dae948536346e4c9c15952cfa3fa5d506536ddae1de9d7ca05eb988d0aca3d -->
+<!-- prompticorn: unit=skill/model-performance-debugging/verbose layer=builtin version=0.0.0-dev.0 digest=8e0381b0a7dc1f521ea4f1f4b02a09adcb837717b63e414eb5e6707a9a33ba56 -->
 
 # Model Performance Debugging (Verbose)
 

@@ -1,5 +1,9 @@
 # Idempotency Patterns (Minimal)
 
+## Purpose
+Make operations safe to retry, so that repeating a request after a timeout,
+redelivery, or client retry produces the same result as running it once.
+
 ## Definition
 **Idempotent:** Same operation repeated = same result
 

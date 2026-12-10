@@ -1,8 +1,8 @@
 ---
 name: testing-strategies
-description: "Three shapes get argued about as if one were correct."
+description: "Decide what to test at which level, so the suite catches real defects without becoming slow or brittle."
 ---
-<!-- prompticorn: unit=skill/testing-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=faa0ef2952117da3416a483b1ed5fd3dfd4677d2c073754072b80689493c0326 -->
+<!-- prompticorn: unit=skill/testing-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=c698a4f7df42a84cac46fd81482c06d2fd143058cbb0b6e127a0dacf22f24fa4 -->
 
 # Testing Strategies (Verbose)
 

@@ -1,8 +1,8 @@
 ---
 name: slo-sli-definition
-description: "**SLO (Service Level Objective):** What we promise (99.9%)"
+description: "Define service level objectives and the indicators that measure them, and use the resulting error budget to decide when reliability work takes priority."
 ---
-<!-- prompticorn: unit=skill/slo-sli-definition/verbose layer=builtin version=0.0.0-dev.0 digest=d48f6af8610fe649f21cc557867cc6d244554c069309cb1a10a17792c1dda2ce -->
+<!-- prompticorn: unit=skill/slo-sli-definition/verbose layer=builtin version=0.0.0-dev.0 digest=96758a5d0d6f6d54b315b5193c82156190ed14be1481cfc891953c04207ab0c8 -->
 
 # SLO/SLI Definition (Verbose)
 

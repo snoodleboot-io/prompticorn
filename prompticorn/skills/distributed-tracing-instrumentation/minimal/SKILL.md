@@ -1,5 +1,9 @@
 # Distributed Tracing Instrumentation (Minimal)
 
+## Purpose
+Instrument services with OpenTelemetry spans, attributes, and propagated context
+so a single request can be followed across every service it touches.
+
 ## Basic Setup
 
 ```python

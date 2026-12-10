@@ -1,8 +1,8 @@
 ---
 name: secret-management
-description: "Every secret system faces the same bootstrap problem: to fetch a secret you need"
+description: "Keep application credentials — database passwords, API tokens, webhook signing keys — out of source, out of logs, and short-lived enough that a leak has a deadline."
 ---
-<!-- prompticorn: unit=skill/secret-management/verbose layer=builtin version=0.0.0-dev.0 digest=f8c434917045d0be3da290de8be66dffa7ab1532bc55c055ad40da94cff20280 -->
+<!-- prompticorn: unit=skill/secret-management/verbose layer=builtin version=0.0.0-dev.0 digest=36db5dd9c2bc0f9cd5deed581a1292f987d533681ea98feac57f5d3b07cea0fb -->
 
 # Secret Management (Verbose)
 

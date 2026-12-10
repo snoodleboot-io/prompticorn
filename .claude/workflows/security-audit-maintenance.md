@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=8e2c62c438c3fdefe16046235ac093912c4e5751ce704c60eef02f31fe838e67 -->
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=1dbc4e8e8d43f3e87cae369601cbb50fbfabb435be7bccfbe5070779450f24c9 -->
 # Security Audit Workflow
 name: "security-audit-maintenance"
 
@@ -11,30 +11,37 @@ name: "security-audit-maintenance"
 
 ## Quick Reference
 
-### Monthly Security Audit (2 hours)
+Every check is phrased in terms of the project's own tooling. Run them from
+the repository root:
 
 ```bash
-cd /home/john_aven/Documents/software/prompticorn
-
-# 1. Dependency vulnerabilities
-pip-audit --desc > security-report-deps.txt
-
-# 2. Code security scan
-bandit -r prompticorn/ -f json > security-report-code.json
-
-# 3. Type checking (catches some unsafe patterns)
-pyright --outputjson | jq .
-
-# 4. Secrets scan
-detect-secrets scan --baseline .secrets.baseline
+cd "$(git rev-parse --show-toplevel)"
 ```
+
+| Ecosystem | Dependency audit | Static security scan | Type / strictness check |
+|-----------|------------------|----------------------|-------------------------|
+| Python | `pip-audit --desc` | `bandit -r <src> -f json` | `pyright` / `mypy --strict` |
+| JavaScript/TypeScript | `npm audit` (or `pnpm audit`, `yarn npm audit`) | `semgrep --config auto` / `eslint-plugin-security` | `tsc --noEmit` with `strict: true` |
+| Go | `govulncheck ./...` | `gosec ./...` | `go vet ./...`, `staticcheck ./...` |
+| Rust | `cargo audit` | `cargo clippy -- -D warnings` | (compiler) |
+| Java | OWASP `dependency-check` | SpotBugs + Find Security Bugs | (compiler, `-Werror`) |
+| .NET | `dotnet list package --vulnerable` | Security Code Scan / Roslyn analyzers | nullable reference types enabled |
+
+Secrets scanning is language-independent: `gitleaks detect` or
+`detect-secrets scan --baseline .secrets.baseline`.
+
+### Monthly Security Audit (2 hours)
+1. Dependency audit, saved to `security-report-deps.*`
+2. Static security scan, saved to `security-report-code.*`
+3. Type / strictness check
+4. Secrets scan
 
 ---
 
 ## Areas to Check
 
 ### 1. Dependencies (10 min)
-**Command:** `pip-audit --desc`
+**Tool:** the ecosystem's dependency auditor (see table above)
 
 **What to look for:**
 - CVEs with CVSS score > 5.0 (medium or higher)
@@ -49,37 +56,37 @@ detect-secrets scan --baseline .secrets.baseline
 - P3 (Low): Document and defer
 
 ### 2. Code Security (15 min)
-**Command:** `bandit -r prompticorn/ -f json`
+**Tool:** the ecosystem's static security scanner, run over the source tree
 
 **What to look for:**
 - Hardcoded secrets (API keys, passwords)
 - Unsafe SQL construction
 - Insecure deserialization
 - Insecure random generation
-- Use of eval/exec
+- Dynamic code execution (`eval`, `exec`, `Function(...)`, reflection on input)
 
 **Action:**
-- Hardcoded secrets: Remove immediately, use env vars
+- Hardcoded secrets: Remove immediately, use env vars or a secret store
 - SQL injection risks: Use parameterized queries
 - Unsafe deserialization: Use safe parsers
 - Other issues: Fix per severity
 
 ### 3. Type Safety (10 min)
-**Command:** `pyright --outputjson`
+**Tool:** the strictest type checker or vet the project supports
 
 **What to look for:**
-- Any `# type: ignore` comments (should be rare)
-- `Any` types (should be explicit narrowing)
+- Type-check suppressions (`# type: ignore`, `@ts-ignore`, `//nolint`) — should be rare
+- Escape-hatch types (`Any`, `any`, `interface{}`, `object`) where a specific type fits
 - Type coercion without validation
 - Unchecked external input
 
 **Action:**
-- Remove all unnecessary `# type: ignore`
-- Replace `Any` with specific types
+- Remove unnecessary suppressions
+- Replace escape-hatch types with specific types
 - Add input validation where needed
 
 ### 4. Secrets Detection (5 min)
-**Command:** `detect-secrets scan --baseline .secrets.baseline`
+**Tool:** `gitleaks detect` or `detect-secrets scan --baseline .secrets.baseline`
 
 **What to look for:**
 - API keys in code
@@ -88,10 +95,10 @@ detect-secrets scan --baseline .secrets.baseline
 - Auth tokens
 
 **Action:**
-- Move to .env (never commit)
-- Use env vars in code
+- Move to an untracked `.env` or a secret manager (never commit)
+- Read them from the environment in code
 - Rotate exposed keys immediately
-- Update baseline after fixing
+- Update the scanner baseline after fixing
 
 ---
 
@@ -115,7 +122,7 @@ detect-secrets scan --baseline .secrets.baseline
 [List any CVEs found]
 
 ### Code Security Issues
-[List any bandit findings]
+[List any static-scan findings]
 
 ### Type Safety Issues
 [List any type errors]
@@ -171,7 +178,7 @@ detect-secrets scan --baseline .secrets.baseline
 
 3. **Deploy (10 min)**
    - Commit with security flag
-   - Push to main
+   - Merge through the normal review path, expedited
    - Monitor CI/CD
 
 4. **Document (5 min)**
@@ -183,17 +190,15 @@ detect-secrets scan --baseline .secrets.baseline
 
 ## Tools Configuration
 
-### .secrets.baseline
-(If not exist, create with `detect-secrets scan --baseline`)
-Tracks known secrets that are OK (test credentials, etc)
+### Secrets baseline
+Create the baseline once (`detect-secrets scan > .secrets.baseline`, or a
+`.gitleaks.toml` allowlist) to track known, intentional values such as test
+credentials, and review every change to it.
 
-### .bandit
-Configure in pyproject.toml:
-```toml
-[tool.bandit]
-exclude_dirs = ["tests", ".venv"]
-skips = []  # Don't skip security checks
-```
+### Static scanner
+Configure it in the project's usual config file (for example `[tool.bandit]` in
+`pyproject.toml`, `.semgrep.yml`, or a `gosec` config). Exclude test fixtures and
+vendored code, and do not skip rule categories without a written reason.
 
-### pyright
-Use strict mode (configured in project)
+### Type checker
+Run it in its strictest mode the codebase can sustain, and enforce it in CI.

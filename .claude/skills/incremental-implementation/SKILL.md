@@ -1,11 +1,11 @@
 ---
 name: incremental-implementation
-description: Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards
+description: Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards.
 languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [code/feature, code/bug-fix, code/refactor]
 tools_needed: [edit, write, read]
 ---
-<!-- prompticorn: unit=skill/incremental-implementation/verbose layer=builtin version=0.0.0-dev.0 digest=7e534fdbd812ad072ded4b37eef9efb067168c39823e03f5d6dfed42a0fbc565 -->
+<!-- prompticorn: unit=skill/incremental-implementation/verbose layer=builtin version=0.0.0-dev.0 digest=4c4a9f08bc1aa1498152e45ba47b22bae0020ebdaf7c4dcf748eec4677e1bca1 -->
 
 ## Instructions
 
