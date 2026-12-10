@@ -14,6 +14,7 @@ Both now normalize through ``spec_key_for``, which honors an explicit
 """
 
 from prompticorn.questions.go.go_version_question import GoVersionQuestion
+from prompticorn.questions.html.html_version_question import HtmlVersionQuestion
 from prompticorn.questions.handlers.handle_single_language_questions import (
     HandleSingleLanguageQuestions,
     spec_key_for,
@@ -75,6 +76,10 @@ class TestSpecKeyFor:
             assert spec_key_for(TypeScriptPackageManagerQuestion(), language) == "package_manager"
             assert spec_key_for(TypeScriptTestFrameworkQuestion(), language) == "test_framework"
 
+    def test_html_version_maps_to_runtime(self):
+        # PRO-174: conventions-html.md renders the version from ``runtime``.
+        assert spec_key_for(HtmlVersionQuestion(), "html") == "runtime"
+
 
 class TestSingleLanguageVersionLands:
     def test_non_python_version_reaches_runtime(self):
@@ -101,3 +106,10 @@ class TestSingleLanguageVersionLands:
         assert "typescript_package_manager" not in config["spec"]
         assert "typescript_test_framework" not in config["spec"]
 
+    def test_html_version_reaches_runtime(self):
+        # PRO-174: the HTML version pick was stored under the dead html_version key.
+        config = HandleSingleLanguageQuestions(_pick_last_selector("html")).handle(
+            "single-language"
+        )
+        assert config["spec"]["runtime"] == HtmlVersionQuestion().options[-1]
+        assert "html_version" not in config["spec"]
