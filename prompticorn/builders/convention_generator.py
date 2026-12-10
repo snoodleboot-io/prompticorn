@@ -11,6 +11,7 @@ from prompticorn.content.content_resolver import (
     read_language_convention,
 )
 from prompticorn.source_layouts import get_source_layout
+from prompticorn.spec_values import effective_linters, register_spec_filters
 from prompticorn.text_utils import strip_source_header_comments
 
 # Project-level (language-agnostic) keys exposed to the core convention template.
@@ -68,11 +69,14 @@ def _get_convention_environment() -> jinja2.Environment:
     # resolver. Matches CoreFilesLoader, deliberately — two roots would let the
     # same import resolve differently in two places.
     prompts_dir = Path(__file__).parent.parent / "prompts"
-    return jinja2.Environment(
+    environment = jinja2.Environment(
         loader=jinja2.FileSystemLoader(str(prompts_dir)),
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    # Conventions render multi-select answers through ``join_values`` (PRO-170).
+    register_spec_filters(environment)
+    return environment
 
 
 def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
@@ -90,6 +94,9 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     """
     spec = spec or {}
     context: dict[str, Any] = {key: spec.get(key, "") for key in _SPEC_TEMPLATE_KEYS}
+    # ``linters`` is seeded by init and never asked for; follow the linter
+    # answer unless it was set explicitly (PRO-170).
+    context["linters"] = effective_linters(spec)
     # Default abstract_class_style so the convention's conditional blocks render
     # consistently even for older specs that omit it.
     context["abstract_class_style"] = spec.get("abstract_class_style") or "interface"

@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Scala 3.4" }}
 Runtime:              {{ runtime or "e.g., JVM 21" }}
-Build tool:           {{ build_tool or "e.g., sbt, mill" }}
-Linter:               {{ linter or "e.g., Scalafmt, Scalafix" }}
-Formatter:           {{ formatter or "e.g., Scalafmt" }}
+Build tool:           {{ build_tool | join_values or "e.g., sbt, mill" }}
+Linter:               {{ linter | join_values or "e.g., Scalafmt, Scalafix" }}
+Formatter:           {{ formatter | join_values or "e.g., Scalafmt" }}
 
 ### Naming Conventions
 
@@ -59,10 +59,10 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Use ScalaCheck for property-based testing
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., ScalaTest, MUnit, specs2" }}
-Mocking:        {{ mocking_library or "e.g., ScalaMock, Mockito" }}
+Framework:       {{ test_framework | join_values or "e.g., ScalaTest, MUnit, specs2" }}
+Mocking:        {{ mocking_library | join_values or "e.g., ScalaMock, Mockito" }}
 Property tool:           e.g., ScalaCheck
-Coverage tool:  {{ coverage_tool or "e.g., scoverage" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., scoverage" }}
 
 #### Scaffolding
 

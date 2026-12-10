@@ -62,7 +62,7 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 
 #### Framework & Tools
 Validation:        e.g., terraform validate
-Linting:       {{ linter or "e.g., tflint, checkov" }}
+Linting:       {{ linter | join_values or "e.g., tflint, checkov" }}
 Policy:                 e.g., Sentinel, Conftest, OPA
 
 #### Scaffolding

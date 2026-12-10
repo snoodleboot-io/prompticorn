@@ -53,9 +53,9 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Test under load with realistic data volumes
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., pytest, Go test, Jest" }}
-Mocking library: {{ mocking_library or "e.g., factory_boy, testfixtures" }}
-Coverage tool:  {{ coverage_tool or "e.g., coverage.py, istanbul" }}
+Framework:       {{ test_framework | join_values or "e.g., pytest, Go test, Jest" }}
+Mocking library: {{ mocking_library | join_values or "e.g., factory_boy, testfixtures" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., coverage.py, istanbul" }}
 Factory tool:             e.g., factory_boy, testdata
 
 #### Scaffolding

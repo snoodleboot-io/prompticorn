@@ -3,10 +3,10 @@
 
 Language:             {{ language or "e.g., C# 14" }}{{ (" " + runtime) if runtime else "" }}
 Runtime:              {{ engine or "e.g., .NET 10, Mono" }}
-Package Manager:      {{ package_manager or "e.g., NuGet, dotnet" }}
-Linter:               {{ linter or "e.g., StyleCop, SonarLint" }}
-Formatter:           {{ formatter or "e.g., dotnet format, ReSharper" }}
-{% if framework %}Framework:            {{ framework or "e.g., ASP.NET Core, Blazor" }}
+Package Manager:      {{ package_manager | join_values or "e.g., NuGet, dotnet" }}
+Linter:               {{ linter | join_values or "e.g., StyleCop, SonarLint" }}
+Formatter:           {{ formatter | join_values or "e.g., dotnet format, ReSharper" }}
+{% if framework %}Framework:            {{ framework | join_values or "e.g., ASP.NET Core, Blazor" }}
 {% endif %}
 
 ### Naming Conventions
@@ -67,9 +67,9 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Use BenchmarkDotNet for micro-benchmarks
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., xUnit, NUnit, MSTest" }}
-Mocking library: {{ mocking_library or "e.g., Moq, NSubstitute" }}
-Coverage tool:  {{ coverage_tool or "e.g., Coverlet, dotnet-coverage" }}
+Framework:       {{ test_framework | join_values or "e.g., xUnit, NUnit, MSTest" }}
+Mocking library: {{ mocking_library | join_values or "e.g., Moq, NSubstitute" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., Coverlet, dotnet-coverage" }}
 
 #### Scaffolding
 

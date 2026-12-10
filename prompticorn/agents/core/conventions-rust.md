@@ -4,9 +4,9 @@
 
 Language:             {{ language or "e.g., Rust 1.97" }}
 Runtime:              {{ runtime or "e.g., Native, WASM" }}
-Package Manager:      {{ package_manager or "e.g., Cargo" }}
-Linter:               {{ linter or "e.g., Clippy" }}
-Formatter:           {{ formatter or "e.g., rustfmt" }}
+Package Manager:      {{ package_manager | join_values or "e.g., Cargo" }}
+Linter:               {{ linter | join_values or "e.g., Clippy" }}
+Formatter:           {{ formatter | join_values or "e.g., rustfmt" }}
 
 ### Naming Conventions
 
@@ -37,4 +37,4 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Prefer trait bounds over generic parameters
 - Implement `Default`, `Clone`, `Debug`, `Display`, `Serialize`, `Deserialize` where appropriate
 
-{{ testing.render_testing_section(language, test_framework, coverage_targets) }}
+{{ testing.render_testing_section(language, test_framework | join_values, coverage_targets) }}

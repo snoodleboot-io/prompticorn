@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Swift 5.9" }}
 Runtime:              {{ runtime or "e.g., macOS, iOS, Linux" }}
-Package Manager:      {{ package_manager or "e.g., Swift Package Manager, CocoaPods" }}
-Linter:               {{ linter or "e.g., SwiftLint" }}
-Formatter:           {{ formatter or "e.g., SwiftFormat" }}
+Package Manager:      {{ package_manager | join_values or "e.g., Swift Package Manager, CocoaPods" }}
+Linter:               {{ linter | join_values or "e.g., SwiftLint" }}
+Formatter:           {{ formatter | join_values or "e.g., SwiftFormat" }}
 
 ### Naming Conventions
 
@@ -57,9 +57,9 @@ Statement:      {{ coverage_targets.get('statement', '') or "e.g., 85%" }}
 - Use SwiftSnapshotTesting for visual testing
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., XCTest" }}
-Mocking:        {{ mocking_library or "e.g., Mockingbird" }}
-Coverage tool:  {{ coverage_tool or "e.g., Xcode coverage" }}
+Framework:       {{ test_framework | join_values or "e.g., XCTest" }}
+Mocking:        {{ mocking_library | join_values or "e.g., Mockingbird" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., Xcode coverage" }}
 
 #### Scaffolding
 

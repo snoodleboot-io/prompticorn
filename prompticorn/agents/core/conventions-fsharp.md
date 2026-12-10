@@ -3,10 +3,10 @@
 
 Language:             {{ language or "e.g., F# 7.0" }}
 Runtime:              {{ runtime or "e.g., .NET 10" }}
-Package Manager:      {{ package_manager or "e.g., NuGet, dotnet" }}
-Linter:               {{ linter or "e.g., Fantomas" }}
-Formatter:           {{ formatter or "e.g., Fantomas" }}
-{% if framework %}Framework:            {{ framework or "e.g., Giraffe, Saturn, Fable" }}
+Package Manager:      {{ package_manager | join_values or "e.g., NuGet, dotnet" }}
+Linter:               {{ linter | join_values or "e.g., Fantomas" }}
+Formatter:           {{ formatter | join_values or "e.g., Fantomas" }}
+{% if framework %}Framework:            {{ framework | join_values or "e.g., Giraffe, Saturn, Fable" }}
 {% endif %}
 
 ### Naming Conventions
@@ -35,5 +35,5 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Use pipe operator
 
 ### Testing
-Framework:       {{ test_framework or "e.g., NUnit, xUnit, Expecto" }}
-Coverage tool:  {{ coverage_tool or "e.g., Coverlet" }}
+Framework:       {{ test_framework | join_values or "e.g., NUnit, xUnit, Expecto" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., Coverlet" }}

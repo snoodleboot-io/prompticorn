@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Clojure 1.12" }}
 Runtime:              {{ runtime or "e.g., JVM" }}
-Build tool:           {{ build_tool or "e.g., deps.edn, Leiningen" }}
-Linter:               {{ linter or "e.g., eastwood, clj-kondo" }}
-Formatter:           {{ formatter or "e.g., cljfmt" }}
+Build tool:           {{ build_tool | join_values or "e.g., deps.edn, Leiningen" }}
+Linter:               {{ linter | join_values or "e.g., eastwood, clj-kondo" }}
+Formatter:           {{ formatter | join_values or "e.g., cljfmt" }}
 
 ### Naming Conventions
 
@@ -33,6 +33,6 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Use meaningful names
 
 ### Testing
-Framework:       {{ test_framework or "e.g., clojure.test" }}
+Framework:       {{ test_framework | join_values or "e.g., clojure.test" }}
 Property tool:           e.g., test.check
-Coverage tool:  {{ coverage_tool or "e.g., cloverage" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., cloverage" }}

@@ -4,9 +4,9 @@
 
 Language:             {{ language or "e.g., Kotlin 1.9" }}
 Runtime:              {{ runtime or "e.g., JVM 21, Kotlin/JS, Kotlin/Native" }}
-Build tool:           {{ build_tool or "e.g., Gradle, Maven" }}
-Linter:               {{ linter or "e.g., ktlint, detekt" }}
-Formatter:           {{ formatter or "e.g., ktlint" }}
+Build tool:           {{ build_tool | join_values or "e.g., Gradle, Maven" }}
+Linter:               {{ linter | join_values or "e.g., ktlint, detekt" }}
+Formatter:           {{ formatter | join_values or "e.g., ktlint" }}
 
 ### Naming Conventions
 
@@ -36,4 +36,4 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Use structured concurrency
 - Use Flow for streams of data
 
-{{ testing.render_testing_section(language, test_framework, coverage_targets) }}
+{{ testing.render_testing_section(language, test_framework | join_values, coverage_targets) }}

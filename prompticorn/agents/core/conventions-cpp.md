@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., C++20, C++23" }}
 Compiler:                        e.g., GCC, Clang, MSVC
-Package Manager:      {{ package_manager or "e.g., CMake, vcpkg, Conan" }}
-Linter:               {{ linter or "e.g., clang-tidy, cppcheck" }}
-Formatter:           {{ formatter or "e.g., clang-format" }}
+Package Manager:      {{ package_manager | join_values or "e.g., CMake, vcpkg, Conan" }}
+Linter:               {{ linter | join_values or "e.g., clang-tidy, cppcheck" }}
+Formatter:           {{ formatter | join_values or "e.g., clang-format" }}
 
 ### Naming Conventions
 
@@ -61,9 +61,9 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Test parsers and input validation
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., Google Test, Catch2, doctest" }}
-Mocking:        {{ mocking_library or "e.g., Google Mock, Trompeloeil" }}
-Coverage tool:  {{ coverage_tool or "e.g., lcov, gcov, llvm-cov" }}
+Framework:       {{ test_framework | join_values or "e.g., Google Test, Catch2, doctest" }}
+Mocking:        {{ mocking_library | join_values or "e.g., Google Mock, Trompeloeil" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., lcov, gcov, llvm-cov" }}
 
 #### Scaffolding
 

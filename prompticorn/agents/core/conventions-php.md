@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., PHP 8.3" }}
 Runtime:              {{ runtime or "e.g., PHP-FPM, Laravel Octane" }}
-Package Manager:      {{ package_manager or "e.g., Composer" }}
-Linter:               {{ linter or "e.g., PHP CS Fixer, Pint" }}
-Formatter:           {{ formatter or "e.g., Pint, PHP CS Fixer" }}
+Package Manager:      {{ package_manager | join_values or "e.g., Composer" }}
+Linter:               {{ linter | join_values or "e.g., PHP CS Fixer, Pint" }}
+Formatter:           {{ formatter | join_values or "e.g., Pint, PHP CS Fixer" }}
 
 ### Naming Conventions
 
@@ -59,9 +59,9 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Use Pest or Laravel Dusk for browser testing
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., PHPUnit, Pest" }}
-Mocking:        {{ mocking_library or "e.g., Mockery, PHP-Mock" }}
-Coverage tool:  {{ coverage_tool or "e.g., Xdebug, PCOV" }}
+Framework:       {{ test_framework | join_values or "e.g., PHPUnit, Pest" }}
+Mocking:        {{ mocking_library | join_values or "e.g., Mockery, PHP-Mock" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., Xdebug, PCOV" }}
 
 #### Scaffolding
 

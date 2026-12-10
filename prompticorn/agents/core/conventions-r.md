@@ -2,9 +2,9 @@
 # Core Conventions R
 
 Language:             {{ language or "e.g., R 4.3+" }}
-Package Manager:      {{ package_manager or "e.g., renv, pacman" }}
-Linter:               {{ linter or "e.g., lintr" }}
-Formatter:           {{ formatter or "e.g., styler, formatR" }}
+Package Manager:      {{ package_manager | join_values or "e.g., renv, pacman" }}
+Linter:               {{ linter | join_values or "e.g., lintr" }}
+Formatter:           {{ formatter | join_values or "e.g., styler, formatR" }}
 
 ### Naming Conventions
 
@@ -54,9 +54,9 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Test data transformations
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., testthat, tinytest" }}
-Mocking:        {{ mocking_library or "e.g., mockery, mockr" }}
-Coverage tool:  {{ coverage_tool or "e.g., covr" }}
+Framework:       {{ test_framework | join_values or "e.g., testthat, tinytest" }}
+Mocking:        {{ mocking_library | join_values or "e.g., mockery, mockr" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., covr" }}
 
 #### Scaffolding
 

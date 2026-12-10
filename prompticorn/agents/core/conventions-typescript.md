@@ -4,10 +4,10 @@
 
 Language:             {{ language or "e.g., TypeScript 7.x" }}{{ (" " + runtime) if runtime else "" }}
 Runtime:              {{ engine or "e.g., Node 24, Deno, Bun" }}
-Package Manager:      {{ package_manager or "e.g., npm, pnpm, yarn" }}
-Linter:               {{ linter or "e.g., ESLint" }}
-Formatter:           {{ formatter or "e.g., Prettier" }}
-{% if framework %}Framework:            {{ framework or "e.g., React, Next.js, Express" }}
+Package Manager:      {{ package_manager | join_values or "e.g., npm, pnpm, yarn" }}
+Linter:               {{ linter | join_values or "e.g., ESLint" }}
+Formatter:           {{ formatter | join_values or "e.g., Prettier" }}
+{% if framework %}Framework:            {{ framework | join_values or "e.g., React, Next.js, Express" }}
 {% endif %}
 
 ### Naming Conventions
@@ -40,7 +40,7 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Use barrel files (index.ts) for clean public APIs
 - Order imports: external → internal → types (with blank lines between)
 
-{{ testing.render_testing_section(language, test_framework, coverage_targets) }}
+{{ testing.render_testing_section(language, test_framework | join_values, coverage_targets) }}
 
 ### Code Style
 - Use ESNext features (optional chaining, nullish coalescing)

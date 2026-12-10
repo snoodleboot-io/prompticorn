@@ -8,6 +8,7 @@ from prompticorn.content.content_resolver import ContentResolver, default_resolv
 from prompticorn.content.errors import InvalidUnitIdError
 from prompticorn.content.unit_id import UnitId
 from prompticorn.source_layouts import get_source_layout
+from prompticorn.spec_values import effective_linters, register_spec_filters
 from prompticorn.text_utils import strip_source_header_comments
 
 
@@ -54,6 +55,8 @@ class CoreFilesLoader:
             loader=FileSystemLoader(str(prompts_dir)),
             undefined=StrictUndefined,
         )
+        # Conventions render multi-select answers through ``join_values`` (PRO-170).
+        register_spec_filters(self.jinja_env)
 
     def get_core_files(
         self, language: str | None = None, config: dict | None = None
@@ -175,7 +178,8 @@ class CoreFilesLoader:
             "package_manager": spec.get("package_manager", ""),
             "test_framework": spec.get("test_framework", ""),
             "linter": spec.get("linter", ""),
-            "linters": spec.get("linters", ""),
+            # Follows the linter answer unless set explicitly (PRO-170).
+            "linters": effective_linters(spec),
             "formatter": spec.get("formatter", ""),
             # Testing-tool selections (PRO-69) — rendered by the conventions.
             "test_runner": spec.get("test_runner", ""),
