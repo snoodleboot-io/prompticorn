@@ -158,3 +158,25 @@ class TestNoUnbackedPlaceholderRows:
         for output in _render_both("sql", spec):
             assert _line(output, "Framework:").endswith("pgTAP")
             assert _line(output, "Coverage tool:").endswith("piggly")
+
+
+@pytest.mark.unit
+class TestShellLinter:
+    """PRO-187: the shell linting rule follows the linter answer."""
+
+    def test_prose_rule_uses_configured_linter(self):
+        for output in _render_both("shell", {"language": "shell", "linter": "bashate"}):
+            assert "- Use bashate for linting" in output
+            assert "shellcheck for linting" not in output
+            assert _line(output, "Linting:").endswith("bashate")
+
+    def test_prose_rule_defaults_to_shellcheck(self):
+        for output in _render_both("shell", {"language": "shell"}):
+            assert "- Use shellcheck for linting" in output
+
+    def test_formatter_is_not_offered_as_a_linter(self):
+        from prompticorn.questions.shell.shell_linter_question import ShellLinterQuestion
+
+        question = ShellLinterQuestion()
+        assert "shfmt" not in question.options
+        assert question.default in question.options

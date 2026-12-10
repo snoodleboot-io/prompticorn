@@ -23,7 +23,7 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Check return values of commands
 
 ### Code Style
-- Use shellcheck for linting
+- Use {{ linter | join_values or "shellcheck" }} for linting
 - Use meaningful variable names
 - Quote variables
 
