@@ -3,27 +3,26 @@ name: "dependency-update-maintenance"
 
 **Version:** 1.0
 
+Run every step from the repository root (`cd "$(git rev-parse --show-toplevel)"`)
+with the project's own package manager, manifest, lockfile, and test runner.
+
+| Ecosystem | List outdated | Upgrade | Audit | Manifest + lockfile |
+|-----------|---------------|---------|-------|---------------------|
+| Python (uv) | `uv pip list --outdated` | `uv lock --upgrade && uv sync` | `pip-audit` | `pyproject.toml`, `uv.lock` |
+| Node (npm) | `npm outdated` | `npm update` | `npm audit` | `package.json`, `package-lock.json` |
+| Go | `go list -m -u all` | `go get -u ./... && go mod tidy` | `govulncheck ./...` | `go.mod`, `go.sum` |
+| Rust | `cargo outdated` | `cargo update` | `cargo audit` | `Cargo.toml`, `Cargo.lock` |
+| Java (Maven) | `mvn versions:display-dependency-updates` | `mvn versions:use-latest-releases` | OWASP `dependency-check` | `pom.xml` |
+
 ### Weekly Dependency Check
-```bash
-cd /home/john_aven/Documents/software/prompticorn
-uv pip list --outdated
-uv pip compile pyproject.toml --dry-run
-```
+1. List outdated dependencies with the package manager.
+2. Separate major version bumps (possible breaking changes) from minor and patch.
 
 ### Monthly Security Audit
-```bash
-pip-audit  # Check for known vulnerabilities
-```
+Run the ecosystem's vulnerability audit and triage every finding.
 
-### Update Command
-```bash
-# Update all dependencies
-uv sync --upgrade
-
-# Test after update
-pytest --cov
-
-# If tests pass: commit changes
-git add pyproject.toml uv.lock
-git commit -m "chore(deps): Update dependencies [automated]"
-```
+### Update
+1. Upgrade dependencies and regenerate the lockfile.
+2. Run the full test suite, with coverage if the project measures it.
+3. If tests pass, commit the manifest and lockfile together:
+   `git commit -m "chore(deps): update dependencies"`
