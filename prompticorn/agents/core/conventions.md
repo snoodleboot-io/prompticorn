@@ -116,20 +116,20 @@ Testing conventions are language-specific. See your language's conventions file 
 
 ## Database
 
-Database:            {{ databases or "_(not specified)_" }}           e.g., PostgreSQL, DynamoDB
-Data access:         {{ data_access or "_(not specified)_" }}                e.g., Prisma, SQLAlchemy, GORM, raw SQL
+Database:            {{ databases if databases else "_(not specified)_  e.g., PostgreSQL, DynamoDB" }}
+Data access:         {{ data_access if data_access else "_(not specified)_  e.g., Prisma, SQLAlchemy, GORM, raw SQL" }}
 
 ## Git & PR Conventions
 
 Branch naming:       feat|fix|chore|docs / ticket-id - short-description
 MANDATORY WITHOUT EXCEPTION: Ticket IDs MUST be real and obtained from user-provided files, actual project tickets, or the feature request. 
 DO NOT hallucinate, invent, or use fake ticket IDs like "PROJ-123" or "#456" unless they are explicitly provided in the user's request or associated project documentation.
-Commit style:        {{ commit_style or "_(not specified)_" }}  e.g., Conventional Commits, free-form
-PR size:             {{ pr_size or "_(not specified)_" }} lines changed (soft limit)
+Commit style:        {{ commit_style if commit_style else "_(not specified)_  e.g., Conventional Commits, free-form" }}
+PR size:             {{ (pr_size ~ " lines changed (soft limit)") if pr_size else "_(not specified)_  e.g., 400 lines changed (soft limit)" }}
 
 ## Deployment
 
-Target:              {{ deploy_target or "_(not specified)_" }}  e.g., AWS Lambda, Vercel, GKE
+Target:              {{ deploy_target if deploy_target else "_(not specified)_  e.g., AWS Lambda, Vercel, GKE" }}
 
 ---
 
