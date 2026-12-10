@@ -119,8 +119,10 @@ class Builder:
         """Write standalone core/convention rule files for this builder.
 
         Only builders whose layout sets ``writes_rules`` (Kilo, Windsurf, Aider,
-        AmazonQ, Continue) emit rule files; the base implementation is a no-op so
-        the caller can invoke it uniformly.
+        AmazonQ, Continue, Copilot Chat) emit rule files, and the single-file
+        builders (Cline, Cursor, Copilot) use it to start their shared output
+        file with the core conventions once; the base implementation is a no-op
+        so the caller can invoke it uniformly.
 
         Args:
             output_dir: Root output directory.

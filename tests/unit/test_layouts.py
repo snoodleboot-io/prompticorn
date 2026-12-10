@@ -37,7 +37,13 @@ class TestLayoutCapabilities(unittest.TestCase):
             layout = get_layout(other)
             self.assertFalse(layout.writes_subagents)
             self.assertFalse(layout.writes_workflows)
-            self.assertFalse(layout.writes_rules)
+        self.assertFalse(get_layout("claude").writes_rules)
+
+    def test_single_file_layouts_write_core_preamble_via_rules(self) -> None:
+        # PRO-172: the single-file tools start their file with the core
+        # conventions once (write_rules_files) instead of once per agent.
+        for single_file in ("cline", "cursor", "copilot"):
+            self.assertTrue(get_layout(single_file).writes_rules)
 
     def test_only_claude_emits_claude_md(self) -> None:
         self.assertTrue(get_layout("claude").emits_claude_md)
