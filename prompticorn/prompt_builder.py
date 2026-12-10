@@ -16,6 +16,7 @@ from prompticorn.builders.claude_md import NO_PERSONA_LABEL, generate_claude_md
 from prompticorn.builders.convention_generator import generate_all_conventions
 from prompticorn.builders.factory import BuilderFactory
 from prompticorn.builders.layouts import get_layout
+from prompticorn.builders.skill_emitter import ensure_frontmatter, other_variant_texts
 from prompticorn.builders.template_handlers.primary_agents_handler import PrimaryAgentsHandler
 from prompticorn.content.content_resolver import default_resolver, read_variant_unit
 from prompticorn.content.errors import (
@@ -882,10 +883,15 @@ class PromptBuilder:
                 )
                 continue
 
-            # Parse to extract name and content
+            # Synthesize the frontmatter here rather than in the layout, because
+            # only here is the other variant at hand: verbose bodies have no
+            # Purpose section, and the minimal variant's is the honest one-line
+            # description of the same skill. (PRO-171)
             skill_data = {
                 "name": skill_name,
-                "full_content": skill_content,
+                "full_content": ensure_frontmatter(
+                    skill_name, skill_content, other_variant_texts(skill_name, variant)
+                ),
             }
 
             # Write skill to tool-specific location

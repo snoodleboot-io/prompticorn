@@ -1,5 +1,9 @@
 # Incident Timeline Creation (Minimal)
 
+## Purpose
+Reconstruct an incident as an accurate, timestamped sequence of events,
+decisions, and actions that a postmortem can reason from.
+
 ## Timeline Structure
 
 ```

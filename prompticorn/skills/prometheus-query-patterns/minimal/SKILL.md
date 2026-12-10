@@ -1,5 +1,9 @@
 # Prometheus Query Patterns (Minimal)
 
+## Purpose
+Write PromQL for the core service signals (request rate, error rate, latency
+percentiles, and availability) and turn them into alerts.
+
 ## Core Queries
 
 ### Request Rate (per second)

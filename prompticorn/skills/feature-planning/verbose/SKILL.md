@@ -1,6 +1,6 @@
 ---
 name: feature-planning
-description: Plan before implementing - understand scope and approach with detailed guidance
+description: Plan before implementing - understand scope and approach with detailed guidance.
 languages: [all]
 subagents: [all]
 tools_needed: [read, glob]

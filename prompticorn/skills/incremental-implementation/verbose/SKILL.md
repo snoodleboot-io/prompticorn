@@ -1,6 +1,6 @@
 ---
 name: incremental-implementation
-description: Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards
+description: Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards.
 languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [code/feature, code/bug-fix, code/refactor]
 tools_needed: [edit, write, read]

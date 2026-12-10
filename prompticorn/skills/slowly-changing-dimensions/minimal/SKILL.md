@@ -1,5 +1,9 @@
 # Slowly Changing Dimensions (Minimal)
 
+## Purpose
+Choose how a dimension table records attribute changes over time (overwrite, add
+a row, or add a column) based on how much history the analysis needs.
+
 ## Types
 
 ### Type 1: Overwrite

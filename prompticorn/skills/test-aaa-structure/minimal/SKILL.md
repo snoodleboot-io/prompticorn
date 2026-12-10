@@ -1,6 +1,6 @@
 ---
 name: test-aaa-structure
-description: Apply Arrange-Act-Assert pattern for clear tests
+description: Apply Arrange-Act-Assert pattern for clear tests.
 languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [test/unit, test/integration, code/feature]
 tools_needed: [read, write]
