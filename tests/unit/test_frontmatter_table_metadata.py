@@ -76,7 +76,10 @@ class TestEmittedTables:
         the skill and says nothing else. The emitter already derives a description
         from the body when it writes each SKILL.md; the table reuses it."""
         (row,) = ClaudeBuilder()._prepare_skills_data(["api-security"], "verbose")
-        assert row["purpose"] == "An API has no UI to hide things behind."
+        # PRO-171: the skill's own Purpose is preferred over the body's first
+        # paragraph, and the result is a whole sentence.
+        assert row["purpose"].startswith("Identify and close the failure modes specific to APIs")
+        assert row["purpose"].endswith(".")
         assert "Capability for" not in row["purpose"]
 
     def test_no_referenced_skill_falls_back_to_the_placeholder(self):
