@@ -56,6 +56,9 @@ credentials/
 !.promptosaurus/sessions/.gitkeep
 .prompticorn/sessions/
 !.prompticorn/sessions/.gitkeep
+# Written by `harness.py regen`; repeats the provenance headers already in the
+# tracked .claude/ files, and the harness verify gate does not read it (PRO-193).
+.prompticorn/provenance.json
 
 # --- Actionable Reports (active) ---
 .promptosaurus/reports/

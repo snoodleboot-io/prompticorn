@@ -197,7 +197,8 @@ directly is always wrong: the next build overwrites it. Change the source under
 `skills/`, `personas/personas.yaml` — and regenerate.
 
 ```bash
-# Fails if the tracked tree disagrees with what source produces
+# Fails if the tracked tree disagrees with what source produces (CI runs this
+# in the lint job, so a PR that changes source must commit the regenerated tree)
 uv run python tools/harness.py verify
 
 # Rebuild the tree and the golden corpus, then review both diffs

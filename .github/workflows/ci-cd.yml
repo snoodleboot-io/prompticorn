@@ -73,6 +73,12 @@ jobs:
       - name: Run type checking with pyright
         run: uv run pyright
 
+      # .claude/ and CLAUDE.md are generated and tracked. Fail when they
+      # disagree with what source produces, so drift can't pile up on main
+      # (PRO-193). Fix with: uv run python tools/harness.py regen
+      - name: Verify generated tree is in sync with source
+        run: uv run python tools/harness.py verify
+
   unit-tests:
     name: Unit Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
