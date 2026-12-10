@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from prompticorn.ir.loaders import CoreFilesLoader
 from prompticorn.prompt_builder import get_prompt_builder
@@ -102,3 +103,27 @@ def test_rebuild_replaces_rather_than_appends(tool: str, tmp_path: Path) -> None
     second = _build(tool, _PYTHON, tmp_path)
     assert _lines_equal(second, "## System") == 1
     assert len(second) == len(first)
+
+
+# PRO-182: every applyTo in copilot-instructions.md is a glob string.
+_FRONTMATTER = re.compile(r"^---\n(applyTo:[^\n]*)\n---$", re.M)
+
+
+def test_copilot_apply_to_values_are_glob_strings(tmp_path: Path) -> None:
+    text = _build("copilot", _MONOREPO, tmp_path)
+    blocks = [yaml.safe_load(m.group(1)) for m in _FRONTMATTER.finditer(text)]
+    assert blocks, "no applyTo frontmatter emitted"
+    for block in blocks:
+        assert set(block) == {"applyTo"}
+        assert isinstance(block["applyTo"], str)
+        assert block["applyTo"].startswith("**")
+    globs = [block["applyTo"] for block in blocks]
+    # Core first and everywhere; each language scoped to its extension; then
+    # one block per agent.
+    assert globs[0] == "**"
+    assert "**/*.py" in globs
+    assert "**/*.ts" in globs
+    assert len(blocks) == 3 + len(_AGENT_HEADER["copilot"].findall(text))
+    # No multi-line applyTo list of agent metadata survives anywhere.
+    assert re.search(r"^applyTo:\s*$", text, re.M) is None
+    assert "parentAgents" not in text

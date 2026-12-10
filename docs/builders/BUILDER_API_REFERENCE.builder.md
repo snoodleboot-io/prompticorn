@@ -585,9 +585,7 @@ Same as KiloBuilder.
 **build()** returns a `str` containing:
 ```yaml
 ---
-applyTo:
-  - model: "agent_name"
-  - parentAgents: []
+applyTo: '**'
 ---
 
 # Copilot Agent_Name Agent Instructions
@@ -654,9 +652,7 @@ with open(".github/instructions/code.md", "w") as f:
 
 ```yaml
 ---
-applyTo:
-  - model: "code"
-  - parentAgents: []
+applyTo: '**'
 ---
 
 # Copilot Code Agent Instructions
@@ -692,15 +688,15 @@ Specializes in review tasks.
 
 ### Key Feature: applyTo Metadata
 
-The `applyTo` field specifies when these instructions apply:
+The `applyTo` field is a comma-separated glob string naming the files the
+instructions apply to. Agent blocks take their glob from
+`Registry.copilot_apply` (`'**'` for unmapped agents); the core conventions
+block at the top of the file uses `'**'` and each language's conventions use
+`'**/*.<ext>'`:
 
 ```yaml
-applyTo:
-  - model: "code"        # Applies to 'code' mode
-  - parentAgents: []     # Applies to root agents
+applyTo: '**/*.test.*,**/*.spec.*,**/tests/**'   # the test agent
 ```
-
-This allows GitHub Copilot to apply instructions contextually.
 
 ---
 

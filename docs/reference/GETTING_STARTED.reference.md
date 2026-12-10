@@ -519,8 +519,7 @@ prompticorn switch copilot
 ---
 name: review
 description: Review code for quality and performance
-applyTo:
-  - model: code
+applyTo: '**'
 ---
 
 # Review Agent

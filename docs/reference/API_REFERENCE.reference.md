@@ -302,9 +302,7 @@ Builder for GitHub Copilot instructions files. Generates `.github/instructions/{
 
 ```markdown
 ---
-applyTo:
-  - model: "code"
-  - parentAgents: []
+applyTo: '**'
 ---
 
 # Copilot Code Agent Instructions
