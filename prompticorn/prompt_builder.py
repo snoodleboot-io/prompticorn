@@ -112,6 +112,11 @@ def _describe_personas(config: dict | None) -> str:
     while an empty list — or no key, or no config — filters down to the
     universal agents alone. Both used to read "all agents". (PRO-190)
 
+    Names are de-duplicated after alias resolution, keeping first-seen order:
+    an alias selected alongside the persona it resolves to is one persona —
+    :class:`PersonaFilter` already builds it once — and listing it twice read
+    as two. (PRO-191)
+
     Falls back to the raw ids if the registry will not load, since a cosmetic
     header must never fail a build.
     """
@@ -125,9 +130,10 @@ def _describe_personas(config: dict | None) -> str:
         registry = PersonaRegistry.from_resolver()
         source = config_file_naming(selected)
         resolved = [registry.resolve_persona(name, source=source) for name in selected]
-        return ", ".join(registry.get_display_name(name) for name in resolved)
+        names = [registry.get_display_name(name) for name in dict.fromkeys(resolved)]
     except (ContentError, KeyError, OSError, yaml.YAMLError):
-        return ", ".join(selected)
+        names = list(selected)
+    return ", ".join(dict.fromkeys(names))
 
 
 class PromptBuilder:

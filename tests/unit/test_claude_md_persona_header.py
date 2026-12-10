@@ -110,3 +110,32 @@ def test_a_deprecated_alias_renders_as_the_persona_it_resolves_to():
         label = _describe_personas({"active_personas": ["software_engineer"]})
 
     assert label == "Fullstack Software Engineer"
+
+
+@pytest.mark.parametrize(
+    "selection",
+    [
+        ["software_engineer", "fullstack_software_engineer"],
+        ["fullstack_software_engineer", "software_engineer"],
+        ["software_engineer", "software_engineer"],
+    ],
+)
+def test_an_alias_and_its_target_are_named_once(selection):
+    """Both spellings resolve to one persona, so the header names it once. (PRO-191)"""
+    with pytest.warns(DeprecatedPersonaWarning):
+        label = _describe_personas({"active_personas": selection})
+
+    assert label == "Fullstack Software Engineer"
+
+
+def test_deduplication_keeps_first_seen_order():
+    selection = ["qa_tester", "software_engineer", "fullstack_software_engineer"]
+    with pytest.warns(DeprecatedPersonaWarning):
+        label = _describe_personas({"active_personas": selection})
+
+    assert label == "QA / Tester, Fullstack Software Engineer"
+
+
+def test_fallback_ids_are_deduplicated_too():
+    """The registry-failure fallback renders raw ids; those collapse as well."""
+    assert _describe_personas({"active_personas": ["nope", "nope"]}) == "nope"
