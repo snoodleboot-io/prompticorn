@@ -2,10 +2,10 @@
 # Core Conventions JavaScript
 
 Language:             {{ language or "e.g., JavaScript ES2026" }}{{ (" " + runtime) if runtime else "" }}
-Runtime:              {{ engine or "e.g., Node.js 24, Deno, Bun" }}
-Package Manager:      {{ package_manager or "e.g., npm, pnpm, yarn" }}
-Linter:               {{ linter or "e.g., ESLint" }}
-Formatter:           {{ formatter or "e.g., Prettier" }}
+{% if engine %}Runtime:              {{ engine }}
+{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., npm, pnpm, yarn" }}
+Linter:               {{ linter | join_values or "e.g., ESLint" }}
+Formatter:           {{ formatter | join_values or "e.g., Prettier" }}
 
 ### Naming Conventions
 
@@ -63,9 +63,9 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Use `stryker-mutator` for JavaScript
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., Jest, Vitest, Mocha" }}
-Mocking library: {{ mocking_library or "e.g., jest-mock, sinon" }}
-Coverage tool:  {{ coverage_tool or "e.g., Jest coverage, c8" }}
+Framework:       {{ test_framework | join_values or "e.g., Jest, Vitest, Mocha" }}
+Mocking library: {{ mocking_library | join_values or "e.g., jest-mock, sinon" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., Jest coverage, c8" }}
 E2E tool:                    e.g., Playwright, Cypress
 
 #### Scaffolding

@@ -4,9 +4,9 @@
 
 Language:             {{ language or "e.g., Go 1.26" }}
 Runtime:              {{ runtime or "e.g., Go runtime" }}
-Package Manager:      {{ package_manager or "e.g., go mod" }}
-Linter:               {{ linter or "e.g., golangci-lint" }}
-Formatter:           {{ formatter or "e.g., gofmt, goimports" }}
+Package Manager:      {{ package_manager | join_values or "e.g., go mod" }}
+Linter:               {{ linter | join_values or "e.g., golangci-lint" }}
+Formatter:           {{ formatter | join_values or "e.g., gofmt, goimports" }}
 
 ### Naming Conventions
 
@@ -36,7 +36,7 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Group: standard library → external packages → internal packages
 - Use aliases only when necessary (e.g., `errs "errors"`)
 
-{{ testing.render_testing_section(language, test_framework, coverage_targets) }}
+{{ testing.render_testing_section(language, test_framework | join_values, coverage_targets) }}
 
 ### Code Style
 - Follow Go idioms — use `go fmt` / `gofmt`

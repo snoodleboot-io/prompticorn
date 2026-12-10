@@ -5,6 +5,7 @@ mode: subagent
 workflows:
   - scaffold-workflow
 ---
+<!-- prompticorn: unit=agent/architect layer=builtin version=0.0.0-dev.0 digest=255343611fd3bef11b66677f65c89288f523685ef20a625d738387b4221c4caa -->
 
 # Subagent - Architect Scaffold
 

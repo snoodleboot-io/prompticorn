@@ -6,6 +6,7 @@ tools: [read]
 workflows:
   - soc2-workflow
 ---
+<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=9a6b222def0730cf76fd79e7e0bded546e0134ce990401c78e80298f0b72ec68 -->
 
 # Compliance - SOC 2 (Verbose)
 

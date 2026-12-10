@@ -24,8 +24,11 @@ class ShellLinterQuestion(Question):
 
     @property
     def options(self) -> list[str]:
-        """Available options."""
-        return ["shellcheck", "shfmt", "bashate"]
+        """Available options.
+
+        shfmt is a formatter, not a linter, so it is not offered here (PRO-187).
+        """
+        return ["shellcheck", "bashate"]
 
     @property
     def default(self) -> str:

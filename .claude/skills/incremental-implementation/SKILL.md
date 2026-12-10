@@ -5,6 +5,7 @@ languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [code/feature, code/bug-fix, code/refactor]
 tools_needed: [edit, write, read]
 ---
+<!-- prompticorn: unit=skill/incremental-implementation/verbose layer=builtin version=0.0.0-dev.0 digest=7e534fdbd812ad072ded4b37eef9efb067168c39823e03f5d6dfed42a0fbc565 -->
 
 ## Instructions
 

@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=9395a32c32a3acbeab85fe592df0c3acb63bb4551473a7a8f7f5480a700350a6 -->
 # Security Hardening Checklist - Comprehensive Guide
 
 ## Overview

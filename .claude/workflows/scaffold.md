@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/architect layer=builtin version=0.0.0-dev.0 digest=845010a585b67a16eaa7728cf142d10fedb1fc6c793c7697a9f783e8134dbd7a -->
 ## Steps
 
 ### Step 1: Gather comprehensive project requirements one at a time

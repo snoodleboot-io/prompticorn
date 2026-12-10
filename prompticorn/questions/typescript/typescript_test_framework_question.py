@@ -33,3 +33,8 @@ class TypeScriptTestFrameworkQuestion(Question):
     @property
     def allow_multiple(self) -> bool:
         return False
+
+    # Explicit so the JavaScript pipeline, which reuses this question, stores
+    # the answer under ``test_framework`` rather than the dead
+    # ``typescript_test_framework`` key (PRO-173).
+    config_key = "test_framework"

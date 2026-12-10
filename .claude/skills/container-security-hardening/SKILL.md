@@ -2,6 +2,7 @@
 name: container-security-hardening
 description: "A container image is an attack surface you chose."
 ---
+<!-- prompticorn: unit=skill/container-security-hardening/verbose layer=builtin version=0.0.0-dev.0 digest=80223af84be894e9a22dfb479e356d22ea17cf3fe0d9f583e3ae6ec25f1d62a6 -->
 
 # Container Security Hardening (Verbose)
 

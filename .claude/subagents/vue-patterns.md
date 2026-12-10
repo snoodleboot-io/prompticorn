@@ -3,6 +3,7 @@ name: vue.js-patterns
 description: vue.js patterns
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/frontend layer=builtin version=0.0.0-dev.0 digest=ad0d7ccc0a77f765f4d9c8fd4a56b260752f548dd08924e4e90ac2abf57a433e -->
 
 ## Purpose
 

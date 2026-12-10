@@ -2,6 +2,7 @@
 name: model-interpretability
 description: "\"Make it interpretable\" is four different requests."
 ---
+<!-- prompticorn: unit=skill/model-interpretability/verbose layer=builtin version=0.0.0-dev.0 digest=cada7478792cf26cbf678d988ce5cdf5ac9d502083446559a26e299ec0c936b5 -->
 
 # Model Interpretability (Verbose)
 

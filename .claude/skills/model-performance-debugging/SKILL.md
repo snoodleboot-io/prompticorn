@@ -2,6 +2,7 @@
 name: model-performance-debugging
 description: "Run this before anything else."
 ---
+<!-- prompticorn: unit=skill/model-performance-debugging/verbose layer=builtin version=0.0.0-dev.0 digest=25dae948536346e4c9c15952cfa3fa5d506536ddae1de9d7ca05eb988d0aca3d -->
 
 # Model Performance Debugging (Verbose)
 

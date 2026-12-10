@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/ask layer=builtin version=0.0.0-dev.0 digest=84d17a5c2a92320243f7a33b9a708b45072291fb99bb2d094fa241dd2deab1f6 -->
 # Ask
 
 **Purpose:** Answer questions and provide explanations  

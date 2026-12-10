@@ -3,6 +3,7 @@ name: mobile-app-development
 description: mobile app development
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/frontend layer=builtin version=0.0.0-dev.0 digest=a086d5903b29fb227dfc374b4cf9a5e71c0587bc6b3852b133e01d56b9d271d6 -->
 
 ## Purpose
 

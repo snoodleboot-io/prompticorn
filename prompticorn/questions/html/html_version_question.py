@@ -32,4 +32,7 @@ class HtmlVersionQuestion(Question):
         """Default selection."""
         return "HTML5"
 
-    config_key = "html_version"
+    # conventions-html.md renders the version from ``runtime`` -- the field every
+    # *VersionQuestion stores into. ``html_version`` was read by no template
+    # (PRO-174).
+    config_key = "runtime"

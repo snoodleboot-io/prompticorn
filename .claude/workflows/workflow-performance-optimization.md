@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=c00e7853870b2919175e9ab673db693b760e0d29ff535adb19189f170f2c1d2e -->
 # Workflow Performance Optimization Workflow
 
 Making an existing workflow finish sooner and cost less, without changing what it

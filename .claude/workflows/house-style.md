@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/test layer=builtin version=0.0.0-dev.0 digest=f9fc761e6620bbb2352aa9754a5e14ff309d8ef17ce4d46ce2e8b29cf00f8c3e -->
 # House Style Enforcement Workflow (Comprehensive)
 
 ## Overview

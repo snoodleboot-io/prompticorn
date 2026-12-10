@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=497ccee2093cbbbd8ac43f88e62d8d77f1265729ea890e93bde71fe741ca0b1f -->
 # Incident
 
 **Purpose:** Manage incident response, triage, postmortems, and on-call processes  
@@ -14,15 +15,15 @@ Use this mode when managing incidents, creating runbooks, designing on-call syst
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/incident-response-security.md
+.claude/workflows/disaster-recovery.md
 ```
 
 This workflow will guide you through:
-- Overview
-- Prerequisites
-- NIST Incident Response Lifecycle
-- Timeline
-- What Went Well
+- Purpose
+- When to Use This Workflow
+- Workflow Steps
+- Key Concepts to Consider
+- Best Practices
 
 ## Subagents
 
@@ -49,6 +50,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Continuous Improvement | The purpose of a postmortem is to change the system, and that only works if people | .claude/skills/continuous-improvement/SKILL.md | When workflow requires continuous-improvement |
 | Debugging Methodology | Debugging is the scientific method under time pressure. | .claude/skills/debugging-methodology/SKILL.md | When workflow requires debugging-methodology |
 | Incident Automation | A runbook written in a wiki decays silently: the dashboard is renamed, the | .claude/skills/incident-automation/SKILL.md | When workflow requires incident-automation |
+| Incident Response Planning | A severity level is a commitment about response — who wakes up, how fast, and | .claude/skills/incident-response-planning/SKILL.md | When workflow requires incident-response-planning |
 | Incident Timeline Creation | **Server Logs:** | .claude/skills/incident-timeline-creation/SKILL.md | When workflow requires incident-timeline-creation |
 | Problem Decomposition | A stakeholder asks to make search faster. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
 | Root Cause Five Whys | 1. | .claude/skills/root-cause-five-whys/SKILL.md | When workflow requires root-cause-five-whys |
@@ -72,7 +74,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/incident-response-security.md
+   Read: .claude/workflows/disaster-recovery.md
    ```
 
 2. **Follow the workflow steps sequentially**

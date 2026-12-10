@@ -9,6 +9,7 @@ when_to_use: Before any coding, testing, or verification lane starts - this is t
 mode: subagent
 tools: [read, bash]
 ---
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=c80905c44f06d9e87ec858fb74e913ebc5a94c4b07195c28ba4df249e67fc28b -->
 
 # Environment Setup (Verbose)
 

@@ -4,9 +4,9 @@
 
 Language:             {{ language or "e.g., Python 3.14+" }}
 Runtime:              {{ runtime or "e.g., CPython 3.14, PyPy" }}
-Package Manager:      {{ package_manager or "e.g., poetry, pip, uv" }}
-Linter:               {{ linter or "e.g., Ruff, flake8" }}
-Formatter:           {{ formatter or "e.g., Ruff, Black" }}
+Package Manager:      {{ package_manager | join_values or "e.g., poetry, pip, uv" }}
+Linter:               {{ linter | join_values or "e.g., Ruff, flake8" }}
+Formatter:           {{ formatter | join_values or "e.g., Ruff, Black" }}
 Abstract Class Style: {{ abstract_class_style or "e.g., abc, interface" }}
 
 ### Naming Conventions
@@ -74,14 +74,14 @@ Environment vars:    UPPER_SNAKE_CASE always
 - All code must pass pyright strict mode before commit
 - No commits with type errors or `Any` types without explicit justification
 
-{{ testing.render_testing_section(language, test_framework, coverage_targets) }}
+{{ testing.render_testing_section(language, test_framework | join_values, coverage_targets) }}
 
-{% if test_runner or mocking_library or coverage_tool or mutation_tool or linters %}#### Testing Tools
-{% if test_runner %}- Test runner: {{ test_runner if test_runner is string else test_runner | join(', ') }}
-{% endif %}{% if mocking_library %}- Mocking library: {{ mocking_library if mocking_library is string else mocking_library | join(', ') }}
-{% endif %}{% if coverage_tool %}- Coverage tool: {{ coverage_tool if coverage_tool is string else coverage_tool | join(', ') }}
-{% endif %}{% if mutation_tool %}- Mutation tool: {{ mutation_tool if mutation_tool is string else mutation_tool | join(', ') }}
-{% endif %}{% if linters %}- Additional linters: {{ linters if linters is string else linters | join(', ') }}
+{% set extra_linters = linters | reject('in', linter if linter is sequence and linter is not string else [linter]) | list %}{% if test_runner or mocking_library or coverage_tool or mutation_tool or extra_linters %}#### Testing Tools
+{% if test_runner %}- Test runner: {{ test_runner | join_values }}
+{% endif %}{% if mocking_library %}- Mocking library: {{ mocking_library | join_values }}
+{% endif %}{% if coverage_tool %}- Coverage tool: {{ coverage_tool | join_values }}
+{% endif %}{% if mutation_tool %}- Mutation tool: {{ mutation_tool | join_values }}
+{% endif %}{% if extra_linters %}- Additional linters: {{ extra_linters | join_values }}
 {% endif %}
 {% endif %}### Code Style
 - Follow PEP 8 (enforced by Ruff)

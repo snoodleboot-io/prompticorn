@@ -9,6 +9,7 @@ mode: subagent
 workflows:
   - meta-workflow
 ---
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=fc7fa72025c8109cc3e44d5d9cac1dc4455ad45ff35773d4c05f18a52c0fbfe2 -->
 
 # Orchestrator Meta (Verbose)
 

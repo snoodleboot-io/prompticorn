@@ -2,6 +2,7 @@
 name: api-versioning-strategy
 description: "Versioning exists because you cannot deploy your clients."
 ---
+<!-- prompticorn: unit=skill/api-versioning-strategy/verbose layer=builtin version=0.0.0-dev.0 digest=f9651e76afd95af34341d0663a099eb2b9799e7294f385cd88fb3b8f5163dbd9 -->
 
 # API Versioning Strategy (Verbose)
 

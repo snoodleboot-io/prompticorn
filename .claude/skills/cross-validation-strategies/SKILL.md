@@ -2,6 +2,7 @@
 name: cross-validation-strategies
 description: "Cross-validation only estimates generalization if the split mimics the gap between"
 ---
+<!-- prompticorn: unit=skill/cross-validation-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=cd27b441d8906d807565768a90847755ac9f3bd55daddd0a4613b6022e80a1d1 -->
 
 # Cross Validation Strategies (Verbose)
 

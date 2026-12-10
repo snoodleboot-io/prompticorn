@@ -2,6 +2,7 @@
 name: message-queue-selection
 description: "Messaging systems fall into three fundamental shapes, and most bad choices come"
 ---
+<!-- prompticorn: unit=skill/message-queue-selection/verbose layer=builtin version=0.0.0-dev.0 digest=cf05805efd746e242848259d5142973ad1b1867f8c1b04df0efb0b94b2d91c4b -->
 
 # Message Queue Selection (Verbose)
 

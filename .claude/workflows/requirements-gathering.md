@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=577aa62496d3c7ffb22a2a3f72e0c4cafb1c148c9947127f68a0617e34ce3fc8 -->
 # Requirements Gathering Workflow - Comprehensive Guide
 
 ## Overview

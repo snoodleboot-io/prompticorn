@@ -3,6 +3,7 @@ name: load-&-performance-testing
 description: load & performance testing
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/qa-tester layer=builtin version=0.0.0-dev.0 digest=330c974d311d920f63a02ec4e5714e6941f7c0aa70c591d563f7e858043248dd -->
 
 ## Purpose
 

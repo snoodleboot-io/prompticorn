@@ -6,6 +6,7 @@ languages: [all]
 subagents: [all]
 tools_needed: [read, glob]
 ---
+<!-- prompticorn: unit=skill/multiagent-orchestration/verbose layer=builtin version=0.0.0-dev.0 digest=ebf7c0db42075041080e993b7e1153e9d4b4f675a504d047f4b595f73992e35a -->
 
 ## Instructions
 

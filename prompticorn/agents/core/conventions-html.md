@@ -3,8 +3,8 @@
 
 Language:             {{ language or "e.g., HTML5" }}
 Version:              {{ runtime or "e.g., HTML5, HTML4 Strict, XHTML5" }}
-Formatter:           {{ formatter or "e.g., prettier, html-beautify, djLint" }}
-Linter:               {{ linter or "e.g., htmlhint, W3C Validator" }}
+Formatter:           {{ formatter | join_values or "e.g., prettier, html-beautify, djLint" }}
+Linter:               {{ linter | join_values or "e.g., htmlhint, W3C Validator" }}
 
 ### Naming Conventions
 

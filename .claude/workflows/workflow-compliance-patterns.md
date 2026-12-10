@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=a02af9cfd49836f7f5832b66d2acd8e27410b230571ceb6215b6a2754bfb5e3f -->
 # Workflow Compliance Patterns Workflow
 
 Making a workflow produce the evidence a regulation requires, as a by-product of

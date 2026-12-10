@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=44d7a8589013bb71c06c41c47a036a11d424465ecccd1655dc949fa978d8a6cc -->
 # Analytics Setup Workflow - Comprehensive Guide
 
 ## Overview

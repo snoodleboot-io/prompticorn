@@ -6,6 +6,7 @@ tools: [bash, read, write]
 workflows:
   - strategy-for-applications-workflow
 ---
+<!-- prompticorn: unit=agent/document layer=builtin version=0.0.0-dev.0 digest=1f688c91d4af59cb5aadd34c8548ded2a75a4d213e53de475bb514da1a71689c -->
 
 # Subagent - Document Strategy for Applications
 

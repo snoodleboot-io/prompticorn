@@ -2,6 +2,7 @@
 name: time-series-preprocessing
 description: "Almost every downstream bug traces back to an index that was assumed regular and"
 ---
+<!-- prompticorn: unit=skill/time-series-preprocessing/verbose layer=builtin version=0.0.0-dev.0 digest=78410f45196a8ee1a95301290573ccd95696d0e8cde168341091b5b04f271edf -->
 
 # Time Series Preprocessing (Verbose)
 

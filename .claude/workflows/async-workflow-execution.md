@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=79afba1a08cae488aafecdff6529eff4095a42217224d76f56fe7a8ea3d4bbe9 -->
 # Async Workflow Execution Workflow
 
 How a workflow's steps run *concurrently* rather than one-at-a-time: how work is

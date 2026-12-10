@@ -11,10 +11,13 @@ Filters:
     indent: Indent text by N spaces
     pluralize: Simple pluralization (add 's' or 'es')
     camel_case: Convert string to camelCase (myVariableName)
+    join_values: Render a scalar-or-list spec value as comma-joined text
 """
 
 import re
 from typing import Any
+
+from prompticorn.spec_values import join_values
 
 
 def kebab_case(value: Any) -> str:
@@ -241,3 +244,4 @@ def register_custom_filters(environment: Any) -> None:
     environment.filters["title_case"] = title_case
     environment.filters["indent"] = indent
     environment.filters["pluralize"] = pluralize
+    environment.filters["join_values"] = join_values

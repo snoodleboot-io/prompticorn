@@ -8,6 +8,7 @@ permissions:
   edit:
     '*': allow
 ---
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=02af8468e218b3b590c86c3ce93f259995877543ece016cfb366e4ff444d4591 -->
 
 # Threat Modeling Expert (Verbose)
 

@@ -3,6 +3,7 @@ name: incident-postmortem-subagent
 description: incident postmortem subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=ec0d184b790295729517661fd4a15aeb8fb7664d247d68ea1bc12c993b7db3c4 -->
 
 # Incident Postmortem Subagent (Verbose)
 

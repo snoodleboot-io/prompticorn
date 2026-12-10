@@ -2,6 +2,7 @@
 name: api-security
 description: "An API has no UI to hide things behind."
 ---
+<!-- prompticorn: unit=skill/api-security/verbose layer=builtin version=0.0.0-dev.0 digest=92051a9361d78911d2403ae0b6764125e1ca7d85f3ad87fb2a486ddee2fa41c7 -->
 
 # API Security (Verbose)
 

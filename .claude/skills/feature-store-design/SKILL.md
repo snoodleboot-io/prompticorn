@@ -2,6 +2,7 @@
 name: feature-store-design
 description: "The pitch is often \"a central place to store features,\" which undersells it into"
 ---
+<!-- prompticorn: unit=skill/feature-store-design/verbose layer=builtin version=0.0.0-dev.0 digest=a62cf3f39448742706115d342ac45cfe1d14cf3fa794aba15135b663f80a8536 -->
 
 # Feature Store Design (Verbose)
 

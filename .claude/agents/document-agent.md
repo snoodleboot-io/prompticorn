@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/document layer=builtin version=0.0.0-dev.0 digest=993188ae1857a713be4d9ec37f85e5da8e00f2466ed19bda5431d600b4a1cf1e -->
 # Document
 
 **Purpose:** Generate documentation, READMEs, and changelogs  
@@ -14,11 +15,15 @@ Use this mode when writing or updating documentation.
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/docs.md
+.claude/workflows/decision-log.md
 ```
 
 This workflow will guide you through:
-- Steps
+- Overview
+- Context Gathering
+- Problem
+- ADR Creation
+- Context
 
 ## Subagents
 
@@ -62,7 +67,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/docs.md
+   Read: .claude/workflows/decision-log.md
    ```
 
 2. **Follow the workflow steps sequentially**

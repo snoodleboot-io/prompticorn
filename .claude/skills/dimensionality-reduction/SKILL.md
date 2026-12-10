@@ -2,6 +2,7 @@
 name: dimensionality-reduction
 description: "Reduction is a trade, not an improvement."
 ---
+<!-- prompticorn: unit=skill/dimensionality-reduction/verbose layer=builtin version=0.0.0-dev.0 digest=ba2866468e869c6755673767da3864a65b678469ceb865eed72e94db1d7ec6a8 -->
 
 # Dimensionality Reduction (Verbose)
 

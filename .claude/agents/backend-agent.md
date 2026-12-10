@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/backend layer=builtin version=0.0.0-dev.0 digest=31616a05e1de9ad280ede5a2a3ee1c887de345470cddf7128f43ad738215278f -->
 # Backend
 
 **Purpose:** Design scalable backend systems, APIs, microservices, and distributed architectures  
@@ -46,14 +47,19 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
+| Agent Tool Design | Most agent failures are tool-description failures, not reasoning failures. | .claude/skills/agent-tool-design/SKILL.md | When workflow requires agent-tool-design |
+| Api Security Hardening | TLS is either configured deliberately or inherited from a distro default written | .claude/skills/api-security-hardening/SKILL.md | When workflow requires api-security-hardening |
 | Api Versioning Strategy | Versioning exists because you cannot deploy your clients. | .claude/skills/api-versioning-strategy/SKILL.md | When workflow requires api-versioning-strategy |
 | Architecture Documentation | An ADR records one decision at the moment it is made, with the information that | .claude/skills/architecture-documentation/SKILL.md | When workflow requires architecture-documentation |
+| Authentication Design | Authentication starts with never holding the secret you are checking. | .claude/skills/authentication-design/SKILL.md | When workflow requires authentication-design |
+| Authorization Patterns | RBAC assigns permissions to roles and roles to subjects. | .claude/skills/authorization-patterns/SKILL.md | When workflow requires authorization-patterns |
 | Code Review Practices | The single highest-leverage convention in code review is prefixing every comment | .claude/skills/code-review-practices/SKILL.md | When workflow requires code-review-practices |
 | Data Model Discovery | Comprehensive process for discovering and validating data model requirements before design | .claude/skills/data-model-discovery/SKILL.md | When workflow requires data-model-discovery |
 | Data Validation Pipelines | A validation *boundary* is any point where data crosses from a system you do not | .claude/skills/data-validation-pipelines/SKILL.md | When workflow requires data-validation-pipelines |
 | Distributed Caching Design | The default, because it fails open: when the cache is unavailable, reads still | .claude/skills/distributed-caching-design/SKILL.md | When workflow requires distributed-caching-design |
 | Idempotency Patterns | **Pattern:** | .claude/skills/idempotency-patterns/SKILL.md | When workflow requires idempotency-patterns |
 | Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Llm Application Architecture | Every architectural decision in an LLM application is a trade among three | .claude/skills/llm-application-architecture/SKILL.md | When workflow requires llm-application-architecture |
 | Message Queue Selection | Messaging systems fall into three fundamental shapes, and most bad choices come | .claude/skills/message-queue-selection/SKILL.md | When workflow requires message-queue-selection |
 | Microservices Communication Patterns | Every synchronous call does two things beyond transferring data: it adds the | .claude/skills/microservices-communication-patterns/SKILL.md | When workflow requires microservices-communication-patterns |
 | Object Storage Patterns | Almost every object-storage mistake comes from carrying filesystem instincts into | .claude/skills/object-storage-patterns/SKILL.md | When workflow requires object-storage-patterns |

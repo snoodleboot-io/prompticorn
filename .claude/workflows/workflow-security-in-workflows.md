@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=857ff779d0fb383fe5edead5c1975669f42f329f4d10c536b7efc957c3975edc -->
 # Workflow Security In Workflows Workflow
 
 Securing the orchestration layer itself: what a run is allowed to do, what it

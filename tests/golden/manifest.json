@@ -2834,12 +2834,12 @@
   "monorepo::aider::minimal": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
-    "CONVENTIONS.md": "407f89e680c9c83c59964091e46bc2c4b3455c7a887bc1f6ebd9f847d43f568f"
+    "CONVENTIONS.md": "3220d66ef13cf74684ad1cdc4977d5347788a92caeff85cb2d77f4e676563d81"
   },
   "monorepo::aider::verbose": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
-    "CONVENTIONS.md": "407f89e680c9c83c59964091e46bc2c4b3455c7a887bc1f6ebd9f847d43f568f"
+    "CONVENTIONS.md": "3220d66ef13cf74684ad1cdc4977d5347788a92caeff85cb2d77f4e676563d81"
   },
   "monorepo::amazonq::minimal": {
     ".amazonq/cli-agents/ask.json": "33fb4c5463b3b11beb6c8465b8abb1d3f717e311faae4773ebe46dd8307225a5",
@@ -2941,7 +2941,7 @@
     ".amazonq/prompts/workflow-security-in-workflows.md": "5260d67f4847da2348990751c329c361360a25f3613d753f321d4063468e417d",
     ".amazonq/prompts/workflow-testing-patterns.md": "f68e2623b882d807ddf6aa3c2b8d9c18770f064dbf7125cdff83d8ae5d70204f",
     ".amazonq/rules/conventions-python.md": "d8bfe12d7f1114a2996b877782ed478378deacf3c7775cf45061ddce61f4f466",
-    ".amazonq/rules/conventions-typescript.md": "6f2bf7f95547a7ba872fa10f7f4b36cd31cbee3a5f7c6c16fc9f54dbf3fe5591",
+    ".amazonq/rules/conventions-typescript.md": "9170c4ac80db9408880d95fd60bc67ded49521a9929b77d093af534a331522c6",
     ".amazonq/rules/conventions.md": "2512ad9515b4f0f5d386461e9318f1f091e60299053e6f7f6c39a3a4072a9a1d",
     ".prompticorn/provenance.json": "900f6ea31d742e393089f3c7cb3535a55ab8352a9ae8862559bd780905b0360b"
   },
@@ -3045,7 +3045,7 @@
     ".amazonq/prompts/workflow-security-in-workflows.md": "422c25f835bb195c3433901d68c12047e8b2adc8c86585e1d07b085f071a7e7c",
     ".amazonq/prompts/workflow-testing-patterns.md": "67fca7faceac906c8f70cee38ebc21cb42059941a9195dcf3408c7367c097af2",
     ".amazonq/rules/conventions-python.md": "d8bfe12d7f1114a2996b877782ed478378deacf3c7775cf45061ddce61f4f466",
-    ".amazonq/rules/conventions-typescript.md": "6f2bf7f95547a7ba872fa10f7f4b36cd31cbee3a5f7c6c16fc9f54dbf3fe5591",
+    ".amazonq/rules/conventions-typescript.md": "9170c4ac80db9408880d95fd60bc67ded49521a9929b77d093af534a331522c6",
     ".amazonq/rules/conventions.md": "2512ad9515b4f0f5d386461e9318f1f091e60299053e6f7f6c39a3a4072a9a1d",
     ".prompticorn/provenance.json": "8ed4bd2640d4d41324398f75d51f4dc30bb2226c8caffd45c2bfeaf063f0e0c9"
   },
@@ -3054,7 +3054,7 @@
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "5931a6c13c229a42d3976a508b1f3e02d53559e57a52706398158bcae5d15b83",
     "bedrock/cloudformation/agents.yaml": "97429264dce97df780dfc8085fd77fb90f1ad334deb7bf8eda635dea0e415e85",
-    "bedrock/conventions.md": "948fe6f28cd571936ff8f554d854e15190a3b5278bb53e586e91b953775d813b",
+    "bedrock/conventions.md": "29f91ccf6e8988d4cbb8af563e217cba948163e873da742128db6f58580da1c4",
     "bedrock/invoke_example.py": "b4ebd9b3f8c8b020ad6f927ad99ef76b49ba1f07444fe843fd9e5cecffce8f01",
     "bedrock/prompts/ask.system.md": "5f3d5d63af390ec4d0e8394aa5670ca448f5a70c3535b4c8d9ebe1cdd73069f1",
     "bedrock/prompts/atdd.system.md": "722fe9d7fbc0ea3f2eccbd6f9ac7f2a0b9202e56fafa099c2a8e99e3e252c0ec",
@@ -3082,7 +3082,7 @@
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "5931a6c13c229a42d3976a508b1f3e02d53559e57a52706398158bcae5d15b83",
     "bedrock/cloudformation/agents.yaml": "97429264dce97df780dfc8085fd77fb90f1ad334deb7bf8eda635dea0e415e85",
-    "bedrock/conventions.md": "948fe6f28cd571936ff8f554d854e15190a3b5278bb53e586e91b953775d813b",
+    "bedrock/conventions.md": "29f91ccf6e8988d4cbb8af563e217cba948163e873da742128db6f58580da1c4",
     "bedrock/invoke_example.py": "b4ebd9b3f8c8b020ad6f927ad99ef76b49ba1f07444fe843fd9e5cecffce8f01",
     "bedrock/prompts/ask.system.md": "5f3d5d63af390ec4d0e8394aa5670ca448f5a70c3535b4c8d9ebe1cdd73069f1",
     "bedrock/prompts/atdd.system.md": "722fe9d7fbc0ea3f2eccbd6f9ac7f2a0b9202e56fafa099c2a8e99e3e252c0ec",
@@ -3128,7 +3128,7 @@
     ".claude/agents/test-agent.md": "f73146aedd8e277f6866d7c20e4d6e38af804dce8c659cb34776c799982e7636",
     ".claude/conventions/core/general.md": "2512ad9515b4f0f5d386461e9318f1f091e60299053e6f7f6c39a3a4072a9a1d",
     ".claude/conventions/languages/python.md": "d8bfe12d7f1114a2996b877782ed478378deacf3c7775cf45061ddce61f4f466",
-    ".claude/conventions/languages/typescript.md": "6f2bf7f95547a7ba872fa10f7f4b36cd31cbee3a5f7c6c16fc9f54dbf3fe5591",
+    ".claude/conventions/languages/typescript.md": "9170c4ac80db9408880d95fd60bc67ded49521a9929b77d093af534a331522c6",
     ".claude/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".claude/skills/anomaly-detection-techniques/SKILL.md": "30d9185ff4dfeb96d7122440a8f4bc066a3582b13ae66e2fbd9f133e83bf6854",
     ".claude/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
@@ -3372,7 +3372,7 @@
     ".claude/agents/test-agent.md": "302d06dbf225bf3c7033c9738cb3bf8802fdefb78fbcdc3ded802c1081ee9459",
     ".claude/conventions/core/general.md": "2512ad9515b4f0f5d386461e9318f1f091e60299053e6f7f6c39a3a4072a9a1d",
     ".claude/conventions/languages/python.md": "d8bfe12d7f1114a2996b877782ed478378deacf3c7775cf45061ddce61f4f466",
-    ".claude/conventions/languages/typescript.md": "6f2bf7f95547a7ba872fa10f7f4b36cd31cbee3a5f7c6c16fc9f54dbf3fe5591",
+    ".claude/conventions/languages/typescript.md": "9170c4ac80db9408880d95fd60bc67ded49521a9929b77d093af534a331522c6",
     ".claude/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
     ".claude/skills/anomaly-detection-techniques/SKILL.md": "007a494972e36d1f5683637c9a3c058ec786cd821e5dc55288b001db7ec7089e",
     ".claude/skills/api-security-hardening/SKILL.md": "32c9a650cebf19514efb79e883a87ad709b09d845642f855c605c37e3276f9b1",
@@ -3679,7 +3679,7 @@
     ".cline/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".clinerules": "1c0a39d3f204873caa36c5cc9a70d56b3f134bafc23f21f9d7fd70c025fe2097",
     ".prompticorn/provenance.json": "d94e93f6367364c35daa8e45098dffce244658bade72d2bc683d98835af7cfce",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::cline::verbose": {
     ".cline/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
@@ -3767,7 +3767,7 @@
     ".cline/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".clinerules": "5947aa850b0d47ad6d91d3dac0829ec9c4c98ac06a3af189dbdc0d52e7389f58",
     ".prompticorn/provenance.json": "b4d3aef6d37c251a9e1f8db9a4815b58ed4fad504458469aaf83d0526ff1673a",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::codex::minimal": {
     ".agents/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
@@ -3875,7 +3875,7 @@
     ".agents/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "c45c9ec7bdf265827e4dfed703211e93f6f97ee2e0aa5f8fd82d2d946eb521d7",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::codex::verbose": {
     ".agents/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
@@ -3983,7 +3983,7 @@
     ".agents/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "d1c865e0606cf058975a95fc6878d2587376dd33c8b1ded9dbf32162496a613a",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::continue::minimal": {
     ".continue/prompts/accessibility.md": "00d0a6efce0ef1d9b0a7d2ae9dc736ccb791d9986e80de16def5efd6fa72a6c1",
@@ -4070,7 +4070,7 @@
     ".continue/rules/code.md": "ae41687a10ebf6ef2a38ca99ea86c324b64b4556b5d0140a229f0a85f0d0e51a",
     ".continue/rules/conventions-core.md": "70e41ffae50b7d65730f5dc600c2f1c66b83e83e43434476f5cf418c399b18db",
     ".continue/rules/conventions-python.md": "1368bc43522fd28267b26831e90bd34e7c2d7d0701c40d424769e06bd4274770",
-    ".continue/rules/conventions-typescript.md": "40a00df6af449de206463355e8a18869b083e97449e294e31e85d8ec5a986c06",
+    ".continue/rules/conventions-typescript.md": "346f30eafbf34557d303e9eae454c27f71129661552b923524686959e919228e",
     ".continue/rules/debug.md": "e952a9a0ae18dd227aa28d8b5946efe729e5714e7b73ed2bcb71fd12058261d8",
     ".continue/rules/devops.md": "4ee2be73db4234437b23c383eea94ad3bad37b64864bd105037f886ccca5e8c8",
     ".continue/rules/enforcement.md": "7d713eb81056bced372929fee8bea2b9aef8e7506ea7254e968a4850f704e3d6",
@@ -4174,7 +4174,7 @@
     ".continue/rules/code.md": "ae41687a10ebf6ef2a38ca99ea86c324b64b4556b5d0140a229f0a85f0d0e51a",
     ".continue/rules/conventions-core.md": "70e41ffae50b7d65730f5dc600c2f1c66b83e83e43434476f5cf418c399b18db",
     ".continue/rules/conventions-python.md": "1368bc43522fd28267b26831e90bd34e7c2d7d0701c40d424769e06bd4274770",
-    ".continue/rules/conventions-typescript.md": "40a00df6af449de206463355e8a18869b083e97449e294e31e85d8ec5a986c06",
+    ".continue/rules/conventions-typescript.md": "346f30eafbf34557d303e9eae454c27f71129661552b923524686959e919228e",
     ".continue/rules/debug.md": "e952a9a0ae18dd227aa28d8b5946efe729e5714e7b73ed2bcb71fd12058261d8",
     ".continue/rules/devops.md": "4ee2be73db4234437b23c383eea94ad3bad37b64864bd105037f886ccca5e8c8",
     ".continue/rules/enforcement.md": "7d713eb81056bced372929fee8bea2b9aef8e7506ea7254e968a4850f704e3d6",
@@ -4215,7 +4215,7 @@
     ".github/agents/security.agent.md": "ae254c974e14f1033339360a1c1a94d1619f2b8d54c2ce8b76d7a35641dd7fbc",
     ".github/agents/test.agent.md": "7cdc9e8209e0629355cc0e60feccaddd09422c403488ec1c44b11c7bbc96f015",
     ".github/instructions/conventions-python.instructions.md": "b85d1c3331762d912ff279e7c69e6294c763e675558dc7ea61bc5e4a18cbfb5a",
-    ".github/instructions/conventions-typescript.instructions.md": "923379764769f02543037fa4f34d451cb8fcd798cd550b34e72107a03c4982c4",
+    ".github/instructions/conventions-typescript.instructions.md": "9eda9f7f472ca1e01ba5133573855aedc12b3431fc5372a179e77031cb99c9a6",
     ".github/instructions/core.instructions.md": "14994513cb12bcb81864512fb8e23971221545458d1e0bd46604ee4f1411e079",
     ".github/prompts/accessibility.prompt.md": "d595b89a3cad248d40e4bfb6cce9f6c87398b885e77376b5a5e7304a7d9f5492",
     ".github/prompts/analytics-setup.prompt.md": "15f05b83d82dd8578744fa78584bd19ede5787a5b7241b5e3d085613b897ef11",
@@ -4319,7 +4319,7 @@
     ".github/agents/security.agent.md": "ae254c974e14f1033339360a1c1a94d1619f2b8d54c2ce8b76d7a35641dd7fbc",
     ".github/agents/test.agent.md": "7cdc9e8209e0629355cc0e60feccaddd09422c403488ec1c44b11c7bbc96f015",
     ".github/instructions/conventions-python.instructions.md": "b85d1c3331762d912ff279e7c69e6294c763e675558dc7ea61bc5e4a18cbfb5a",
-    ".github/instructions/conventions-typescript.instructions.md": "923379764769f02543037fa4f34d451cb8fcd798cd550b34e72107a03c4982c4",
+    ".github/instructions/conventions-typescript.instructions.md": "9eda9f7f472ca1e01ba5133573855aedc12b3431fc5372a179e77031cb99c9a6",
     ".github/instructions/core.instructions.md": "14994513cb12bcb81864512fb8e23971221545458d1e0bd46604ee4f1411e079",
     ".github/prompts/accessibility.prompt.md": "86f2f9ae7f1b54995961f3ce909a4a25d16b44405a135b353237a62cfad4b7b0",
     ".github/prompts/analytics-setup.prompt.md": "855ad9493a18e3768baf6c0adba78276c22f4fdb82d8c9da0845b4c2c50524c1",
@@ -4487,7 +4487,7 @@
     ".github/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".github/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "e833a516e6f813f68858732018ba3b112b598273ead023c1bac32b6b937f146b",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::copilot::verbose": {
     ".github/copilot-instructions.md": "c7ddb99adf921688443fa9383eba72ea7f8439c7f225882cf331d9640645f66b",
@@ -4575,7 +4575,7 @@
     ".github/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".github/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".prompticorn/provenance.json": "0b7be0f79903cd129e5e98b605079ea6919819b79245bf55c6292f1a7a50d8e6",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::cursor::minimal": {
     ".cursor/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
@@ -4663,7 +4663,7 @@
     ".cursor/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".cursorrules": "c601eeaa3c03637444de7e6ab718396bcdf5ac21f102d47d35c90a86acf650c1",
     ".prompticorn/provenance.json": "3b5709da8918303bde676e9d6beb6b33a132d15210e8e0a82e822d2886779ce0",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::cursor::verbose": {
     ".cursor/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
@@ -4751,7 +4751,7 @@
     ".cursor/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".cursorrules": "7e7d323df109c70d760c4125ca0a447763d391139767ab5c9ef54584b03defce",
     ".prompticorn/provenance.json": "6c1bb832b3c23bd139550dca78230bb7aa7608461541d1fe0647bd681323fc82",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::gemini::minimal": {
     ".gemini/agents/ask.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -4937,7 +4937,7 @@
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".gemini/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "209e105da37951241a5dcefbe6b50e9282d9723cd526fd0f6d45795ad131ae7f",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::gemini::verbose": {
     ".gemini/agents/ask.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -5123,7 +5123,7 @@
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".gemini/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".prompticorn/provenance.json": "cf4a8f1d6615985c742b8931c3edc932d73afd708715428a1c6310cae81466f1",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::junie::minimal": {
     ".junie/agents/ask.md": "e5b069c20048d21d5f13b40261514f92a3aa26ff7cdfe2083fb399e3089c9a17",
@@ -5308,7 +5308,7 @@
     ".junie/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".junie/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "ca0e0a6fe8955325eb802c44cf1954a0bea34baee741abfc66d09528e678f810",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::junie::verbose": {
     ".junie/agents/ask.md": "e5b069c20048d21d5f13b40261514f92a3aa26ff7cdfe2083fb399e3089c9a17",
@@ -5493,7 +5493,7 @@
     ".junie/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".junie/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".prompticorn/provenance.json": "9a80a5731923e176066c5120ad6417dccea687350efd903c02e4ad86cb972c32",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::kilo-cli::minimal": {
     ".opencode/agents/ask.md": "77f1d565fd36f96f2d58a2a42851f4d77a2c021714d92f6f448de35186be8ae8",
@@ -5517,7 +5517,7 @@
     ".opencode/agents/security.md": "b17bba9b5d0a22f62fab0288c9f33baccf463fc5d50560443ad3dff979ecabbb",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "e7b40ec64afcc94c0124f2307f6f4c5b87818a9bf4869baefbce6ee48bdf29fa",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::kilo-cli::verbose": {
     ".opencode/agents/ask.md": "77f1d565fd36f96f2d58a2a42851f4d77a2c021714d92f6f448de35186be8ae8",
@@ -5541,7 +5541,7 @@
     ".opencode/agents/security.md": "b17bba9b5d0a22f62fab0288c9f33baccf463fc5d50560443ad3dff979ecabbb",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "e7b40ec64afcc94c0124f2307f6f4c5b87818a9bf4869baefbce6ee48bdf29fa",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::kilo-ide::minimal": {
     ".kilo/agents/ask.md": "fbca4561d8f88b69ae5ecf1b262358b0f93157a04082b9b5cfa6a65247e5eb6d",
@@ -5792,7 +5792,7 @@
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".kilo/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "18c143fd678cff60d19befe743f3506a93af8170f18619084448bbe27f4ef0b1",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::kilo-ide::verbose": {
     ".kilo/agents/ask.md": "fbca4561d8f88b69ae5ecf1b262358b0f93157a04082b9b5cfa6a65247e5eb6d",
@@ -6043,7 +6043,7 @@
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".kilo/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".prompticorn/provenance.json": "c04cda9ed72bf97a067eecdbfd1674e8bbd690129382544b57113bb0a026a026",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::roo::minimal": {
     ".prompticorn/provenance.json": "1ca97329a62d1b68d88358501e958e9b5226d4407272ebbda17926664fc5c70e",
@@ -6229,7 +6229,7 @@
     ".roo/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".roo/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".roomodes": "269e9c14b158ee15201f3a83f677eeff2c58119c527efffb4d9433fa7c3891d9",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::roo::verbose": {
     ".prompticorn/provenance.json": "743d5200503a9ef9ffe6a4c551311d3a5785d2a08aa3f46aec2b4652b8d17aa4",
@@ -6415,13 +6415,13 @@
     ".roo/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".roo/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".roomodes": "269e9c14b158ee15201f3a83f677eeff2c58119c527efffb4d9433fa7c3891d9",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::windsurf::minimal": {
     ".prompticorn/provenance.json": "6278316f9ae6b7a6c9443becb378d8383a4390eb20bdfda18c3d1aa56700e984",
     ".windsurf/rules/conventions-core.md": "2f01b12c1cdb4646eabcce9ac3b0c07c7a0272d6ad0c1dba6835748a4ce07921",
     ".windsurf/rules/conventions-python.md": "368458cdb3cccac2afa5380dc0cf6a7b5481073a7b7bf931d25870019916646e",
-    ".windsurf/rules/conventions-typescript.md": "c71760ee757a47464001359b45b3830250904efa919752f32ac1d16c42aae4ae",
+    ".windsurf/rules/conventions-typescript.md": "e927e652de1fdad53e04e6fdb6027e850f93cdaa93c2e5d425a1f8b305c9d8b8",
     ".windsurf/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".windsurf/skills/anomaly-detection-techniques/SKILL.md": "30d9185ff4dfeb96d7122440a8f4bc066a3582b13ae66e2fbd9f133e83bf6854",
     ".windsurf/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
@@ -6608,7 +6608,7 @@
     ".prompticorn/provenance.json": "aea29d41e2b65860fbe5064395cd3dde3cc71cbe8d10f2ec380993f9cbbd92f5",
     ".windsurf/rules/conventions-core.md": "2f01b12c1cdb4646eabcce9ac3b0c07c7a0272d6ad0c1dba6835748a4ce07921",
     ".windsurf/rules/conventions-python.md": "368458cdb3cccac2afa5380dc0cf6a7b5481073a7b7bf931d25870019916646e",
-    ".windsurf/rules/conventions-typescript.md": "c71760ee757a47464001359b45b3830250904efa919752f32ac1d16c42aae4ae",
+    ".windsurf/rules/conventions-typescript.md": "e927e652de1fdad53e04e6fdb6027e850f93cdaa93c2e5d425a1f8b305c9d8b8",
     ".windsurf/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
     ".windsurf/skills/anomaly-detection-techniques/SKILL.md": "007a494972e36d1f5683637c9a3c058ec786cd821e5dc55288b001db7ec7089e",
     ".windsurf/skills/api-security-hardening/SKILL.md": "32c9a650cebf19514efb79e883a87ad709b09d845642f855c605c37e3276f9b1",
@@ -6896,7 +6896,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".agents/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "9d5c1f40537ad5d69d06a29daf9949c8d30f14a9bdab9990a0a5fb86dd396ad9",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "monorepo::zed::verbose": {
     ".agents/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
@@ -7003,7 +7003,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".agents/skills/vulnerability-assessment/SKILL.md": "20c49d03afa44baaf1e1168c53962fc70aeda691092f06a3eb202f3fb8259599",
     ".prompticorn/provenance.json": "2af935b68e0670294afe03d2ce21587502716c4e9c6c975ef6ad7435ed759f91",
-    "AGENTS.md": "27e70679290de2d943d9b6eb02194e36e39da19353cb881bd8b53f907c73f115"
+    "AGENTS.md": "0fa99f0c1011ada8457c29a359d506f72a12cb44af88fe4eb6c0419136017b5f"
   },
   "python-single::aider::minimal": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
@@ -9800,12 +9800,12 @@
   "typescript-single::aider::minimal": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
-    "CONVENTIONS.md": "124b2a715e60edb5373bfce4e85980d65ffcf735ac76012ff05c9d70759f78d8"
+    "CONVENTIONS.md": "f1d37921f17afb796490527f7b9fe5f8a29a4a10b685de00c1823462205f8342"
   },
   "typescript-single::aider::verbose": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
-    "CONVENTIONS.md": "124b2a715e60edb5373bfce4e85980d65ffcf735ac76012ff05c9d70759f78d8"
+    "CONVENTIONS.md": "f1d37921f17afb796490527f7b9fe5f8a29a4a10b685de00c1823462205f8342"
   },
   "typescript-single::amazonq::minimal": {
     ".amazonq/cli-agents/ask.json": "33fb4c5463b3b11beb6c8465b8abb1d3f717e311faae4773ebe46dd8307225a5",
@@ -9875,7 +9875,7 @@
     ".amazonq/prompts/workflow-performance-optimization.md": "195e3754a724363ecb61e568b0a41226599ed259a5e168c7e05aceff938e1a8a",
     ".amazonq/prompts/workflow-scaling-patterns.md": "d60fc0d132cd55391a3dff530d18e9c7ae03666d99531b8583310af9917f18e4",
     ".amazonq/prompts/workflow-testing-patterns.md": "f68e2623b882d807ddf6aa3c2b8d9c18770f064dbf7125cdff83d8ae5d70204f",
-    ".amazonq/rules/conventions-typescript.md": "6f2bf7f95547a7ba872fa10f7f4b36cd31cbee3a5f7c6c16fc9f54dbf3fe5591",
+    ".amazonq/rules/conventions-typescript.md": "9170c4ac80db9408880d95fd60bc67ded49521a9929b77d093af534a331522c6",
     ".amazonq/rules/conventions.md": "a9b29e10618201f127363e44611e249c323e90cff6245351aafce5304e1b562d",
     ".prompticorn/provenance.json": "6aac7db1e09f95a1e5043a06fbf189261bef2714c2cab2ebe8f720a3935b1484"
   },
@@ -9947,7 +9947,7 @@
     ".amazonq/prompts/workflow-performance-optimization.md": "f8f8d0e49270fcc3ad3d7690cce919816edad7739208454cf01b0925e9b517d4",
     ".amazonq/prompts/workflow-scaling-patterns.md": "f472b8a729e5afabe2d2001676c5d321b368f0dbd0ebbd9f2cdd492717086b25",
     ".amazonq/prompts/workflow-testing-patterns.md": "67fca7faceac906c8f70cee38ebc21cb42059941a9195dcf3408c7367c097af2",
-    ".amazonq/rules/conventions-typescript.md": "6f2bf7f95547a7ba872fa10f7f4b36cd31cbee3a5f7c6c16fc9f54dbf3fe5591",
+    ".amazonq/rules/conventions-typescript.md": "9170c4ac80db9408880d95fd60bc67ded49521a9929b77d093af534a331522c6",
     ".amazonq/rules/conventions.md": "a9b29e10618201f127363e44611e249c323e90cff6245351aafce5304e1b562d",
     ".prompticorn/provenance.json": "99b944aa2dd53a2f6c80e1d8ed139f76a49d65279e16195cdf1ca7c540901553"
   },
@@ -9956,7 +9956,7 @@
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "381c4903d77c9c73112f0a0374b62106a61e8db9a456eadf713335b31416da16",
     "bedrock/cloudformation/agents.yaml": "0c998d712c39833e6ab6d7e26eb2a40614488deacdb5a8f1c03ed57c54c2e166",
-    "bedrock/conventions.md": "6d783f558c9280aee668069d03c3fac55e2dfc43c41878a3a823789cf114916b",
+    "bedrock/conventions.md": "2af1d84d8e2c212b5920152737dd858725a7db223df63c003e167eb20dcb1209",
     "bedrock/invoke_example.py": "b4ebd9b3f8c8b020ad6f927ad99ef76b49ba1f07444fe843fd9e5cecffce8f01",
     "bedrock/prompts/ask.system.md": "5f3d5d63af390ec4d0e8394aa5670ca448f5a70c3535b4c8d9ebe1cdd73069f1",
     "bedrock/prompts/atdd.system.md": "722fe9d7fbc0ea3f2eccbd6f9ac7f2a0b9202e56fafa099c2a8e99e3e252c0ec",
@@ -9979,7 +9979,7 @@
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "381c4903d77c9c73112f0a0374b62106a61e8db9a456eadf713335b31416da16",
     "bedrock/cloudformation/agents.yaml": "0c998d712c39833e6ab6d7e26eb2a40614488deacdb5a8f1c03ed57c54c2e166",
-    "bedrock/conventions.md": "6d783f558c9280aee668069d03c3fac55e2dfc43c41878a3a823789cf114916b",
+    "bedrock/conventions.md": "2af1d84d8e2c212b5920152737dd858725a7db223df63c003e167eb20dcb1209",
     "bedrock/invoke_example.py": "b4ebd9b3f8c8b020ad6f927ad99ef76b49ba1f07444fe843fd9e5cecffce8f01",
     "bedrock/prompts/ask.system.md": "5f3d5d63af390ec4d0e8394aa5670ca448f5a70c3535b4c8d9ebe1cdd73069f1",
     "bedrock/prompts/atdd.system.md": "722fe9d7fbc0ea3f2eccbd6f9ac7f2a0b9202e56fafa099c2a8e99e3e252c0ec",
@@ -10014,7 +10014,7 @@
     ".claude/agents/review-agent.md": "3c24956fe9fcc49163980640740b8f873ac8147a5e4bd2381bd1c7b52303e931",
     ".claude/agents/test-agent.md": "84b2502ca4ee434743e361a8d52ebeb784fd259511c058790bb31b4d4ca6c7b6",
     ".claude/conventions/core/general.md": "a9b29e10618201f127363e44611e249c323e90cff6245351aafce5304e1b562d",
-    ".claude/conventions/languages/typescript.md": "6f2bf7f95547a7ba872fa10f7f4b36cd31cbee3a5f7c6c16fc9f54dbf3fe5591",
+    ".claude/conventions/languages/typescript.md": "9170c4ac80db9408880d95fd60bc67ded49521a9929b77d093af534a331522c6",
     ".claude/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".claude/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
     ".claude/skills/api-versioning-strategy/SKILL.md": "e6d2f17ca2719aec2fe79f24f571d8bc5def4f23cdfd5ff7babcc758e8a83cbb",
@@ -10172,7 +10172,7 @@
     ".claude/agents/review-agent.md": "7de72156e60d385f260339e537190fea70144aa42506b02146f50adbc23eff81",
     ".claude/agents/test-agent.md": "fdb91d54f86bacbfeb5090fb3e5401b5790de2fed02c5098da58ae3de75a0c3d",
     ".claude/conventions/core/general.md": "a9b29e10618201f127363e44611e249c323e90cff6245351aafce5304e1b562d",
-    ".claude/conventions/languages/typescript.md": "6f2bf7f95547a7ba872fa10f7f4b36cd31cbee3a5f7c6c16fc9f54dbf3fe5591",
+    ".claude/conventions/languages/typescript.md": "9170c4ac80db9408880d95fd60bc67ded49521a9929b77d093af534a331522c6",
     ".claude/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
     ".claude/skills/api-security-hardening/SKILL.md": "32c9a650cebf19514efb79e883a87ad709b09d845642f855c605c37e3276f9b1",
     ".claude/skills/api-versioning-strategy/SKILL.md": "f9651e76afd95af34341d0663a099eb2b9799e7294f385cd88fb3b8f5163dbd9",
@@ -10367,9 +10367,9 @@
     ".cline/skills/user-needs-discovery/SKILL.md": "c8c63b6df772a8f00541a37ff2317c25b102115094f701b6caf49b78a60a38e1",
     ".cline/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
-    ".clinerules": "923150a736533f999e3b7337412096d342324932356d35c649e78a701329036b",
+    ".clinerules": "4ff01dbc47f4b76d737cd41a69b259430612894f8bd929f48039f9dae51e8967",
     ".prompticorn/provenance.json": "8f37f67d00b24d48175ec02070a455369d50406d9531ebc7c5a064dae4c042e8",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::cline::verbose": {
     ".cline/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
@@ -10425,9 +10425,9 @@
     ".cline/skills/user-needs-discovery/SKILL.md": "5ca2076d82f08a311eb0d534b6845b27420373be936e03cac01ba4b70a475208",
     ".cline/skills/user-testing-methods/SKILL.md": "ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
-    ".clinerules": "5e4cf69da75bdeafe43eb500c77364dc91a4579dd4bbf0c17004dbaba16964e8",
+    ".clinerules": "02a4ca9303497af27a2623359cda3638b968c2ee07190003a5fd66fe206f21a7",
     ".prompticorn/provenance.json": "7cd7eeedb5875d6b5365aa2e543c66b6089c8da2024a8a9b03758c1c590a8673",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::codex::minimal": {
     ".agents/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
@@ -10500,7 +10500,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "1c90e3526dc0c613bfc7a0208780124b87a6e5062eb0eb3af1df1a008e10fcc6",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::codex::verbose": {
     ".agents/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
@@ -10573,7 +10573,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "ed4e9e813ba39186750b60d4cd65d5b6efbe34d096bbd688b9857fce032283df",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::continue::minimal": {
     ".continue/prompts/accessibility.md": "00d0a6efce0ef1d9b0a7d2ae9dc736ccb791d9986e80de16def5efd6fa72a6c1",
@@ -10633,7 +10633,7 @@
     ".continue/rules/backend.md": "469aa2e3a9f62abbe5b26a96f5ee0223efdb4ba4e1f9d3310ffbeff4b82e3bc5",
     ".continue/rules/code.md": "ae41687a10ebf6ef2a38ca99ea86c324b64b4556b5d0140a229f0a85f0d0e51a",
     ".continue/rules/conventions-core.md": "40666d4cd340e1a2f6fc2a7f355b62184b6f8e799491303a7dd20e99417b25bd",
-    ".continue/rules/conventions-typescript.md": "40a00df6af449de206463355e8a18869b083e97449e294e31e85d8ec5a986c06",
+    ".continue/rules/conventions-typescript.md": "346f30eafbf34557d303e9eae454c27f71129661552b923524686959e919228e",
     ".continue/rules/debug.md": "e952a9a0ae18dd227aa28d8b5946efe729e5714e7b73ed2bcb71fd12058261d8",
     ".continue/rules/enforcement.md": "7d713eb81056bced372929fee8bea2b9aef8e7506ea7254e968a4850f704e3d6",
     ".continue/rules/explain.md": "73b61140107eba205e822e5a046691545a09104be0ce4a5d5e446ee93d491093",
@@ -10705,7 +10705,7 @@
     ".continue/rules/backend.md": "469aa2e3a9f62abbe5b26a96f5ee0223efdb4ba4e1f9d3310ffbeff4b82e3bc5",
     ".continue/rules/code.md": "ae41687a10ebf6ef2a38ca99ea86c324b64b4556b5d0140a229f0a85f0d0e51a",
     ".continue/rules/conventions-core.md": "40666d4cd340e1a2f6fc2a7f355b62184b6f8e799491303a7dd20e99417b25bd",
-    ".continue/rules/conventions-typescript.md": "40a00df6af449de206463355e8a18869b083e97449e294e31e85d8ec5a986c06",
+    ".continue/rules/conventions-typescript.md": "346f30eafbf34557d303e9eae454c27f71129661552b923524686959e919228e",
     ".continue/rules/debug.md": "e952a9a0ae18dd227aa28d8b5946efe729e5714e7b73ed2bcb71fd12058261d8",
     ".continue/rules/enforcement.md": "7d713eb81056bced372929fee8bea2b9aef8e7506ea7254e968a4850f704e3d6",
     ".continue/rules/explain.md": "73b61140107eba205e822e5a046691545a09104be0ce4a5d5e446ee93d491093",
@@ -10735,7 +10735,7 @@
     ".github/agents/refactor.agent.md": "fa32eb7dfe5ff3e58f4c4ce6c425b54309018ab39f4989e0323830db409b4bf9",
     ".github/agents/review.agent.md": "a839b22dab90efc8da1beda86f4c4020d6abbfa53536ba8dd4212a956ff66d8c",
     ".github/agents/test.agent.md": "7cdc9e8209e0629355cc0e60feccaddd09422c403488ec1c44b11c7bbc96f015",
-    ".github/instructions/conventions-typescript.instructions.md": "923379764769f02543037fa4f34d451cb8fcd798cd550b34e72107a03c4982c4",
+    ".github/instructions/conventions-typescript.instructions.md": "9eda9f7f472ca1e01ba5133573855aedc12b3431fc5372a179e77031cb99c9a6",
     ".github/instructions/core.instructions.md": "e41a4076cb6b55e1d4782a3c9d401bfbf1cae0e83b5dc8a968e3582e33f73a93",
     ".github/prompts/accessibility.prompt.md": "d595b89a3cad248d40e4bfb6cce9f6c87398b885e77376b5a5e7304a7d9f5492",
     ".github/prompts/api-design.prompt.md": "a0adc4f7736491fff0f685600f39f1fa5c0fe523ea6babcd1824eb12f7bfbdd7",
@@ -10807,7 +10807,7 @@
     ".github/agents/refactor.agent.md": "fa32eb7dfe5ff3e58f4c4ce6c425b54309018ab39f4989e0323830db409b4bf9",
     ".github/agents/review.agent.md": "a839b22dab90efc8da1beda86f4c4020d6abbfa53536ba8dd4212a956ff66d8c",
     ".github/agents/test.agent.md": "7cdc9e8209e0629355cc0e60feccaddd09422c403488ec1c44b11c7bbc96f015",
-    ".github/instructions/conventions-typescript.instructions.md": "923379764769f02543037fa4f34d451cb8fcd798cd550b34e72107a03c4982c4",
+    ".github/instructions/conventions-typescript.instructions.md": "9eda9f7f472ca1e01ba5133573855aedc12b3431fc5372a179e77031cb99c9a6",
     ".github/instructions/core.instructions.md": "e41a4076cb6b55e1d4782a3c9d401bfbf1cae0e83b5dc8a968e3582e33f73a93",
     ".github/prompts/accessibility.prompt.md": "86f2f9ae7f1b54995961f3ce909a4a25d16b44405a135b353237a62cfad4b7b0",
     ".github/prompts/api-design.prompt.md": "54ba3eec2b77cd59583496579596a77b68cebb3395de263248f5e846a5ff0df9",
@@ -10864,7 +10864,7 @@
     ".prompticorn/provenance.json": "1bbd39a15c37462dce1ba74b19526ccbfeffa1ff4dff157d3e309bfa2ec24fcd"
   },
   "typescript-single::copilot::minimal": {
-    ".github/copilot-instructions.md": "82bbb7f3c81ea1a940df521309ae57850d80d48905534838f1c7b978e798b5a9",
+    ".github/copilot-instructions.md": "51eabc15c49b64dd357b9d69011257ecd192b3c802b350fa5638c700e1db3f93",
     ".github/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".github/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
     ".github/skills/api-versioning-strategy/SKILL.md": "e6d2f17ca2719aec2fe79f24f571d8bc5def4f23cdfd5ff7babcc758e8a83cbb",
@@ -10919,10 +10919,10 @@
     ".github/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".github/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "cee962f07d82e0a2edba36788c9890fcf596c3011a8b641cec5b370eee868c1d",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::copilot::verbose": {
-    ".github/copilot-instructions.md": "96e52533cf7d6e05d0cbf72877bf79669a701f4f60e610b24286d764c545193f",
+    ".github/copilot-instructions.md": "2bdccaaabc4c86bb96e8b48daec8b89ef61b6923bf52c2e1fa758e18c1bedf24",
     ".github/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
     ".github/skills/api-security-hardening/SKILL.md": "32c9a650cebf19514efb79e883a87ad709b09d845642f855c605c37e3276f9b1",
     ".github/skills/api-versioning-strategy/SKILL.md": "f9651e76afd95af34341d0663a099eb2b9799e7294f385cd88fb3b8f5163dbd9",
@@ -10977,7 +10977,7 @@
     ".github/skills/user-testing-methods/SKILL.md": "ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d",
     ".github/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".prompticorn/provenance.json": "d27ba35b21febedd7f7146834dcab367bd7a57c36a93b0d21f016fc83a83f5b3",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::cursor::minimal": {
     ".cursor/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
@@ -11033,9 +11033,9 @@
     ".cursor/skills/user-needs-discovery/SKILL.md": "c8c63b6df772a8f00541a37ff2317c25b102115094f701b6caf49b78a60a38e1",
     ".cursor/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
-    ".cursorrules": "4cb539d0a34ddef71001c1538f3fbeafe6f0582e8743d10473a70e6afc650618",
+    ".cursorrules": "6a89aee5b1ec9af3bc728cbf85e3f5bde052523255ee2b0f87006349b412b4ff",
     ".prompticorn/provenance.json": "a660c5686a05119e209e596c128fc304b5df552514e36f4993ab78335926eee4",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::cursor::verbose": {
     ".cursor/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
@@ -11091,9 +11091,9 @@
     ".cursor/skills/user-needs-discovery/SKILL.md": "5ca2076d82f08a311eb0d534b6845b27420373be936e03cac01ba4b70a475208",
     ".cursor/skills/user-testing-methods/SKILL.md": "ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
-    ".cursorrules": "eee183c2d4c46eadc0543f38f33dc776cb49fb98857708769d36b3ee7876623a",
+    ".cursorrules": "14775678e3a65125e7306032bffa7db3537cf59a5b45380b9c989c280dd251ab",
     ".prompticorn/provenance.json": "b5de79b8e2fca75a90b46e0c661009b5f5029ba9813899b3ec4752b36e756545",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::gemini::minimal": {
     ".gemini/agents/ask.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -11218,7 +11218,7 @@
     ".gemini/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "09a731bee234da796800e65a592d5bcd37b8fe4b5ac9df9c2b27e9cec983dad8",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::gemini::verbose": {
     ".gemini/agents/ask.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -11343,7 +11343,7 @@
     ".gemini/skills/user-testing-methods/SKILL.md": "ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d",
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".prompticorn/provenance.json": "9567dfa3baecfb1be3ec4f5ed555eb76caa9cb78559a8ac67be7cf12940c8453",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::junie::minimal": {
     ".junie/agents/ask.md": "744d01436fccfee3a3d4c04021beb744e154c2c331282c98b71b6dd5688c10e2",
@@ -11467,7 +11467,7 @@
     ".junie/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".junie/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "00bb55eff1bab1670757d1f12d427215850338d167c443c692a5345ae8e7c2ad",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::junie::verbose": {
     ".junie/agents/ask.md": "744d01436fccfee3a3d4c04021beb744e154c2c331282c98b71b6dd5688c10e2",
@@ -11591,7 +11591,7 @@
     ".junie/skills/user-testing-methods/SKILL.md": "ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d",
     ".junie/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".prompticorn/provenance.json": "2e103c45676a00e3582a9f7979e999992d1583146183efd31ce63d002aebc569",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::kilo-cli::minimal": {
     ".opencode/agents/ask.md": "77f1d565fd36f96f2d58a2a42851f4d77a2c021714d92f6f448de35186be8ae8",
@@ -11610,7 +11610,7 @@
     ".opencode/agents/review.md": "07324d0958404d0e815ffe70d9435adbc648bf782edfa8f16d1096e4aa1d73de",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "d9c9c8b6d2110c03d8b4c9728b7da6281efaadb84950bbe8daa6131273345096",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::kilo-cli::verbose": {
     ".opencode/agents/ask.md": "77f1d565fd36f96f2d58a2a42851f4d77a2c021714d92f6f448de35186be8ae8",
@@ -11629,7 +11629,7 @@
     ".opencode/agents/review.md": "07324d0958404d0e815ffe70d9435adbc648bf782edfa8f16d1096e4aa1d73de",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "d9c9c8b6d2110c03d8b4c9728b7da6281efaadb84950bbe8daa6131273345096",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::kilo-ide::minimal": {
     ".kilo/agents/ask.md": "f28607f3ab6091df670f0d33b16160aae3f4c90692a9f6ce9f2d924de9b5b8b9",
@@ -11735,7 +11735,7 @@
     ".kilo/commands/workflow-performance-optimization.md": "195e3754a724363ecb61e568b0a41226599ed259a5e168c7e05aceff938e1a8a",
     ".kilo/commands/workflow-scaling-patterns.md": "d60fc0d132cd55391a3dff530d18e9c7ae03666d99531b8583310af9917f18e4",
     ".kilo/commands/workflow-testing-patterns.md": "f68e2623b882d807ddf6aa3c2b8d9c18770f064dbf7125cdff83d8ae5d70204f",
-    ".kilo/rules/conventions-typescript.md": "19c39fcb5b63a4fb6a33ef5237f5ab48354e2ae0bb6dac2cf1433a3c52fe701c",
+    ".kilo/rules/conventions-typescript.md": "ecf0c0cade3cb0011724b9cdea464663ce07eb53578f7df43e2d8de18d56c96b",
     ".kilo/rules/conventions.md": "a956ed01be07b27214b449b24e8d4f81d9c5aca48c019fc42f18a1ae7ac22a77",
     ".kilo/rules/decision-log-template.md": "3caf00f46ebbfb3e84749edc18f9879d3f6a0123b22c7e90da642548af97840e",
     ".kilo/rules/session-troubleshooting.md": "4c5d11691d441fb06212df87172f035196a093f2cfcf8ddff8c74a0359aac6ba",
@@ -11795,7 +11795,7 @@
     ".kilo/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "da9ab4fdda9b2c107d5d25253ea54c560a5585dbe8e96e2e74856b60bc1423ea",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::kilo-ide::verbose": {
     ".kilo/agents/ask.md": "f28607f3ab6091df670f0d33b16160aae3f4c90692a9f6ce9f2d924de9b5b8b9",
@@ -11901,7 +11901,7 @@
     ".kilo/commands/workflow-performance-optimization.md": "f8f8d0e49270fcc3ad3d7690cce919816edad7739208454cf01b0925e9b517d4",
     ".kilo/commands/workflow-scaling-patterns.md": "f472b8a729e5afabe2d2001676c5d321b368f0dbd0ebbd9f2cdd492717086b25",
     ".kilo/commands/workflow-testing-patterns.md": "67fca7faceac906c8f70cee38ebc21cb42059941a9195dcf3408c7367c097af2",
-    ".kilo/rules/conventions-typescript.md": "19c39fcb5b63a4fb6a33ef5237f5ab48354e2ae0bb6dac2cf1433a3c52fe701c",
+    ".kilo/rules/conventions-typescript.md": "ecf0c0cade3cb0011724b9cdea464663ce07eb53578f7df43e2d8de18d56c96b",
     ".kilo/rules/conventions.md": "a956ed01be07b27214b449b24e8d4f81d9c5aca48c019fc42f18a1ae7ac22a77",
     ".kilo/rules/decision-log-template.md": "3caf00f46ebbfb3e84749edc18f9879d3f6a0123b22c7e90da642548af97840e",
     ".kilo/rules/session-troubleshooting.md": "4c5d11691d441fb06212df87172f035196a093f2cfcf8ddff8c74a0359aac6ba",
@@ -11961,7 +11961,7 @@
     ".kilo/skills/user-testing-methods/SKILL.md": "ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d",
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".prompticorn/provenance.json": "c533d92d72965da431869d25c34551324eea886ecfcabe7b60dc81ddcca4b85b",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::roo::minimal": {
     ".prompticorn/provenance.json": "518a97ec5c7c125a5ad92cc397f021d897edffbd5ee12436e304e510f356fc43",
@@ -12086,7 +12086,7 @@
     ".roo/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".roo/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".roomodes": "ee5cdd95088a823715f34007bb5e7c807368e93c5ce5c0ce308ee57c8088d219",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::roo::verbose": {
     ".prompticorn/provenance.json": "ed8951c1edb0b400ee743269e642f6ec571ba2aa3f39536f2dec735449110d5a",
@@ -12211,12 +12211,12 @@
     ".roo/skills/user-testing-methods/SKILL.md": "ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d",
     ".roo/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".roomodes": "ee5cdd95088a823715f34007bb5e7c807368e93c5ce5c0ce308ee57c8088d219",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::windsurf::minimal": {
     ".prompticorn/provenance.json": "8e29c03831767f1c11aa29ca1c7405e7f81c7b1b9bd9340f745fbc31ab1698b0",
     ".windsurf/rules/conventions-core.md": "0afb70750954a712a341aa3bcbc567d92b6a2c0b156b98f537238b3f4edb49ac",
-    ".windsurf/rules/conventions-typescript.md": "c71760ee757a47464001359b45b3830250904efa919752f32ac1d16c42aae4ae",
+    ".windsurf/rules/conventions-typescript.md": "e927e652de1fdad53e04e6fdb6027e850f93cdaa93c2e5d425a1f8b305c9d8b8",
     ".windsurf/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".windsurf/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
     ".windsurf/skills/api-versioning-strategy/SKILL.md": "e6d2f17ca2719aec2fe79f24f571d8bc5def4f23cdfd5ff7babcc758e8a83cbb",
@@ -12341,7 +12341,7 @@
   "typescript-single::windsurf::verbose": {
     ".prompticorn/provenance.json": "93871ae32e8ab12c3a190f3c052586a108be10c80794df476f42e9057a7a67a2",
     ".windsurf/rules/conventions-core.md": "0afb70750954a712a341aa3bcbc567d92b6a2c0b156b98f537238b3f4edb49ac",
-    ".windsurf/rules/conventions-typescript.md": "c71760ee757a47464001359b45b3830250904efa919752f32ac1d16c42aae4ae",
+    ".windsurf/rules/conventions-typescript.md": "e927e652de1fdad53e04e6fdb6027e850f93cdaa93c2e5d425a1f8b305c9d8b8",
     ".windsurf/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
     ".windsurf/skills/api-security-hardening/SKILL.md": "32c9a650cebf19514efb79e883a87ad709b09d845642f855c605c37e3276f9b1",
     ".windsurf/skills/api-versioning-strategy/SKILL.md": "f9651e76afd95af34341d0663a099eb2b9799e7294f385cd88fb3b8f5163dbd9",
@@ -12533,7 +12533,7 @@
     ".agents/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "365f8d7a3c038dc07cf8decc199253da51691219219698ac12741302c4d73c8b",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   },
   "typescript-single::zed::verbose": {
     ".agents/skills/agent-tool-design/SKILL.md": "720b6f2832efb872931ee89bf88d6fe04e4e7a6575dfb61f8b1709cb1f9307ab",
@@ -12605,6 +12605,6 @@
     ".agents/skills/user-testing-methods/SKILL.md": "ea9c51bf4d2f6d9ec83d8a7d4109cd7698e44ad6ddbf42f0c05f3d6fa1a79c4d",
     ".agents/skills/ux-writing-guidelines/SKILL.md": "e6d953644ff2bf85e7a68094d70169592e02b6eee1141d60fae704a4d7076649",
     ".prompticorn/provenance.json": "66f5e5382aa22366754ce9c02b02e40596fa7779f2112b802049f40d419f1421",
-    "AGENTS.md": "25f138d0774417ca3ca1bb79bc4b9dd58f061dea286eed6f36a141c458c2b7ab"
+    "AGENTS.md": "59da9a7b40641e898a961bdbfae2a45776543bab927b086d1d30314f25782a2a"
   }
 }

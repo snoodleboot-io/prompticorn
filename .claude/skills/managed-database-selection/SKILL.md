@@ -2,6 +2,7 @@
 name: managed-database-selection
 description: "The most expensive database mistakes are made before a single row is written, by"
 ---
+<!-- prompticorn: unit=skill/managed-database-selection/verbose layer=builtin version=0.0.0-dev.0 digest=443dc07a801c28a88da4ed48c3918ca43b62b09ed5c5a235b2d4d957ccc3be03 -->
 
 # Managed Database Selection (Verbose)
 

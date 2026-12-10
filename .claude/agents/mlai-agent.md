@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/mlai layer=builtin version=0.0.0-dev.0 digest=12ab8f97af8136fb834be673a15eb071e95d7bbecda70cd9f5b5dfbf7a4bac81 -->
 # Mlai
 
 **Purpose:** Design machine learning pipelines, model training, deployment, and inference systems with specialized expertise  

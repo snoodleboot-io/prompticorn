@@ -5,6 +5,7 @@ languages: [all]
 subagents: [architect/data-model, architect/scaffold]
 tools_needed: [write]
 ---
+<!-- prompticorn: unit=skill/mermaid-erd-creation/verbose layer=builtin version=0.0.0-dev.0 digest=f8be3601de3e6aa8304a29ce29997bb1162605cbb179d0591f07fd02bf1e5763 -->
 
 ## Mermaid ERD Creation Guide
 

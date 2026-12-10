@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/code layer=builtin version=0.0.0-dev.0 digest=925393f0e47ba4feeb06a6dcf4d37163136e36b08900dd7bce9d50cbb8c6f2c9 -->
 # Code
 
 **Purpose:** Implement features and make direct code changes  

@@ -3,6 +3,7 @@ name: storage-solutions
 description: storage solutions
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/backend layer=builtin version=0.0.0-dev.0 digest=dcecb8c20a057a7e97d95b28da465162e05d648f0f1a43ccb64e0350ed4f78e0 -->
 
 ## Purpose
 

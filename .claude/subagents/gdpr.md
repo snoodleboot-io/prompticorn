@@ -6,6 +6,7 @@ tools: [read]
 workflows:
   - gdpr-workflow
 ---
+<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=138d7be8e29668345aadf27a9d971fb2914e600856bc818fa2ba932e4947679a -->
 
 # Compliance - GDPR (Verbose)
 

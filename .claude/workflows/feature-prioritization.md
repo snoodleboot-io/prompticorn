@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=19dd7b44945e9492ec905aa3074d23ea2d01fb66f46540cdd7fdbae83766b89d -->
 # Feature Prioritization Workflow - Comprehensive Guide
 
 ## Overview

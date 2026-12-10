@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Objective-C" }}
 Runtime:              {{ runtime or "e.g., macOS, iOS" }}
-Package Manager:      {{ package_manager or "e.g., CocoaPods, Carthage" }}
-Linter:               {{ linter or "e.g., clang-tidy" }}
-Formatter:           {{ formatter or "e.g., clang-format" }}
+Package Manager:      {{ package_manager | join_values or "e.g., CocoaPods, Carthage" }}
+Linter:               {{ linter | join_values or "e.g., clang-tidy" }}
+Formatter:           {{ formatter | join_values or "e.g., clang-format" }}
 
 ### Naming Conventions
 
@@ -46,6 +46,6 @@ Function:       {{ coverage_targets.get('function', '') or "e.g., 90%" }}
 - Use OCMock for mocking
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., XCTest" }}
-Mocking:        {{ mocking_library or "e.g., OCMock" }}
-Coverage tool:  {{ coverage_tool or "e.g., Xcode coverage" }}
+Framework:       {{ test_framework | join_values or "e.g., XCTest" }}
+Mocking:        {{ mocking_library | join_values or "e.g., OCMock" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., Xcode coverage" }}

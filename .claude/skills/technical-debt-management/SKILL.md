@@ -2,6 +2,7 @@
 name: technical-debt-management
 description: "Debt that exists only in engineers' heads cannot be prioritised, funded, or"
 ---
+<!-- prompticorn: unit=skill/technical-debt-management/verbose layer=builtin version=0.0.0-dev.0 digest=e0ed8e41365b78f6177c57fdacb7fab940d1b5a3d3c4bd680af7704ecd0afe12 -->
 
 # Technical Debt Management (Verbose)
 

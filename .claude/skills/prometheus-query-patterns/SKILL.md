@@ -2,6 +2,7 @@
 name: prometheus-query-patterns
 description: "rate(http_requests_total[5m])"
 ---
+<!-- prompticorn: unit=skill/prometheus-query-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=39f3c6401e9b7fe044f710bff83fd3fca956150893d015137c73e5c916a333c3 -->
 
 # Prometheus Query Patterns (Verbose)
 

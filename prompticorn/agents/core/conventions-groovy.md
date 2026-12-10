@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Groovy 4.0" }}
 Runtime:              {{ runtime or "e.g., JVM" }}
-Package Manager:      {{ package_manager or "e.g., Gradle" }}
-Linter:               {{ linter or "e.g., CodeNarc" }}
-Formatter:           {{ formatter or "e.g., groovyfmt" }}
+Package Manager:      {{ package_manager | join_values or "e.g., Gradle" }}
+Linter:               {{ linter | join_values or "e.g., CodeNarc" }}
+Formatter:           {{ formatter | join_values or "e.g., groovyfmt" }}
 
 ### Naming Conventions
 
@@ -30,5 +30,5 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Follow Groovy style guide
 
 ### Testing
-Framework:       {{ test_framework or "e.g., Spock" }}
-Coverage tool:  {{ coverage_tool or "e.g., JaCoCo" }}
+Framework:       {{ test_framework | join_values or "e.g., Spock" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., JaCoCo" }}

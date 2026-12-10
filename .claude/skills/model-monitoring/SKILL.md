@@ -2,6 +2,7 @@
 name: model-monitoring
 description: "The layers trade timeliness against definitiveness."
 ---
+<!-- prompticorn: unit=skill/model-monitoring/verbose layer=builtin version=0.0.0-dev.0 digest=3927cb69b5b737099b67fec8da7defc98b0c8c1f54247ad13fbc12c69e32349e -->
 
 # Model Monitoring (Verbose)
 

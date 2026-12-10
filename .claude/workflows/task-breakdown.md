@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/plan layer=builtin version=0.0.0-dev.0 digest=5f692c9cf332c62261eee6513848bca9e8ba6452950ce1bb790bbde102351960 -->
 # Task Breakdown Workflow (Verbose)
 
 ## Purpose

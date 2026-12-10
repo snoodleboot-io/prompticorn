@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/migration layer=builtin version=0.0.0-dev.0 digest=284f565f434bce85428129276fdf1b4566919fc30362462024bebeed3614d7ff -->
 # Migration
 
 **Purpose:** Handle dependency upgrades and framework migrations  
@@ -14,15 +15,15 @@ Use this mode when upgrading dependencies or migrating between frameworks.
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/dependency-upgrade.md
+.claude/workflows/dependency-update-maintenance.md
 ```
 
 This workflow will guide you through:
-- Steps
-- Summary
-- Changes
-- 
-- Testing
+- Quick Reference
+- Monthly Scheduled Update (First Monday of Month)
+- Weekly Security Check (Every Wednesday)
+- Decision Tree
+- Rollback Procedure
 
 ## Subagents
 
@@ -65,7 +66,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/dependency-upgrade.md
+   Read: .claude/workflows/dependency-update-maintenance.md
    ```
 
 2. **Follow the workflow steps sequentially**

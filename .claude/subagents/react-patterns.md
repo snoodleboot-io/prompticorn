@@ -3,6 +3,7 @@ name: react-patterns-&-best-practices
 description: react patterns & best practices
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/frontend layer=builtin version=0.0.0-dev.0 digest=5835cf26a3855e356cde541ea7dd95518b082c2703d790334ea7698ce8c3c48c -->
 
 ## Purpose
 

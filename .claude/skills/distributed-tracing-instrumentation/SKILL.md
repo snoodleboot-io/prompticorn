@@ -2,6 +2,7 @@
 name: distributed-tracing-instrumentation
 description: "User Request"
 ---
+<!-- prompticorn: unit=skill/distributed-tracing-instrumentation/verbose layer=builtin version=0.0.0-dev.0 digest=9c8c00613b8ddc82f58c1e98349dce4bcb8e5294172c8c5d15516ff41a9e8f0a -->
 
 # Distributed Tracing Instrumentation (Verbose)
 

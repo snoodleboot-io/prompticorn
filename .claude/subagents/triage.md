@@ -3,6 +3,7 @@ name: incident-triage-subagent
 description: incident triage subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=6aaf8208f5c4941bd8e2a3f081a19f109fe3cf88aa10cf0b91613b91cd644526 -->
 
 # Incident Triage Subagent (Verbose)
 

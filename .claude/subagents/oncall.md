@@ -3,6 +3,7 @@ name: incident-on-call-subagent
 description: incident on call subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=9e0cad9fc19e3223278fa888845306280902f68c39b2f291928864e9001b8178 -->
 
 # Incident On-Call Subagent (Verbose)
 

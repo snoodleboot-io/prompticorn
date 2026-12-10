@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/explain layer=builtin version=0.0.0-dev.0 digest=8ea941266a617144df9f5a68a573a7ca27fed65c1b40ae90510b1c20cc9e9250 -->
 # Explain
 
 **Purpose:** Code walkthroughs and onboarding assistance  

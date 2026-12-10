@@ -3,6 +3,7 @@ name: aws-infrastructure
 description: aws infrastructure
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=18ee82cad7c0561fb7c267617adc7b6ff4008ddfedb5894ed7d5df3d3791b4e8 -->
 
 ## Purpose
 

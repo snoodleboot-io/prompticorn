@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=e03f463bcd69d8ae2721a377fd275c30f0a295c3c2566a517113335806605f58 -->
 # Workflow Monitoring Workflow
 
 Making workflow execution observable: what to measure, what to alert on, and how

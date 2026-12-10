@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/qa-tester layer=builtin version=0.0.0-dev.0 digest=e61e7a01cd872b039e0474f35b6f9d8d13de5b22f7cd15dd2cde66a18ca9656c -->
 # Qa-Tester
 
 **Purpose:** Design testing strategies, quality assurance processes, and automated test suites  
@@ -14,11 +15,15 @@ Use this mode when designing testing strategies, building test automation framew
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/review.md
+.claude/workflows/automated-testing.md
 ```
 
 This workflow will guide you through:
-- Code Review Workflow - Verbose
+- Purpose
+- When to Use This Workflow
+- Workflow Steps
+- Key Concepts to Consider
+- Best Practices
 
 ## Subagents
 
@@ -67,7 +72,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/review.md
+   Read: .claude/workflows/automated-testing.md
    ```
 
 2. **Follow the workflow steps sequentially**

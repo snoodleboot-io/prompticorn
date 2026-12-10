@@ -1,8 +1,8 @@
+<!-- prompticorn: unit=generated/claude-md layer=builtin version=0.0.0-dev.0 digest=80c78b01d0cb5d89a0947ce9a31bcaffc3285960d3b3d65dfd85efa51c74e54d -->
 # Claude Configuration
 
-**Last Updated:** 2026-08-15  
-**Agent Count:** 26 primary agents  
-**Persona:** Software Engineer
+**Agent Count:** 27 primary agents  
+**Persona:** None (no persona filtering — all agents)
 
 ## Core Conventions
 
@@ -25,6 +25,7 @@ Match the user's request to **ONE** agent and load **ONLY** that file.
 
 | Agent | Purpose | File Path |
 |-------|---------|-----------|
+| ai-agent | Build LLM applications, RAG systems, agents, and evaluation harnesses | .claude/agents/ai-agent.md |
 | architect-agent | System design, architecture planning, and technical decision making | .claude/agents/architect-agent.md |
 | ask-agent | Answer questions and provide explanations | .claude/agents/ask-agent.md |
 | atdd-agent | Turn requirements into executable acceptance criteria before any implementation begins | .claude/agents/atdd-agent.md |
@@ -123,6 +124,10 @@ Match the user's request to the appropriate agent:
 ### Migrations
 - **Keywords:** "migrate", "upgrade", "update dependencies", "framework migration"
 - **Agent:** migration-agent
+
+### AI / LLM Engineering
+- **Keywords:** "LLM", "prompt", "RAG", "retrieval", "agent", "eval", "embedding"
+- **Agent:** ai-agent
 
 
 ## Instructions

@@ -2,6 +2,7 @@
 name: data-partitioning
 description: "**Monthly Partitions:**"
 ---
+<!-- prompticorn: unit=skill/data-partitioning/verbose layer=builtin version=0.0.0-dev.0 digest=cb2cba1aef9fadcf5effcd8e8f2479ea76df56921daf15f79114d14ff9a438c9 -->
 
 # Data Partitioning (Verbose)
 

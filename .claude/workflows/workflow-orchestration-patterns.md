@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=7f133f2a67944e3bc2ecc243d44df42d963b5d168e0491d8c1a2536f9e6bddd3 -->
 # Workflow Orchestration Patterns
 
 ## 1. Sequential Orchestration

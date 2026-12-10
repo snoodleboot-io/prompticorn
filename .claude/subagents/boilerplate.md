@@ -6,6 +6,7 @@ mode: subagent
 tags: [code, boilerplate, verbose]
 tools: [read]
 ---
+<!-- prompticorn: unit=agent/code layer=builtin version=0.0.0-dev.0 digest=f48353468fa8cb3c05d9473e944e72bb69835787b1773da467f06fb048d27ef4 -->
 
 # Code Boilerplate (Verbose)
 

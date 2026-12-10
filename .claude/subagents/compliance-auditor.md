@@ -8,6 +8,7 @@ permissions:
   edit:
     '*': allow
 ---
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=845139ddeb8fa6af65c87ce82aeff63b7e5cb0deafb774710fa013d5479c15d8 -->
 
 # Compliance Auditor (Verbose)
 

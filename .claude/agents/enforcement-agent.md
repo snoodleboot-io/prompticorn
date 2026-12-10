@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/enforcement layer=builtin version=0.0.0-dev.0 digest=cc917301147bca1faa4ad9e791827e5716805e647e51cb92f0d6d8d6e3cc5634 -->
 # Enforcement
 
 **Purpose:** Reviews code against established coding standards and creates change requests  

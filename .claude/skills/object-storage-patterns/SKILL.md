@@ -2,6 +2,7 @@
 name: object-storage-patterns
 description: "Almost every object-storage mistake comes from carrying filesystem instincts into"
 ---
+<!-- prompticorn: unit=skill/object-storage-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=26c3b4fbfbd6a9a1c8fb25504b4810298be79156b0a3f5eb4bec7662176e4822 -->
 
 # Object Storage Patterns (Verbose)
 

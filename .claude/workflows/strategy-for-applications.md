@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/document layer=builtin version=0.0.0-dev.0 digest=1bdd3af07f66ae8d2f9959b62d1965b84b740bc434b025dc545082c1b6ff6433 -->
 # Application Strategy Workflow (Verbose)
 
 ## Purpose

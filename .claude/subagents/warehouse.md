@@ -3,6 +3,7 @@ name: data-warehouse-subagent
 description: data warehouse subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/data layer=builtin version=0.0.0-dev.0 digest=12914d5a14a21a327e6c8c4765b1ca108894b6a00743c3695bb74c188087e9f5 -->
 
 # Data Warehouse Subagent (Verbose)
 

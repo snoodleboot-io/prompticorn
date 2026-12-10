@@ -2,6 +2,7 @@
 name: css-performance-optimization
 description: "Every visual change enters the pipeline at one of four stages, and the stage"
 ---
+<!-- prompticorn: unit=skill/css-performance-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=33517e174c500d7b2180dc87310279d6294387e4512c4ea0c1a7155c6ce79987 -->
 
 # CSS Performance Optimization (Verbose)
 

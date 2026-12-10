@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Elixir 1.15+" }}
 Runtime:              {{ runtime or "e.g., OTP 26" }}
-Package Manager:      {{ package_manager or "e.g., mix" }}
-Linter:               {{ linter or "e.g., Credo, Sobelow" }}
-Formatter:           {{ formatter or "e.g., mix format" }}
+Package Manager:      {{ package_manager | join_values or "e.g., mix" }}
+Linter:               {{ linter | join_values or "e.g., Credo, Sobelow" }}
+Formatter:           {{ formatter | join_values or "e.g., mix format" }}
 
 ### Naming Conventions
 
@@ -62,10 +62,10 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Use PropCheck for property-based testing
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., ExUnit" }}
-Mocking:        {{ mocking_library or "e.g., Mox" }}
+Framework:       {{ test_framework | join_values or "e.g., ExUnit" }}
+Mocking:        {{ mocking_library | join_values or "e.g., Mox" }}
 Property tool:           e.g., PropCheck, StreamData
-Coverage tool:  {{ coverage_tool or "e.g., ExCoveralls" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., ExCoveralls" }}
 
 #### Scaffolding
 

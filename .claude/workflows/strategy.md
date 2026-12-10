@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/test layer=builtin version=0.0.0-dev.0 digest=1551fbb5368a18ddf7b0867c4d9385451987381ae236aa63009009539b4100c9 -->
 ## Strategy Planning Workflow - Verbose
 
 ### Step 1: Read target files and imports

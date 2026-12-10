@@ -5,6 +5,7 @@ mode: subagent
 workflows:
   - refactor-workflow
 ---
+<!-- prompticorn: unit=agent/code layer=builtin version=0.0.0-dev.0 digest=e7e6faa0ec0554af87fc5fd8726b67e17b15862d70126f2a929025e4f979ec1c -->
 
 # Subagent - Code Refactor
 

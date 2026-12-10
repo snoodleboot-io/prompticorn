@@ -5,6 +5,7 @@ description: Complete rubber duck debugging guide with Socratic questioning
 mode: subagent
 tags: [debug, rubber-duck, verbose]
 ---
+<!-- prompticorn: unit=agent/debug layer=builtin version=0.0.0-dev.0 digest=845c2e1f8a15ab5200fbfbeef6361cdcafee2beed4379c2b30335e5078ed0b60 -->
 
 # Debug Rubber Duck (Verbose)
 

@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Elm 0.19" }}
 Runtime:              {{ runtime or "e.g., Browser, Node.js" }}
-Package Manager:      {{ package_manager or "e.g., elm" }}
-Linter:               {{ linter or "e.g., elm-format, elm-review" }}
-Formatter:           {{ formatter or "e.g., elm-format" }}
+Package Manager:      {{ package_manager | join_values or "e.g., elm" }}
+Linter:               {{ linter | join_values or "e.g., elm-format, elm-review" }}
+Formatter:           {{ formatter | join_values or "e.g., elm-format" }}
 
 ### Naming Conventions
 
@@ -57,9 +57,9 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Use fuzz testing with elm-test
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., elm-test" }}
+Framework:       {{ test_framework | join_values or "e.g., elm-test" }}
 Fuzz tool:                  e.g., elm-test (built-in)
-Coverage tool:  {{ coverage_tool or "e.g., elm-coverage" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., elm-coverage" }}
 
 #### Scaffolding
 

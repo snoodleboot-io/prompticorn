@@ -3,6 +3,7 @@ name: data-streaming-subagent
 description: data streaming subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/data layer=builtin version=0.0.0-dev.0 digest=27fa35ffd928ced8dcf2ad6f2ba332b9f5490de30c165ccb3739164d92c23d65 -->
 
 # Data Streaming Subagent (Verbose)
 

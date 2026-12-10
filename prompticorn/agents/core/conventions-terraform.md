@@ -1,9 +1,8 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-terraform.md -->
 # Core Conventions Terraform
 
-Language:             {{ language or "e.g., Terraform 1.6+" }}
-Provider:                        e.g., AWS, Azure, GCP
-State:                     e.g., S3, Azure Blob, GCS
+Language:             {{ language or "e.g., Terraform" }}
+Version:              {{ runtime or "e.g., 1.15, 1.9" }}
 
 ### Naming Conventions
 
@@ -61,9 +60,7 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Use examples for validation
 
 #### Framework & Tools
-Validation:        e.g., terraform validate
-Linting:       {{ linter or "e.g., tflint, checkov" }}
-Policy:                 e.g., Sentinel, Conftest, OPA
+Linting:       {{ linter | join_values or "e.g., tflint, checkov" }}
 
 #### Scaffolding
 

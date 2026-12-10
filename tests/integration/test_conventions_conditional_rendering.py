@@ -7,6 +7,9 @@ from pathlib import Path
 # Add prompticorn to path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
+from prompticorn.builders.template_handlers.resolvers.custom_filters import (
+    register_custom_filters,
+)
 from prompticorn.builders.template_handlers.resolvers.jinja2_template_renderer import (
     Jinja2TemplateRenderer,
 )
@@ -29,6 +32,10 @@ class TestConventionsConditionalRendering(unittest.TestCase):
             loader=jinja2.FileSystemLoader(str(prompts_dir)),
             undefined=jinja2.StrictUndefined,
         )
+        # Production registers the project's filters (``join_values`` among
+        # them) on every environment; without them the template fails to
+        # render and the renderer's fallback strips the conditionals.
+        register_custom_filters(jinja_env)
         self.renderer = Jinja2TemplateRenderer(jinja_env)
 
         # Load the source conventions file directly (not the built version)

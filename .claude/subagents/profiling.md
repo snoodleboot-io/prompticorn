@@ -3,6 +3,7 @@ name: application-profiling-tools
 description: application profiling tools
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=2f80854c3304849b6440f1dae37063eeb16a2fc674f43311bda35c4aba0d7f99 -->
 
 ## Purpose
 

@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/test layer=builtin version=0.0.0-dev.0 digest=a615db566c42532f28078ba15a0adbacc8ca99db9ce171e1614e869112455da9 -->
 # Boilerplate Generation Workflow (Comprehensive)
 
 ## Overview

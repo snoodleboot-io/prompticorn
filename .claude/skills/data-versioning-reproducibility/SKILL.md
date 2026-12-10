@@ -2,6 +2,7 @@
 name: data-versioning-reproducibility
 description: "A git SHA pins the transformation."
 ---
+<!-- prompticorn: unit=skill/data-versioning-reproducibility/verbose layer=builtin version=0.0.0-dev.0 digest=72ee56363c9e4a8248f8a4716acdfeae51df1f8f48f8b658d6fe2e937142022d -->
 
 # Data Versioning Reproducibility (Verbose)
 

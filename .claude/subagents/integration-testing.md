@@ -3,6 +3,7 @@ name: integration-testing
 description: integration testing
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/qa-tester layer=builtin version=0.0.0-dev.0 digest=b07c979fdd09c8bf8b85996a41770ac1ed1be7b270c2941055eaa94d978bb7d8 -->
 
 ## Purpose
 

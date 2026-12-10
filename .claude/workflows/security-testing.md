@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=8b2501d73a42cc515c259891c425ada69c181fc77c9225be958a23da4abc0e42 -->
 ## Purpose
 
 This workflow provides comprehensive guidance for integrate security testing. It ensures teams follow best practices, consider trade-offs, and make informed decisions.

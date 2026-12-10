@@ -2,6 +2,7 @@
 name: incident-automation
 description: "A runbook written in a wiki decays silently: the dashboard is renamed, the"
 ---
+<!-- prompticorn: unit=skill/incident-automation/verbose layer=builtin version=0.0.0-dev.0 digest=0318e60ef95e9d84c98e76b565663a6f47342384977314dfb299d724e601a509 -->
 
 # Incident Automation (Verbose)
 

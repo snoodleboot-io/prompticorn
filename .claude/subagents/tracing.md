@@ -3,6 +3,7 @@ name: observability-tracing-subagent
 description: observability tracing subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=a57a0dbc2577d43ed8e13576a5d75249543c6ee5e314458c6e6fea677e953836 -->
 
 # Observability Tracing Subagent (Verbose)
 

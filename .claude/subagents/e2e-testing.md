@@ -3,6 +3,7 @@ name: end-to-end-testing
 description: end-to-end testing
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/qa-tester layer=builtin version=0.0.0-dev.0 digest=67876c8dc46949abb6416d9d5c9db7bb9ecfd113e9d531f5e458d210c196063d -->
 
 ## Purpose
 

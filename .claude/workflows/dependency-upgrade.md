@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/migration layer=builtin version=0.0.0-dev.0 digest=ccbc7ad1531b119551556d2abd40709f5439e8b0dfb52654cc67076eb2eedb97 -->
 ## Steps
 
 ### Step 1: Assess current state and dependency impact analysis

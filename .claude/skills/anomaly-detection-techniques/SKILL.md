@@ -2,6 +2,7 @@
 name: anomaly-detection-techniques
 description: "\"Anomaly\" covers three distinct problems, and a detector built for one is close to"
 ---
+<!-- prompticorn: unit=skill/anomaly-detection-techniques/verbose layer=builtin version=0.0.0-dev.0 digest=007a494972e36d1f5683637c9a3c058ec786cd821e5dc55288b001db7ec7089e -->
 
 # Anomaly Detection Techniques (Verbose)
 

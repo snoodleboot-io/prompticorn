@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=ecd96d015755ab888ec1281ad3403e9e3df639372f04991f0bc776aa3e00569b -->
 # Workflow Error Handling Patterns Workflow
 
 What a workflow does when a step fails: classification, retry, compensation, and

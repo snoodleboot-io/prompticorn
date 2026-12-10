@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/frontend layer=builtin version=0.0.0-dev.0 digest=dfed97182fe8c5a451c47d5011b837b5f404ea45005e1c42fffbfe9e20c68ec0 -->
 # Frontend
 
 **Purpose:** Build accessible, performant user interfaces for web and mobile platforms  
@@ -54,6 +55,9 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Responsive Design Patterns | Both directions produce working layouts, but very different amounts of CSS. | .claude/skills/responsive-design-patterns/SKILL.md | When workflow requires responsive-design-patterns |
 | State Management Architecture | The single highest-leverage decision is recognizing that most of what teams call | .claude/skills/state-management-architecture/SKILL.md | When workflow requires state-management-architecture |
 | Testing Strategies | Three shapes get argued about as if one were correct. | .claude/skills/testing-strategies/SKILL.md | When workflow requires testing-strategies |
+| User Needs Discovery | The name comes from a simple test — could you ask this question of your own | .claude/skills/user-needs-discovery/SKILL.md | When workflow requires user-needs-discovery |
+| User Testing Methods | Start from the question, in writing, before choosing anything. | .claude/skills/user-testing-methods/SKILL.md | When workflow requires user-testing-methods |
+| Ux Writing Guidelines | An error message has exactly one job: get the user unstuck. | .claude/skills/ux-writing-guidelines/SKILL.md | When workflow requires ux-writing-guidelines |
 | Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
 | Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
 | Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |

@@ -3,6 +3,7 @@ name: observability-alerting-subagent
 description: observability alerting subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=45eb4f133acf9deea4930d580580c756ea425bffa858bf9a1e1d826d7152383b -->
 
 # Observability Alerting Subagent (Verbose)
 

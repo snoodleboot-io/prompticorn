@@ -5,6 +5,7 @@ mode: subagent
 workflows:
   - migration-workflow
 ---
+<!-- prompticorn: unit=agent/code layer=builtin version=0.0.0-dev.0 digest=3454baefac318b78eacb7886d8f5a1f7f2826d75e87bc5b74fc299dc03aadf98 -->
 
 # Subagent - Code Migration
 

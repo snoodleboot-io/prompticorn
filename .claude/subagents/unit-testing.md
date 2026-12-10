@@ -3,6 +3,7 @@ name: unit-testing
 description: unit testing
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/qa-tester layer=builtin version=0.0.0-dev.0 digest=c5580858ab98fd4254694b57532c0ec24fba53dc495bf7420e0a356f7abe832b -->
 
 ## Purpose
 

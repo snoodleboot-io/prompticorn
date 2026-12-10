@@ -2,6 +2,7 @@
 name: autoscaling-strategies
 description: "Every autoscaling decision is driven by one of three trigger types, and mature"
 ---
+<!-- prompticorn: unit=skill/autoscaling-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=b0c382264dd283e3054baddf9042bc7b6f9b4bd8d39cb2992d854ff8f48ab780 -->
 
 # Autoscaling Strategies (Verbose)
 

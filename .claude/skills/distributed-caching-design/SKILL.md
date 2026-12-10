@@ -2,6 +2,7 @@
 name: distributed-caching-design
 description: "The default, because it fails open: when the cache is unavailable, reads still"
 ---
+<!-- prompticorn: unit=skill/distributed-caching-design/verbose layer=builtin version=0.0.0-dev.0 digest=fc27dbb38004fefc935250c8914df89084a7d3a4b22ef946171ad7b55934a94d -->
 
 # Distributed Caching Design (Verbose)
 

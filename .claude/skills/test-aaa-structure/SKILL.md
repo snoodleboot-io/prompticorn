@@ -5,6 +5,7 @@ languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [test/unit, test/integration, code/feature]
 tools_needed: [read, write]
 ---
+<!-- prompticorn: unit=skill/test-aaa-structure/verbose layer=builtin version=0.0.0-dev.0 digest=752e940e6acc96e79c259fa8aca366fc6404c0d1ae0e04b067bc5033b5ecdb48 -->
 
 ## Instructions
 

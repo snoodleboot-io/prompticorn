@@ -5,6 +5,7 @@ languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [test/unit, test/integration]
 tools_needed: []
 ---
+<!-- prompticorn: unit=skill/test-mocking-rules/verbose layer=builtin version=0.0.0-dev.0 digest=b734b75d0040edc12c130f400a43a4150850fc172c4cebcf776247e6af68b09e -->
 
 ## Test Mocking Rules
 

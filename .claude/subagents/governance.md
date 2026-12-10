@@ -3,6 +3,7 @@ name: data-governance-subagent
 description: data governance subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/data layer=builtin version=0.0.0-dev.0 digest=c5f729f510a4df54985d97c8a721cf3239976114700d270308aef013a13fd9ac -->
 
 # Data Governance Subagent (Verbose)
 

@@ -3,7 +3,7 @@
 
 Language:             {{ language or "e.g., Bash 5.2, Zsh" }}
 Shell:              {{ shell_type or "e.g., Bash, Zsh" }}
-Package Manager:      {{ package_manager or "e.g., apt, yum, brew" }}
+Package Manager:      {{ package_manager | join_values or "e.g., apt, yum, brew" }}
 
 ### Naming Conventions
 
@@ -23,7 +23,7 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Check return values of commands
 
 ### Code Style
-- Use shellcheck for linting
+- Use {{ linter | join_values or "shellcheck" }} for linting
 - Use meaningful variable names
 - Quote variables
 
@@ -37,6 +37,6 @@ Line:           {{ coverage_targets.get('line', '') or "e.g., 80%" }}
 - Test scripts as black box
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., bats-core, shunit2" }}
-Linting:       {{ linter or "e.g., shellcheck" }}
-Coverage tool:  {{ coverage_tool or "e.g., bashcov" }}
+Framework:       {{ test_framework | join_values or "e.g., bats-core, shunit2" }}
+Linting:       {{ linter | join_values or "e.g., shellcheck" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., bashcov" }}

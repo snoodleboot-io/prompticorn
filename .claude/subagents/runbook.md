@@ -3,6 +3,7 @@ name: incident-runbook-subagent
 description: incident runbook subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=80b09986376f0b71f4e79173296f12f243f5e427e7f6bcbc4f2b03ad62000047 -->
 
 # Incident Runbook Subagent (Verbose)
 

@@ -5,6 +5,7 @@ languages: [python, typescript, javascript, go, rust, java, csharp, php, ruby]
 subagents: [test/unit, test/integration, code/feature]
 tools_needed: [read, write]
 ---
+<!-- prompticorn: unit=skill/test-coverage-categories/verbose layer=builtin version=0.0.0-dev.0 digest=2fdc372ca80ff46ba0df367a1c6d7751a0b367d4abcfc1d5113aa3718fee2d72 -->
 
 ## Coverage Categories
 

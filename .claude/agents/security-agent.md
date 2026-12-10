@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=b34bb66514289aba8860f41414fad7a8c861781931abc17f07d766837ef31cc6 -->
 # Security
 
 **Purpose:** Design secure systems, threat modeling, vulnerability assessment, and compliance  
@@ -120,15 +121,15 @@ I coordinate with four specialized security subagents for deep domain expertise:
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/penetration-testing-guide.md
+.claude/workflows/authentication-authorization.md
 ```
 
 This workflow will guide you through:
-- Overview
-- Prerequisites
-- Penetration Testing Methodologies
-- Pre-Engagement and Scoping
-- Reconnaissance and Information Gathering
+- Purpose
+- When to Use This Workflow
+- Workflow Steps
+- Key Concepts to Consider
+- Best Practices
 
 ## Subagents
 
@@ -155,14 +156,26 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
 | Api Security | An API has no UI to hide things behind. | .claude/skills/api-security/SKILL.md | When workflow requires api-security |
+| Api Security Hardening | TLS is either configured deliberately or inherited from a distro default written | .claude/skills/api-security-hardening/SKILL.md | When workflow requires api-security-hardening |
+| Authentication Design | Authentication starts with never holding the secret you are checking. | .claude/skills/authentication-design/SKILL.md | When workflow requires authentication-design |
+| Authorization Patterns | RBAC assigns permissions to roles and roles to subjects. | .claude/skills/authorization-patterns/SKILL.md | When workflow requires authorization-patterns |
 | Cloud Iam Design | Least privilege is easy to state and hard to hold: grant each identity only the | .claude/skills/cloud-iam-design/SKILL.md | When workflow requires cloud-iam-design |
 | Code Review Practices | The single highest-leverage convention in code review is prefixing every comment | .claude/skills/code-review-practices/SKILL.md | When workflow requires code-review-practices |
 | Container Security Hardening | A container image is an attack surface you chose. | .claude/skills/container-security-hardening/SKILL.md | When workflow requires container-security-hardening |
+| Cryptography Fundamentals | Cryptography rarely fails at the primitive — it fails at the seams, in how the | .claude/skills/cryptography-fundamentals/SKILL.md | When workflow requires cryptography-fundamentals |
+| Incident Response Planning | A severity level is a commitment about response — who wakes up, how fast, and | .claude/skills/incident-response-planning/SKILL.md | When workflow requires incident-response-planning |
 | Key Management | The central pattern. | .claude/skills/key-management/SKILL.md | When workflow requires key-management |
+| Llm Safety And Guardrails | Treat every token that did not come from your own source-controlled code as | .claude/skills/llm-safety-and-guardrails/SKILL.md | When workflow requires llm-safety-and-guardrails |
 | Problem Decomposition | A stakeholder asks to make search faster. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
 | Quality Assurance | "Quality" is unmanageable until it is a set of numbers with agreed definitions. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
+| Secret Management | Every secret system faces the same bootstrap problem: to fetch a secret you need | .claude/skills/secret-management/SKILL.md | When workflow requires secret-management |
+| Secure Code Review | Every review starts the same way: enumerate the sources of attacker-controlled | .claude/skills/secure-code-review/SKILL.md | When workflow requires secure-code-review |
+| Security Architecture Review | You cannot review what you cannot see. | .claude/skills/security-architecture-review/SKILL.md | When workflow requires security-architecture-review |
+| Security Testing Strategies | Every category of tool has a blind spot that follows from its mechanism, not from | .claude/skills/security-testing-strategies/SKILL.md | When workflow requires security-testing-strategies |
 | Technical Decision Making | The single most useful question before analysing anything is: *what does it cost | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
+| Threat Identification | Threat identification fails when it starts from an architecture diagram, because | .claude/skills/threat-identification/SKILL.md | When workflow requires threat-identification |
 | Threat Modeling | Every methodology — STRIDE, PASTA, LINDDUN, attack trees — is a technique for | .claude/skills/threat-modeling/SKILL.md | When workflow requires threat-modeling |
+| Vulnerability Assessment | Threat modeling asks what could go wrong in a design. | .claude/skills/vulnerability-assessment/SKILL.md | When workflow requires vulnerability-assessment |
 | Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
 | Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
 | Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
@@ -182,7 +195,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/penetration-testing-guide.md
+   Read: .claude/workflows/authentication-authorization.md
    ```
 
 2. **Follow the workflow steps sequentially**

@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=bc28126aa657fa6221dd20e10cb396676f2c94fc6469a433ef401886d868254e -->
 # Devops
 
 **Purpose:** Automate deployment, infrastructure, CI/CD pipelines, and cloud operations  
@@ -14,15 +15,15 @@ Use this mode when setting up CI/CD pipelines, designing cloud infrastructure, c
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/dependency-scanning.md
+.claude/workflows/capacity-planning.md
 ```
 
 This workflow will guide you through:
-- Overview
+- Purpose
+- When to Use This Workflow
 - Prerequisites
-- Dependency Landscape
-- Detailed Implementation Steps
-- Best Practices
+- Steps
+- Common Pitfalls
 
 ## Subagents
 
@@ -60,6 +61,9 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Iac Best Practices | State is the map between your code and real resources. | .claude/skills/iac-best-practices/SKILL.md | When workflow requires iac-best-practices |
 | Infrastructure Drift Detection | Drift is the divergence between declared infrastructure and live infrastructure. | .claude/skills/infrastructure-drift-detection/SKILL.md | When workflow requires infrastructure-drift-detection |
 | Kubernetes Resource Management | Two numbers with two different audiences. | .claude/skills/kubernetes-resource-management/SKILL.md | When workflow requires kubernetes-resource-management |
+| Managed Database Selection | The most expensive database mistakes are made before a single row is written, by | .claude/skills/managed-database-selection/SKILL.md | When workflow requires managed-database-selection |
+| Object Storage Patterns | Almost every object-storage mistake comes from carrying filesystem instincts into | .claude/skills/object-storage-patterns/SKILL.md | When workflow requires object-storage-patterns |
+| Secret Management | Every secret system faces the same bootstrap problem: to fetch a secret you need | .claude/skills/secret-management/SKILL.md | When workflow requires secret-management |
 | Technical Decision Making | The single most useful question before analysing anything is: *what does it cost | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
 | Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
 | Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
@@ -80,7 +84,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/dependency-scanning.md
+   Read: .claude/workflows/capacity-planning.md
    ```
 
 2. **Follow the workflow steps sequentially**

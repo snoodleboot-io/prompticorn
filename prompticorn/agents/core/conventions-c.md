@@ -1,11 +1,12 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-c.md -->
 # Core Conventions C
 
-Language:             {{ language or "e.g., C17, C23" }}
-Compiler:                        e.g., GCC, Clang, MSVC
-Package Manager:      {{ package_manager or "e.g., CMake, make" }}
-Linter:               {{ linter or "e.g., cppcheck, clang-tidy" }}
-Formatter:           {{ formatter or "e.g., clang-format" }}
+Language:             {{ language or "e.g., C" }}
+Version:              {{ runtime or "e.g., C17, C23" }}
+{% if compiler %}Compiler:             {{ compiler | join_values }}
+{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., CMake, make" }}
+Linter:               {{ linter | join_values or "e.g., cppcheck, clang-tidy" }}
+Formatter:           {{ formatter | join_values or "e.g., clang-format" }}
 
 ### Naming Conventions
 
@@ -62,9 +63,9 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Run in CI pipeline
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., Unity, Check, CMocka" }}
-Coverage tool:  {{ coverage_tool or "e.g., lcov, gcov" }}
-Static analysis: {{ linter or "e.g., cppcheck, clang-tidy" }}
+Framework:       {{ test_framework | join_values or "e.g., Unity, Check, CMocka" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., lcov, gcov" }}
+Static analysis: {{ linter | join_values or "e.g., cppcheck, clang-tidy" }}
 
 #### Scaffolding
 

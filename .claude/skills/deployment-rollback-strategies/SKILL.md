@@ -2,6 +2,7 @@
 name: deployment-rollback-strategies
 description: "The relevant axis is not \"how do we deploy\" but \"how fast and how cheaply can we"
 ---
+<!-- prompticorn: unit=skill/deployment-rollback-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=9b1005a40d0f26935094728e5b3cb9db1b3de41bb707acc7bf686cc1b9690fd9 -->
 
 # Deployment Rollback Strategies (Verbose)
 

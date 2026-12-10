@@ -2,6 +2,7 @@
 name: dimensional-modeling
 description: "**Structure:**"
 ---
+<!-- prompticorn: unit=skill/dimensional-modeling/verbose layer=builtin version=0.0.0-dev.0 digest=3e8f69f3196ca418fadf0e7c5e47f4a652c4c82aace8238abdd5926d92802fd5 -->
 
 # Dimensional Modeling (Verbose)
 

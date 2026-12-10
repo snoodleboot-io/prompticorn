@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=a71a6055b343f153a333e3a11d0ea999feb3f7b6a05bbf898f03cb4852293dd0 -->
 # Performance
 
 **Purpose:** Optimize application performance, identify bottlenecks, and implement benchmarking  
@@ -14,15 +15,15 @@ Use this mode when profiling applications, identifying performance bottlenecks, 
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/performance.md
+.claude/workflows/caching-strategy.md
 ```
 
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Prerequisites
-- Steps
-- GET /api/users
+- Workflow Steps
+- Key Concepts to Consider
+- Best Practices
 
 ## Subagents
 
@@ -71,7 +72,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/performance.md
+   Read: .claude/workflows/caching-strategy.md
    ```
 
 2. **Follow the workflow steps sequentially**

@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Dart 3.2" }}
 Runtime:              {{ runtime or "e.g., Flutter, Dart VM" }}
-Package Manager:      {{ package_manager or "e.g., pub" }}
-Linter:               {{ linter or "e.g., dart analyze" }}
-Formatter:           {{ formatter or "e.g., dart format" }}
+Package Manager:      {{ package_manager | join_values or "e.g., pub" }}
+Linter:               {{ linter | join_values or "e.g., dart analyze" }}
+Formatter:           {{ formatter | join_values or "e.g., dart format" }}
 
 ### Naming Conventions
 
@@ -44,6 +44,6 @@ Function:       {{ coverage_targets.get('function', '') or "e.g., 90%" }}
 - Use mockito for mocking
 
 #### Framework & Tools
-Framework:       {{ test_framework or "e.g., flutter_test, test" }}
-Mocking:        {{ mocking_library or "e.g., mockito" }}
-Coverage tool:  {{ coverage_tool or "e.g., coverage" }}
+Framework:       {{ test_framework | join_values or "e.g., flutter_test, test" }}
+Mocking:        {{ mocking_library | join_values or "e.g., mockito" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., coverage" }}

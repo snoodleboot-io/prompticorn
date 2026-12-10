@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/test layer=builtin version=0.0.0-dev.0 digest=3b0ab5ce0fc83b98461aefe44a2e704509db06e0d7a5aa182ae17c71277f9071 -->
 # Workflow Testing Patterns Workflow
 
 Testing orchestration itself — the graph, the gates, the retries, the compensation

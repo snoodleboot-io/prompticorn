@@ -3,6 +3,7 @@ name: gitops-&-deployment-automation
 description: gitops & deployment automation
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=cf63a76423f882e31091859a336510e387af908561e7b4a5281c0481d437b102 -->
 
 ## Purpose
 
