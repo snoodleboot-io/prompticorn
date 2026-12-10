@@ -21,6 +21,12 @@ from prompticorn.questions.handlers.handle_single_language_questions import (
 from prompticorn.questions.python.python_linter_question import PythonLinterQuestion
 from prompticorn.questions.python.python_runtime_question import PythonRuntimeQuestion
 from prompticorn.questions.shell.shell_type_question import ShellTypeQuestion
+from prompticorn.questions.typescript.typescript_package_manager_question import (
+    TypeScriptPackageManagerQuestion,
+)
+from prompticorn.questions.typescript.typescript_test_framework_question import (
+    TypeScriptTestFrameworkQuestion,
+)
 
 
 def _pick_last_selector(
@@ -62,6 +68,13 @@ class TestSpecKeyFor:
         # shell_type must not strip to "type" (which is the folder-type field).
         assert spec_key_for(ShellTypeQuestion(), "shell") == "shell_type"
 
+    def test_shared_typescript_questions_map_for_javascript(self):
+        # PRO-173: the javascript pipeline reuses the TypeScript questions;
+        # stripping "javascript_" left the dead typescript_* keys.
+        for language in ("typescript", "javascript"):
+            assert spec_key_for(TypeScriptPackageManagerQuestion(), language) == "package_manager"
+            assert spec_key_for(TypeScriptTestFrameworkQuestion(), language) == "test_framework"
+
 
 class TestSingleLanguageVersionLands:
     def test_non_python_version_reaches_runtime(self):
@@ -76,3 +89,15 @@ class TestSingleLanguageVersionLands:
             "single-language"
         )
         assert config["spec"]["runtime"] == PythonRuntimeQuestion().options[-1]
+
+    def test_javascript_tooling_answers_reach_template_keys(self):
+        # PRO-173: JavaScript's package manager / test framework picks must land
+        # on the keys conventions-javascript.md reads.
+        config = HandleSingleLanguageQuestions(_pick_last_selector("javascript")).handle(
+            "single-language"
+        )
+        assert config["spec"]["package_manager"] == TypeScriptPackageManagerQuestion().options[-1]
+        assert config["spec"]["test_framework"] == TypeScriptTestFrameworkQuestion().options[-1]
+        assert "typescript_package_manager" not in config["spec"]
+        assert "typescript_test_framework" not in config["spec"]
+

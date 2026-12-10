@@ -37,3 +37,9 @@ class TypeScriptPackageManagerQuestion(Question):
             "npm": "Standard Node.js package manager",
             "yarn": "Fast, deterministic, workspace support",
         }
+
+    # Explicit so the JavaScript pipeline, which reuses this question, stores
+    # the answer under ``package_manager`` too: prefix-stripping only removes
+    # the asking language's prefix, leaving ``typescript_package_manager``
+    # (read by no template) for JavaScript (PRO-173).
+    config_key = "package_manager"
