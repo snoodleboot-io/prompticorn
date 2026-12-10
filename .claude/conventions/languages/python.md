@@ -1,10 +1,11 @@
+<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=03ec29f604e3180dd8e07cecd70ca8579a25a1c131007d76fb7c2fb9993eaacf -->
 # Core Conventions Python
 
 Language:             python
 Runtime:              3.14
 Package Manager:      uv
-Linter:               ['ruff', 'pyright']
-Formatter:           ['ruff']
+Linter:               ruff, pyright
+Formatter:           ruff
 Abstract Class Style: interface
 
 ### Naming Conventions
@@ -106,7 +107,6 @@ Framework:         hybrid
 - Mocking library: unittest.mock
 - Coverage tool: pytest-cov
 - Mutation tool: mutmut
-- Additional linters: ruff
 ### Code Style
 - Follow PEP 8 (enforced by Ruff)
 - Use f-strings for string formatting

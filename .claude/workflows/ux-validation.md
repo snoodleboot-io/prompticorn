@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=1a3bc4459f331e8d9ccc7bc80e8185a6073b35106705b3418470a09f6f3137e9 -->
 # UX Validation Workflow - Comprehensive Guide
 
 ## Overview

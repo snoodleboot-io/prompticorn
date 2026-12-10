@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=3f0285c5572727225525cf3961aa5f1940ae48086ddf3f35386d8b40ad24fb84 -->
 # Threat Modeling - Comprehensive Guide
 
 ## Overview

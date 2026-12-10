@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=3798aee0413436fe8f4c9e049dfa88022687a306dade627a6632201453ca58e0 -->
 # Security Code Review - Comprehensive Guide
 
 ## Overview

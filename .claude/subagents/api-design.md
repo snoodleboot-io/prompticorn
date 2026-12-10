@@ -3,6 +3,7 @@ name: api-design-patterns
 description: api design patterns
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/backend layer=builtin version=0.0.0-dev.0 digest=a48eeb8992c5452b2fa1f6d85c1818479a97c44a15962329e8400cb9e81dd502 -->
 
 ## Purpose
 

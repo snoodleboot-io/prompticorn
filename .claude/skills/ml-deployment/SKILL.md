@@ -2,6 +2,7 @@
 name: ml-deployment
 description: "A model in production is never just weights."
 ---
+<!-- prompticorn: unit=skill/ml-deployment/verbose layer=builtin version=0.0.0-dev.0 digest=ef0a0054a2a78c117f958d88f03129b5c6fd8cfd4a3e0d895fb4efd533a276b8 -->
 
 # ML Deployment (Verbose)
 

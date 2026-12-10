@@ -6,6 +6,7 @@ mode: subagent
 tags: [code, feature, verbose]
 tools: [read]
 ---
+<!-- prompticorn: unit=agent/code layer=builtin version=0.0.0-dev.0 digest=3f6c8a4cb91a8b4c8464c98c86a23194cdde120317f83ae88ccd47f313326af9 -->
 
 # Code Feature (Verbose)
 

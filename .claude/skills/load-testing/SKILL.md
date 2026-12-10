@@ -2,6 +2,7 @@
 name: load-testing
 description: "Most teams run one test — expected peak for ten minutes — and believe they have"
 ---
+<!-- prompticorn: unit=skill/load-testing/verbose layer=builtin version=0.0.0-dev.0 digest=5103d1f3c1a84fe8e7608323a457e7fd6ee0e9d2ee0adc36fec1ea9198a0feae -->
 
 # Load Testing (Verbose)
 

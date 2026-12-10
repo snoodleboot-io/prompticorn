@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/refactor layer=builtin version=0.0.0-dev.0 digest=368e3d76b0fcecbe26a44865a8e04d50970b2993eebcba8c7bfe95cbd14b65a8 -->
 # Refactor
 
 **Purpose:** Improve code structure while preserving behavior  

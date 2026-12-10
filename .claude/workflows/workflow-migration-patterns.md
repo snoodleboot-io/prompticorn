@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/migration layer=builtin version=0.0.0-dev.0 digest=e114554abf95a8647ba88b7ed7030b8b73b3bcb7a7a71d726f3e305b444ef251 -->
 # Workflow Migration Patterns Workflow
 
 Moving workflow definitions and their in-flight state to a new version, engine, or

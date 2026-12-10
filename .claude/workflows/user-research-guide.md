@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=acbd1d5f70c0953b90765d7dee4179d79dc7a5afeab8a99fa9809b1a5194aa32 -->
 # User Research Guide - Comprehensive Guide
 
 ## Overview

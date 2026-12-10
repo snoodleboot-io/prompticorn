@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=2edad28506e7520fa337f15fb70632a90822f136ad15bb698b0843d5931839db -->
 # Root Cause Analysis Workflow (Verbose)
 
 ## Purpose

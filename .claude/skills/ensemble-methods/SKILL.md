@@ -2,6 +2,7 @@
 name: ensemble-methods
 description: "Expected error decomposes into bias, variance, and irreducible noise."
 ---
+<!-- prompticorn: unit=skill/ensemble-methods/verbose layer=builtin version=0.0.0-dev.0 digest=04ded4683cfbedada606dd0abf29f81e076235b6a13c00f8fd0cfaa182bc53a4 -->
 
 # Ensemble Methods (Verbose)
 

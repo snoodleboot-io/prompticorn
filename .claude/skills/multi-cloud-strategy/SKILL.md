@@ -2,6 +2,7 @@
 name: multi-cloud-strategy
 description: "\"Multi-cloud\" is a loose word that hides four distinct architectures with"
 ---
+<!-- prompticorn: unit=skill/multi-cloud-strategy/verbose layer=builtin version=0.0.0-dev.0 digest=995dad44f2ac5f3f8b19c6ad38cdaa7818a50d2692465d8e4a6361909544e74a -->
 
 # Multi-Cloud Strategy (Verbose)
 

@@ -2,6 +2,7 @@
 name: performance-optimization
 description: "The instruction to profile before optimizing survives because intuition about"
 ---
+<!-- prompticorn: unit=skill/performance-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=59085e58322935f3255173b21a256ff7372d3646284bfb7324064639405c802a -->
 
 # Performance Optimization (Verbose)
 

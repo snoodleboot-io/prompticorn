@@ -2,6 +2,7 @@
 name: mutation-testing
 description: "Line coverage answers \"did this line execute during the test run\"."
 ---
+<!-- prompticorn: unit=skill/mutation-testing/verbose layer=builtin version=0.0.0-dev.0 digest=c909cc39e90c0e37168e38b9545ac3f42c0439c85b02a4abdbd353756f487b3f -->
 
 # Mutation Testing (Verbose)
 

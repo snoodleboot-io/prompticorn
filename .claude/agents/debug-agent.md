@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/debug layer=builtin version=0.0.0-dev.0 digest=00531c925b5986296df22cc34b8aeb9533b2b4b6548d2267c87ce9c0d062598a -->
 # Debug
 
 **Purpose:** Diagnose and fix bugs, issues, and errors  

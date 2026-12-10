@@ -5,6 +5,7 @@ languages: [all]
 subagents: [code/feature, code/refactor, architect/data-model]
 tools_needed: []
 ---
+<!-- prompticorn: unit=skill/post-implementation-checklist/verbose layer=builtin version=0.0.0-dev.0 digest=9a41690df76da259b04cf85fb7dcb6a0330f57cc4edf9ecb04e4adfb508a130d -->
 
 ## Post-Implementation Checklist
 

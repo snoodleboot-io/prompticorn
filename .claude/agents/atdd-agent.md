@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/atdd layer=builtin version=0.0.0-dev.0 digest=8cfb888e03d9ad301237caeea95bc4bfac8299f5175d03ec44d665549dc83955 -->
 # Atdd
 
 **Purpose:** Turn requirements into executable acceptance criteria before any implementation begins  

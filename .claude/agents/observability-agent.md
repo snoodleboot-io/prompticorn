@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=27303a0caed39940c8289c5895807aacba5f415f4a9f712d3f4afd4ab7f39cd2 -->
 # Observability
 
 **Purpose:** Design monitoring, logging, tracing, and alerting systems  
@@ -52,6 +53,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Debugging Methodology | Debugging is the scientific method under time pressure. | .claude/skills/debugging-methodology/SKILL.md | When workflow requires debugging-methodology |
 | Distributed Tracing Instrumentation | User Request | .claude/skills/distributed-tracing-instrumentation/SKILL.md | When workflow requires distributed-tracing-instrumentation |
 | Grafana Dashboard Design | **Level 1: Executive Dashboard** | .claude/skills/grafana-dashboard-design/SKILL.md | When workflow requires grafana-dashboard-design |
+| Llm Observability | The model is a dependency you do not control and cannot version-pin by default, | .claude/skills/llm-observability/SKILL.md | When workflow requires llm-observability |
 | Performance Optimization | The instruction to profile before optimizing survives because intuition about | .claude/skills/performance-optimization/SKILL.md | When workflow requires performance-optimization |
 | Prometheus Query Patterns | rate(http_requests_total[5m]) | .claude/skills/prometheus-query-patterns/SKILL.md | When workflow requires prometheus-query-patterns |
 | Slo Sli Definition | **SLO (Service Level Objective):** What we promise (99.9%) | .claude/skills/slo-sli-definition/SKILL.md | When workflow requires slo-sli-definition |

@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=2c828b4bb820e13b824f5da939bbcd72608228e0af445e4c7975ca2748dab68c -->
 # Meta-Workflow (Verbose)
 
 ## Purpose

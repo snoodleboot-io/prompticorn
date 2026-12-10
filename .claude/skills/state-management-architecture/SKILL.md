@@ -2,6 +2,7 @@
 name: state-management-architecture
 description: "The single highest-leverage decision is recognizing that most of what teams call"
 ---
+<!-- prompticorn: unit=skill/state-management-architecture/verbose layer=builtin version=0.0.0-dev.0 digest=9c03d2c6caa757e3791df03430929355f90bf781bc39ba143afc8aa7b910315c -->
 
 # State Management Architecture (Verbose)
 

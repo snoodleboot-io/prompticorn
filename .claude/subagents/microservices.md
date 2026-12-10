@@ -3,6 +3,7 @@ name: microservices-architecture
 description: microservices architecture
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/backend layer=builtin version=0.0.0-dev.0 digest=6d6523c9afc5d3acf72078b2d3bd76262590e8d878dd114c30a974313972d0f1 -->
 
 ## Purpose
 

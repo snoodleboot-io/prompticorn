@@ -3,6 +3,7 @@ name: kubernetes-orchestration
 description: kubernetes orchestration
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=99074bf92c82b8ca1237adabc2677e8f55e0089cddd15566ec291adef7d00650 -->
 
 ## Purpose
 

@@ -2,6 +2,7 @@
 name: testing-strategies
 description: "Three shapes get argued about as if one were correct."
 ---
+<!-- prompticorn: unit=skill/testing-strategies/verbose layer=builtin version=0.0.0-dev.0 digest=faa0ef2952117da3416a483b1ed5fd3dfd4677d2c073754072b80689493c0326 -->
 
 # Testing Strategies (Verbose)
 

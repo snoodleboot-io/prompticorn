@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/explain layer=builtin version=0.0.0-dev.0 digest=e661ba65b36770c71373fb20abbdc9da60a3838be131d0ce997ce37aa8d0e0f7 -->
 ## Steps
 
 Work through these in order for each documented unit. The order matters: a reader

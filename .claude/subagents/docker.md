@@ -3,6 +3,7 @@ name: docker-&-containerization
 description: docker & containerization
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=17f0c77443229e447fcae70e192e3adbc6f369bec6562e88e2309131638e37a7 -->
 
 ## Purpose
 

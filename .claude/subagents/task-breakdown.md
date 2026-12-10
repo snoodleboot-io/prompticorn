@@ -5,6 +5,7 @@ mode: subagent
 workflows:
   - task-breakdown-workflow
 ---
+<!-- prompticorn: unit=agent/architect layer=builtin version=0.0.0-dev.0 digest=8e37fe4b949ce1afbd2ed6174e908739f5f6e9d80d79f396811babfc83cb6292 -->
 
 # Subagent - Architect Task Breakdown (Verbose)
 

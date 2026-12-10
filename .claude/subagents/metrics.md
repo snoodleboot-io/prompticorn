@@ -3,6 +3,7 @@ name: observability-metrics-subagent
 description: observability metrics subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=cf0f554ed398ed2ac60d2f01b3923b5eac05002f8247fd1bd23b4adc9bfc2304 -->
 
 # Observability Metrics Subagent (Verbose)
 

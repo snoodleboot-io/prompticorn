@@ -2,6 +2,7 @@
 name: key-management
 description: "The central pattern."
 ---
+<!-- prompticorn: unit=skill/key-management/verbose layer=builtin version=0.0.0-dev.0 digest=b686eb75d93580a9f473fb87dc5fba873549bae68737031211189bb902272356 -->
 
 # Key Management (Verbose)
 

@@ -6,6 +6,7 @@ tools: [bash, read]
 workflows:
   - review-workflow
 ---
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=8d9cb45c32357146f1f1de8e772c989d2fa60d5f91b770acacd136300af6f3f6 -->
 
 # Security - Review (Verbose)
 

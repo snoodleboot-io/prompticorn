@@ -5,6 +5,7 @@ languages: [all]
 subagents: [all]
 tools_needed: [read, glob]
 ---
+<!-- prompticorn: unit=skill/feature-planning/verbose layer=builtin version=0.0.0-dev.0 digest=3b43fa04f2823fcd2adc420ba1adc4989c3fe6d0a247f93f1d0e765f5ec971e6 -->
 
 ## Instructions
 

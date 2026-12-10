@@ -9,6 +9,7 @@ permissions:
     '*': allow
   bash: allow
 ---
+<!-- prompticorn: unit=agent/mlai layer=builtin version=0.0.0-dev.0 digest=1d3201fe7fd01d35a4d99ec0353ca39a79da8a4775251dcd4cd11dc9392643e5 -->
 
 # Model Training Specialist (Comprehensive Guide)
 

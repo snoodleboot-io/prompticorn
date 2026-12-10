@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/data layer=builtin version=0.0.0-dev.0 digest=c9e6d3ccb524b23a095744daffda98697cb53eea7763710ea9f39eca7fa82a5f -->
 # Data
 
 **Purpose:** Design data pipelines, warehouses, and data quality systems  
@@ -51,12 +52,16 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Data Validation Pipelines | A validation *boundary* is any point where data crosses from a system you do not | .claude/skills/data-validation-pipelines/SKILL.md | When workflow requires data-validation-pipelines |
 | Data Versioning Reproducibility | A git SHA pins the transformation. | .claude/skills/data-versioning-reproducibility/SKILL.md | When workflow requires data-versioning-reproducibility |
 | Dimensional Modeling | **Structure:** | .claude/skills/dimensional-modeling/SKILL.md | When workflow requires dimensional-modeling |
+| Feature Engineering | Cardinality and model family jointly determine the encoding. | .claude/skills/feature-engineering/SKILL.md | When workflow requires feature-engineering |
 | Feature Store Design | The pitch is often "a central place to store features," which undersells it into | .claude/skills/feature-store-design/SKILL.md | When workflow requires feature-store-design |
 | Managed Database Selection | The most expensive database mistakes are made before a single row is written, by | .claude/skills/managed-database-selection/SKILL.md | When workflow requires managed-database-selection |
 | Nosql Database Selection | Relational modelling lets you defer query design: normalize the entities, and | .claude/skills/nosql-database-selection/SKILL.md | When workflow requires nosql-database-selection |
 | Object Storage Patterns | Almost every object-storage mistake comes from carrying filesystem instincts into | .claude/skills/object-storage-patterns/SKILL.md | When workflow requires object-storage-patterns |
+| Rag System Design | The generator can only work with what it is handed. | .claude/skills/rag-system-design/SKILL.md | When workflow requires rag-system-design |
 | Slowly Changing Dimensions | **When:** Not important (contact info) | .claude/skills/slowly-changing-dimensions/SKILL.md | When workflow requires slowly-changing-dimensions |
 | Sql Optimization | Always start with EXPLAIN ANALYZE to understand execution: | .claude/skills/sql-optimization/SKILL.md | When workflow requires sql-optimization |
+| Time Series Preprocessing | Almost every downstream bug traces back to an index that was assumed regular and | .claude/skills/time-series-preprocessing/SKILL.md | When workflow requires time-series-preprocessing |
+| Vector Store Selection | Most teams reach for a vector database at a scale where a Postgres extension | .claude/skills/vector-store-selection/SKILL.md | When workflow requires vector-store-selection |
 | Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
 | Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
 | Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |

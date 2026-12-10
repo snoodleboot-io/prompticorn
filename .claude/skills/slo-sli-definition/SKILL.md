@@ -2,6 +2,7 @@
 name: slo-sli-definition
 description: "**SLO (Service Level Objective):** What we promise (99.9%)"
 ---
+<!-- prompticorn: unit=skill/slo-sli-definition/verbose layer=builtin version=0.0.0-dev.0 digest=d48f6af8610fe649f21cc557867cc6d244554c069309cb1a10a17792c1dda2ce -->
 
 # SLO/SLI Definition (Verbose)
 

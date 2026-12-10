@@ -3,6 +3,7 @@ name: bottleneck-identification
 description: bottleneck identification
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=c4d36abfa5ab5a503d3e3c6b4de86756dec7c597c8b637a13e6d08ede1ec429b -->
 
 ## Purpose
 

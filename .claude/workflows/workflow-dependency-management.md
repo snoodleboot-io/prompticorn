@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=68ec0027a8b72b098bdaec6ba948d4d580679935132976b396f5a56beca61569 -->
 # Workflow Dependency Management Workflow
 
 Declaring what a task needs before it can run, and deriving the execution order

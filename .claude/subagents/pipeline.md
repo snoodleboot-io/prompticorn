@@ -3,6 +3,7 @@ name: data-pipeline-subagent
 description: data pipeline subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/data layer=builtin version=0.0.0-dev.0 digest=ac2825aa2b24a063e92467ec836710f9127cf4a55e60a3d6d6074f2f4ea7e5fc -->
 
 # Data Pipeline Subagent (Verbose)
 

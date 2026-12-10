@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=630395ce9d93e4e190809588ef6856f10bebba22a23ac693f3b2eed234f8f2d4 -->
 # Penetration Testing Guide - Comprehensive Guide
 
 ## Overview

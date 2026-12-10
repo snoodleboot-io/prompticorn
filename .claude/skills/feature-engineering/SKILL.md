@@ -2,6 +2,7 @@
 name: feature-engineering
 description: "Cardinality and model family jointly determine the encoding."
 ---
+<!-- prompticorn: unit=skill/feature-engineering/verbose layer=builtin version=0.0.0-dev.0 digest=f2861b8a1aaaf3392359a837c42c746372e0faea2d1e45d38d2fbc3ac587dfed -->
 
 # Feature Engineering (Verbose)
 

@@ -2,6 +2,7 @@
 name: mlops-pipeline-design
 description: "Software CI assumes a git sha plus a lockfile determines the build."
 ---
+<!-- prompticorn: unit=skill/mlops-pipeline-design/verbose layer=builtin version=0.0.0-dev.0 digest=963fd67f336fd6535e3e795989aecaa136841d7561cd7bbe6cadbe5a6d202ff0 -->
 
 # MLOps Pipeline Design (Verbose)
 

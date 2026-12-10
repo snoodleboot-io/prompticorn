@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/test layer=builtin version=0.0.0-dev.0 digest=302d06dbf225bf3c7033c9738cb3bf8802fdefb78fbcdc3ded802c1081ee9459 -->
 # Test
 
 **Purpose:** Write comprehensive tests with coverage-first approach  
@@ -14,11 +15,15 @@ Use this mode when writing new tests or improving test coverage.
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/strategy.md
+.claude/workflows/automated-testing.md
 ```
 
 This workflow will guide you through:
-- Strategy Planning Workflow - Verbose
+- Purpose
+- When to Use This Workflow
+- Workflow Steps
+- Key Concepts to Consider
+- Best Practices
 
 ## Subagents
 
@@ -41,9 +46,11 @@ Skills are reusable capabilities. Load only when workflow requires:
 |-------|---------|-----------|-------------|
 | Flaky Test Remediation | A flaky test is one that produces different results on unchanged code and an | .claude/skills/flaky-test-remediation/SKILL.md | When workflow requires flaky-test-remediation |
 | Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
+| Llm Evaluation And Testing | You cannot improve what you cannot score, and "it looks better" does not survive a | .claude/skills/llm-evaluation-and-testing/SKILL.md | When workflow requires llm-evaluation-and-testing |
 | Load Testing | Most teams run one test — expected peak for ten minutes — and believe they have | .claude/skills/load-testing/SKILL.md | When workflow requires load-testing |
 | Mutation Testing | Line coverage answers "did this line execute during the test run". | .claude/skills/mutation-testing/SKILL.md | When workflow requires mutation-testing |
 | Quality Assurance | "Quality" is unmanageable until it is a set of numbers with agreed definitions. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
+| Security Testing Strategies | Every category of tool has a blind spot that follows from its mechanism, not from | .claude/skills/security-testing-strategies/SKILL.md | When workflow requires security-testing-strategies |
 | Test Aaa Structure | Apply Arrange-Act-Assert pattern for clear, maintainable tests with detailed guidance | .claude/skills/test-aaa-structure/SKILL.md | When workflow requires test-aaa-structure |
 | Test Coverage Categories | Comprehensive systematic approach to achieving complete test coverage through structured category-based testing | .claude/skills/test-coverage-categories/SKILL.md | When workflow requires test-coverage-categories |
 | Test Data Strategies | These three are not interchangeable, and picking the wrong one is the root of a | .claude/skills/test-data-strategies/SKILL.md | When workflow requires test-data-strategies |
@@ -64,7 +71,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/strategy.md
+   Read: .claude/workflows/automated-testing.md
    ```
 
 2. **Follow the workflow steps sequentially**

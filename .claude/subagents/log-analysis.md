@@ -5,6 +5,7 @@ description: Detailed log analysis methodology with examples
 mode: subagent
 tags: [debug, logs, verbose]
 ---
+<!-- prompticorn: unit=agent/debug layer=builtin version=0.0.0-dev.0 digest=9d0577b6a78b00c9dcea6649fa2fb153e589764705d98e574e0bfc8d01da3faa -->
 
 # Debug Log Analysis (Verbose)
 

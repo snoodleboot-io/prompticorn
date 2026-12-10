@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/plan layer=builtin version=0.0.0-dev.0 digest=0fd6f26e976b5a9e8b6f250d4b44518ad7c36dfe611db8e2c5823a2fe0bbe86b -->
 # Decision Log (ADR) Workflow (Comprehensive)
 
 ## Overview

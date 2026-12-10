@@ -2,6 +2,7 @@
 name: continuous-improvement
 description: "The purpose of a postmortem is to change the system, and that only works if people"
 ---
+<!-- prompticorn: unit=skill/continuous-improvement/verbose layer=builtin version=0.0.0-dev.0 digest=ce812c4490c91960f3cc90420b0013a05a453bbbd427540282a0b23498538420 -->
 
 # Continuous Improvement (Verbose)
 

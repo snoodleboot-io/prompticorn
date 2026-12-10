@@ -2,6 +2,7 @@
 name: architecture-documentation
 description: "An ADR records one decision at the moment it is made, with the information that"
 ---
+<!-- prompticorn: unit=skill/architecture-documentation/verbose layer=builtin version=0.0.0-dev.0 digest=4009f2bd92c5b415683500de37e135747601b3f20a4e349b452a69fe9a121d51 -->
 
 # Architecture Documentation (Verbose)
 

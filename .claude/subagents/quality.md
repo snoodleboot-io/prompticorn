@@ -3,6 +3,7 @@ name: data-quality-subagent
 description: data quality subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/data layer=builtin version=0.0.0-dev.0 digest=2476dc8f7e0230f43d8eaf69ad375b75643bccc76727d6a97b8cf5a238f2c696 -->
 
 # Data Quality Subagent (Verbose)
 

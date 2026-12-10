@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=ddad9387f5cea95f8ad87c6f78fbdf3fd0c892635223bb5e4e83180d8b661b95 -->
 # Workflow Scaling Patterns Workflow
 
 Absorbing more work — more items, more runs, more concurrent workflows — without

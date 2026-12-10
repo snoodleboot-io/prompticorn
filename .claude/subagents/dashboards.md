@@ -3,6 +3,7 @@ name: observability-dashboards-subagent
 description: observability dashboards subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=7264947f2fef4b1bde11ec2ec179d5b30a19b23809f4a8e711eca05e22f4903a -->
 
 # Observability Dashboards Subagent (Verbose)
 

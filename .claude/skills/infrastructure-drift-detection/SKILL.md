@@ -2,6 +2,7 @@
 name: infrastructure-drift-detection
 description: "Drift is the divergence between declared infrastructure and live infrastructure."
 ---
+<!-- prompticorn: unit=skill/infrastructure-drift-detection/verbose layer=builtin version=0.0.0-dev.0 digest=6095b53b454ff28f90c89c1e508e89375bce10a403f3ff563f3833d107d5d4e9 -->
 
 # Infrastructure Drift Detection (Verbose)
 

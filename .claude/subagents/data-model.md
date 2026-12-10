@@ -9,6 +9,7 @@ skills:
   - data-model-discovery
   - mermaid-erd-creation
 ---
+<!-- prompticorn: unit=agent/architect layer=builtin version=0.0.0-dev.0 digest=365122134cfd673d1bafef125d840f2bfed123d52e1e208e6e4700e2b5dd737d -->
 
 # Subagent - Architect Data Model (Verbose)
 

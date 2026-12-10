@@ -2,6 +2,7 @@
 name: batch-vs-realtime-scoring
 description: "The choice is not about scale or sophistication."
 ---
+<!-- prompticorn: unit=skill/batch-vs-realtime-scoring/verbose layer=builtin version=0.0.0-dev.0 digest=09f8360cd62f2ee93159fb91a2c37ac13d0e28e7b4b5f5d9d8d01e693eb555c9 -->
 
 # Batch vs Realtime Scoring (Verbose)
 

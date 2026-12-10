@@ -2,6 +2,7 @@
 name: cloud-cost-optimization
 description: "Almost every cloud estate is over-provisioned."
 ---
+<!-- prompticorn: unit=skill/cloud-cost-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=31e8aabc72f0c5af3d93cedb2c8341c348d7426b9dd1ffb9832e28d13cebb63c -->
 
 # Cloud Cost Optimization (Verbose)
 

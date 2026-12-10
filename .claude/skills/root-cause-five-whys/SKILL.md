@@ -2,6 +2,7 @@
 name: root-cause-five-whys
 description: "1."
 ---
+<!-- prompticorn: unit=skill/root-cause-five-whys/verbose layer=builtin version=0.0.0-dev.0 digest=b63a7d09797d10f64ef572bae2b1a346f8deea1be40407a9f42aca668dcbdc4f -->
 
 # Root Cause Analysis: Five Whys (Verbose)
 

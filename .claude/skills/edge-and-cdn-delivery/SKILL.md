@@ -2,6 +2,7 @@
 name: edge-and-cdn-delivery
 description: "A CDN is a cache that obeys your origin's instructions."
 ---
+<!-- prompticorn: unit=skill/edge-and-cdn-delivery/verbose layer=builtin version=0.0.0-dev.0 digest=3db1c538a6a8d172c073ec8fe49b0b8f24a0750e3c1e4729eb6d44a8229f3a38 -->
 
 # Edge And CDN Delivery (Verbose)
 

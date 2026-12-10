@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/plan layer=builtin version=0.0.0-dev.0 digest=daf9e713e202a7fc50f022a4ed0463c67624b0fd0326ee2ca86a4b807d6f432c -->
 # Plan
 
 **Purpose:** Develops PRDs and works with architects to create ARDs  
@@ -34,6 +35,8 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
 | Multiagent Orchestration | Run a genuinely-parallel multiagent implementation with detailed guidance - plan, gate on environment, spawn subagents concurrently, aggregate, and debug/retry | .claude/skills/multiagent-orchestration/SKILL.md | Load before planning ANY work with independently executable units - the request names parallel/multiagent/concurrent execution, asks to orchestrate or fan out agents, or decomposes into lanes that would otherwise run one at a time |
 | Problem Decomposition | A stakeholder asks to make search faster. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
+| Requirements Specification | A requirement earns the name only if someone could write a check that fails. | .claude/skills/requirements-specification/SKILL.md | When workflow requires requirements-specification |
+| Stakeholder Communication | A stakeholder is anyone whose plans change based on what your team does. | .claude/skills/stakeholder-communication/SKILL.md | When workflow requires stakeholder-communication |
 | Technical Communication | Before writing anything, answer three questions: who reads this, what do they | .claude/skills/technical-communication/SKILL.md | When workflow requires technical-communication |
 | Technical Decision Making | The single most useful question before analysing anything is: *what does it cost | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
 | Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |

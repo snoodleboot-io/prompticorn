@@ -8,6 +8,7 @@ description: Generate PR descriptions from git context with detailed examples
 mode: subagent
 tools: [bash]
 ---
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=cfadb9440d7774815a480981977637b5495e5e14b8ed83f66d099f8c8414cd16 -->
 
 # Subagent - Orchestrator PR Description
 

@@ -2,6 +2,7 @@
 name: python-typing-and-async
 description: "Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython"
 ---
+<!-- prompticorn: unit=skill/python-typing-and-async/verbose layer=builtin version=0.0.0-dev.0 digest=b81f8fa81a75bcd382a3361f61f8802a1cbfbe33efdbbad5efc7a60349f6ac24 -->
 
 # Python Typing And Async (Verbose)
 

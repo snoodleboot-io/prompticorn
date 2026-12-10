@@ -2,6 +2,7 @@
 name: feature-importance-analysis
 description: "\"Feature importance\" is ambiguous."
 ---
+<!-- prompticorn: unit=skill/feature-importance-analysis/verbose layer=builtin version=0.0.0-dev.0 digest=0a8179bb21e3e124327d9e369f3fa470cd55cab581762bb76ba7ff5a51dd2e91 -->
 
 # Feature Importance Analysis (Verbose)
 

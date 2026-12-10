@@ -8,6 +8,7 @@ permissions:
   edit:
     '*': allow
 ---
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=e60df90b366c40d078c3ed1c5ee9d21978c4ded57fdfdaa47a2058771999069f -->
 
 # Requirements Analyst (Verbose)
 

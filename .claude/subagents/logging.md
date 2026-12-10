@@ -3,6 +3,7 @@ name: observability-logging-subagent
 description: observability logging subagent
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=e8cb65ef918c63e06a8923e5f8739777604623a290c19c38d3a9d45155eb55fa -->
 
 # Observability Logging Subagent (Verbose)
 

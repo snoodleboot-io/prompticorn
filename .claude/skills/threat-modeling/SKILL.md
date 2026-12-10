@@ -2,6 +2,7 @@
 name: threat-modeling
 description: "Every methodology — STRIDE, PASTA, LINDDUN, attack trees — is a technique for"
 ---
+<!-- prompticorn: unit=skill/threat-modeling/verbose layer=builtin version=0.0.0-dev.0 digest=032c11b4df650d544e13f4ba872dfdd722c94eb268e4224b61ccad6cbf368cb0 -->
 
 # Threat Modeling (Verbose)
 

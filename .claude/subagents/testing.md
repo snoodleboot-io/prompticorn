@@ -10,6 +10,7 @@ tools: [read, write]
 workflows:
   - testing-workflow
 ---
+<!-- prompticorn: unit=agent/ask layer=builtin version=0.0.0-dev.0 digest=fe8f3e5292bec6151e421582750ea8f5df11b672c14a43c4888a7b8a92e802b4 -->
 
 # Testing (Verbose)
 

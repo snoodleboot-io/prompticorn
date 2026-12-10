@@ -8,6 +8,7 @@ permissions:
   edit:
     '*': allow
 ---
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=0b626ac86a78579a2dad6a27637ed25d43a7101114f05474f1f08043958e96a2 -->
 
 # Metrics & Analytics Lead (Verbose)
 

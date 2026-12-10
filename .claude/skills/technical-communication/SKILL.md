@@ -2,6 +2,7 @@
 name: technical-communication
 description: "Before writing anything, answer three questions: who reads this, what do they"
 ---
+<!-- prompticorn: unit=skill/technical-communication/verbose layer=builtin version=0.0.0-dev.0 digest=3995e3b5f7e6186068324d097d77758134079709996ccc0b7c3fbf90d9fdf9ff -->
 
 # Technical Communication (Verbose)
 

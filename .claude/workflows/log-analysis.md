@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/observability layer=builtin version=0.0.0-dev.0 digest=ee3e340930778d7f6d5216391d0c35407bc0823b0686646cd8f0f745c49dd077 -->
 # Log Analysis Workflow (Comprehensive)
 
 ## Overview

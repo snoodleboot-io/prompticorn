@@ -2,6 +2,7 @@
 name: microservices-communication-patterns
 description: "Every synchronous call does two things beyond transferring data: it adds the"
 ---
+<!-- prompticorn: unit=skill/microservices-communication-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=60546e9a64884dc36bd0efcd654f19e49ac2f9b80f8d744d1cf430d30257d59a -->
 
 # Microservices Communication Patterns (Verbose)
 

@@ -10,6 +10,7 @@ tools: [write]
 workflows:
   - decision-log-workflow
 ---
+<!-- prompticorn: unit=agent/ask layer=builtin version=0.0.0-dev.0 digest=7b9b1a24f33010fab727c8a00dabdc78f4195c80501bc00a39a7ecf6a2e6b3e6 -->
 
 # Decision Log (Verbose)
 

@@ -2,6 +2,7 @@
 name: component-design-systems
 description: "A design system has three token layers, and conflating them is what makes systems"
 ---
+<!-- prompticorn: unit=skill/component-design-systems/verbose layer=builtin version=0.0.0-dev.0 digest=e5eb47258e2650da17ba766f5269e54c9f0db2a5cab0414403006bfeb7845e01 -->
 
 # Component Design Systems (Verbose)
 

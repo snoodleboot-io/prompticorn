@@ -3,6 +3,7 @@ name: optimization-strategies
 description: optimization strategies
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=b219a1ec3ea5956e3002074787ded9ca68d225cdd778e57dde6deb8d8158a7ca -->
 
 ## Purpose
 

@@ -10,6 +10,7 @@ skills:
   - test-coverage-categories
   - test-mocking-rules
 ---
+<!-- prompticorn: unit=agent/test layer=builtin version=0.0.0-dev.0 digest=2f4d1a41fd74b515c6341466a0a9f52a4522465f2d7c6dc4df2ce16f91428b95 -->
 
 # Subagent - Test Strategy
 

@@ -2,6 +2,7 @@
 name: debugging-methodology
 description: "Debugging is the scientific method under time pressure."
 ---
+<!-- prompticorn: unit=skill/debugging-methodology/verbose layer=builtin version=0.0.0-dev.0 digest=47c50b9712765c74cf62aaf81b93c6eb83d7d135788d18fbca01595750f61859 -->
 
 # Debugging Methodology (Verbose)
 

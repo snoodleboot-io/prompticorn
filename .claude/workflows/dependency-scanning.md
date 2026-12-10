@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=9482a73dcaa5739fee8ab2c09d65687da1b62499f66691c9774ccd0a9c907386 -->
 # Dependency Scanning - Comprehensive Guide
 
 ## Overview

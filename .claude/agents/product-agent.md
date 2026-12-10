@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=113bd5589b0a68a213b10a3eddb20f6fbe25552d512a02783590adacfb66c937 -->
 # Product
 
 **Purpose:** Drive product strategy, requirements, roadmap planning, and metrics  
@@ -113,10 +114,20 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
+| Competitor Analysis | Ask a team to name their competitors and you get three funded startups they read | .claude/skills/competitor-analysis/SKILL.md | When workflow requires competitor-analysis |
 | Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Launch Readiness Checklist | The purpose of a readiness review is to produce a decision that could have gone | .claude/skills/launch-readiness-checklist/SKILL.md | When workflow requires launch-readiness-checklist |
 | Problem Decomposition | A stakeholder asks to make search faster. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
+| Product Analytics Setup | An analytics implementation degrades along a predictable path: it starts clean, | .claude/skills/product-analytics-setup/SKILL.md | When workflow requires product-analytics-setup |
+| Requirements Specification | A requirement earns the name only if someone could write a check that fails. | .claude/skills/requirements-specification/SKILL.md | When workflow requires requirements-specification |
+| Roadmap Prioritization | Prioritization arguments are usually capacity arguments in disguise. | .claude/skills/roadmap-prioritization/SKILL.md | When workflow requires roadmap-prioritization |
+| Stakeholder Communication | A stakeholder is anyone whose plans change based on what your team does. | .claude/skills/stakeholder-communication/SKILL.md | When workflow requires stakeholder-communication |
+| Success Metrics Definition | A metric is not a name and a number. | .claude/skills/success-metrics-definition/SKILL.md | When workflow requires success-metrics-definition |
 | Team Collaboration | Ownership models are usually inherited rather than chosen, and the inherited one | .claude/skills/team-collaboration/SKILL.md | When workflow requires team-collaboration |
 | Technical Communication | Before writing anything, answer three questions: who reads this, what do they | .claude/skills/technical-communication/SKILL.md | When workflow requires technical-communication |
+| User Needs Discovery | The name comes from a simple test — could you ask this question of your own | .claude/skills/user-needs-discovery/SKILL.md | When workflow requires user-needs-discovery |
+| User Testing Methods | Start from the question, in writing, before choosing anything. | .claude/skills/user-testing-methods/SKILL.md | When workflow requires user-testing-methods |
+| Ux Writing Guidelines | An error message has exactly one job: get the user unstuck. | .claude/skills/ux-writing-guidelines/SKILL.md | When workflow requires ux-writing-guidelines |
 | Incremental Implementation | Comprehensive guide for implementing code incrementally following established patterns, conventions, and quality standards | .claude/skills/incremental-implementation/SKILL.md | When workflow requires incremental-implementation |
 | Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
 | Python Typing And Async | Type hints are checked by a separate tool (`mypy`, `pyright`), never by CPython | .claude/skills/python-typing-and-async/SKILL.md | When workflow requires python-typing-and-async |

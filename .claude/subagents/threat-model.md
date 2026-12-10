@@ -6,6 +6,7 @@ tools: [bash, read]
 workflows:
   - threat-model-workflow
 ---
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=bc0bce64660aad4254b66f003ef81114dab29ab625288e258b3215a0e5237180 -->
 
 # Security - Threat Model (Verbose)
 

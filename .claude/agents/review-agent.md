@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/review layer=builtin version=0.0.0-dev.0 digest=b1bf3d9ba9fad2ecf56282205cd016c9395dc19e21b674f9a2c2b10f1113d652 -->
 # Review
 
 **Purpose:** Code, performance, and accessibility reviews  
@@ -48,6 +49,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Code Review Practices | The single highest-leverage convention in code review is prefixing every comment | .claude/skills/code-review-practices/SKILL.md | When workflow requires code-review-practices |
 | Performance Optimization | The instruction to profile before optimizing survives because intuition about | .claude/skills/performance-optimization/SKILL.md | When workflow requires performance-optimization |
 | Quality Assurance | "Quality" is unmanageable until it is a set of numbers with agreed definitions. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |
+| Secure Code Review | Every review starts the same way: enumerate the sources of attacker-controlled | .claude/skills/secure-code-review/SKILL.md | When workflow requires secure-code-review |
 | Technical Communication | Before writing anything, answer three questions: who reads this, what do they | .claude/skills/technical-communication/SKILL.md | When workflow requires technical-communication |
 | Technical Debt Management | Debt that exists only in engineers' heads cannot be prioritised, funded, or | .claude/skills/technical-debt-management/SKILL.md | When workflow requires technical-debt-management |
 | Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |

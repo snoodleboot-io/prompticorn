@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=6956805fd117edf7dfd76f36047089375c43d30ba83500e491da11ac0a1a0a5c -->
 # Incident Response Security - Comprehensive Guide
 
 ## Overview

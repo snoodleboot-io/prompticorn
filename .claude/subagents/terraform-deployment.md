@@ -3,6 +3,7 @@ name: terraform-&-iac
 description: terraform & iac
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=9ab018ec2af5b59cac450e18bdc527dce72e87475463d4bacbba8765dfd90e7a -->
 
 ## Purpose
 

@@ -8,6 +8,7 @@ permissions:
   edit:
     '*': allow
 ---
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=d2ecbf10710c1383630f4c8dab3d141221bf66be633980d0a45ee1749edc04ab -->
 
 # Security Architecture Reviewer (Verbose)
 

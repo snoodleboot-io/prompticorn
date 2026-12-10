@@ -3,6 +3,7 @@ name: model-deployment-&-serving
 description: model deployment & serving
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/mlai layer=builtin version=0.0.0-dev.0 digest=0613000d45681970cb2326b7f8578db83721cf2259ce576c4294db88625ea6e3 -->
 
 ## Purpose
 

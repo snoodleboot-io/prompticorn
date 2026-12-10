@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=3536780c5f328fa9acb05867f2b8d9fa29ab0808cf7214b088a9e2c77af73c36 -->
 # Feature Launch Checklist - Comprehensive Guide
 
 ## Overview

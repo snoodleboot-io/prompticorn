@@ -9,6 +9,7 @@ permissions:
     '*': allow
   bash: allow
 ---
+<!-- prompticorn: unit=agent/mlai layer=builtin version=0.0.0-dev.0 digest=238afc12e4d55ad24745219df93ee2fa1fb89f0fb76f49a050fc18d666e3c315 -->
 
 # MLOps Engineer (Comprehensive Guide)
 

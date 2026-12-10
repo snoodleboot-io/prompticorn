@@ -16,6 +16,7 @@ workflows:
   - security-audit-maintenance-workflow
   - tech-debt-cleanup-maintenance-workflow
 ---
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=b4971ebdb4c3f4b868b4723d6a682da2f329f977ae58467906a235764299eecf -->
 
 # Maintenance Orchestration (Verbose)
 

@@ -2,6 +2,7 @@
 name: imbalanced-classification
 description: "Imbalance is not itself a problem — it is a symptom that the default loss and the"
 ---
+<!-- prompticorn: unit=skill/imbalanced-classification/verbose layer=builtin version=0.0.0-dev.0 digest=76add89e47713add16d5e807e55bc3bfc2339449a2ca6ec798875bc8bc61c7f0 -->
 
 # Imbalanced Classification (Verbose)
 

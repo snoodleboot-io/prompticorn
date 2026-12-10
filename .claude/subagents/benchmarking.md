@@ -3,6 +3,7 @@ name: benchmarking-&-comparison
 description: benchmarking & comparison
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=96b74eaa6cb2e49b0bb3f5a95f5a7565870ff06e75831ba7ae37c94f891e8c18 -->
 
 ## Purpose
 

@@ -2,6 +2,7 @@
 name: hyperparameter-optimization
 description: "The search algorithm matters far less than the budget and the space you give it,"
 ---
+<!-- prompticorn: unit=skill/hyperparameter-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=5556a017cd8ac34ff85fd9a6df300cfd4867b7be896e49021441c22e231e397e -->
 
 # Hyperparameter Optimization (Verbose)
 

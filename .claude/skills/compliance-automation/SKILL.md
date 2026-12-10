@@ -2,6 +2,7 @@
 name: compliance-automation
 description: "The annual compliance scramble exists because controls are tested once, by"
 ---
+<!-- prompticorn: unit=skill/compliance-automation/verbose layer=builtin version=0.0.0-dev.0 digest=f1d36e505859965ba8fac00730fede708fdf5637bbb8753c1748dba7e2bc891b -->
 
 # Compliance Automation (Verbose)
 

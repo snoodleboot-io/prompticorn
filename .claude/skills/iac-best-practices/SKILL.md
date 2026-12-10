@@ -2,6 +2,7 @@
 name: iac-best-practices
 description: "State is the map between your code and real resources."
 ---
+<!-- prompticorn: unit=skill/iac-best-practices/verbose layer=builtin version=0.0.0-dev.0 digest=f37a45f4466d946b970b68f2a0d5e83bce0f985ddc9940998b8f3998caa64e1c -->
 
 # IaC Best Practices (Verbose)
 

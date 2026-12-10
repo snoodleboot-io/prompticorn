@@ -2,6 +2,7 @@
 name: cloud-migration-strategy
 description: "There is no such thing as \"the migration.\" An estate is a collection of"
 ---
+<!-- prompticorn: unit=skill/cloud-migration-strategy/verbose layer=builtin version=0.0.0-dev.0 digest=b1d98f8e935f313ffdca9c45b3d58f1712e1c5e9af870e51c43841c7d78b9580 -->
 
 # Cloud Migration Strategy (Verbose)
 

@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=e993c50a5260b42f4e9808138b08882f32d4006a7fa849912dc319a54a7e0727 -->
 # Multi-Agent Coordination Workflow
 
 ## 1. Coordinator Pattern

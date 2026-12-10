@@ -2,6 +2,7 @@
 name: serverless-architecture
 description: "Serverless is a billing-and-scaling model, not a badge of modernity."
 ---
+<!-- prompticorn: unit=skill/serverless-architecture/verbose layer=builtin version=0.0.0-dev.0 digest=eb060b785f83e0470eae958935dce36c096ac2ced19fddd3aa71e8d0487d8bf1 -->
 
 # Serverless Architecture (Verbose)
 

@@ -2,6 +2,7 @@
 name: data-validation-pipelines
 description: "A validation *boundary* is any point where data crosses from a system you do not"
 ---
+<!-- prompticorn: unit=skill/data-validation-pipelines/verbose layer=builtin version=0.0.0-dev.0 digest=cff06609a4a8aa078fca3091359dcd3f2f20afc4750cf19c7e085894ddc67e2f -->
 
 # Data Validation Pipelines (Verbose)
 

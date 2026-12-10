@@ -6,6 +6,7 @@ tools: [read, write]
 workflows:
   - house-style-workflow
 ---
+<!-- prompticorn: unit=agent/code layer=builtin version=0.0.0-dev.0 digest=a6cfeca2ca5bd3d30cb8a9cfed50837948e5d1a1ec10404f5a8123396a27cf73 -->
 
 # Subagent - Code House Style
 

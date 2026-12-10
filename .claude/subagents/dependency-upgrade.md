@@ -5,6 +5,7 @@ mode: subagent
 workflows:
   - dependency-upgrade-workflow
 ---
+<!-- prompticorn: unit=agent/code layer=builtin version=0.0.0-dev.0 digest=a49e2d6a13d2ff25b6003e5c07575513ac68376b6decb352ffc1729dfde3260a -->
 
 # Subagent - Code Dependency Upgrade
 

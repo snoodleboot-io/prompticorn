@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=dd3da4815516760c05c65d0757ab34080e1dfc34f85e5cb3923464f71597770a -->
 # Secret Management - Comprehensive Guide
 
 ## Overview

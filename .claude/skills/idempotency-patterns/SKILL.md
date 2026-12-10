@@ -2,6 +2,7 @@
 name: idempotency-patterns
 description: "**Pattern:**"
 ---
+<!-- prompticorn: unit=skill/idempotency-patterns/verbose layer=builtin version=0.0.0-dev.0 digest=c33f36dc31941ffdbf32514d1ee6d6ca69e3b8c22ef724073bcc34cad5524dad -->
 
 # Idempotency Patterns (Verbose)
 

@@ -2,6 +2,7 @@
 name: grafana-dashboard-design
 description: "**Level 1: Executive Dashboard**"
 ---
+<!-- prompticorn: unit=skill/grafana-dashboard-design/verbose layer=builtin version=0.0.0-dev.0 digest=6c1a45b9ead2ca84ece7dea1498085985d33e43f7e6529c0276ce5f990918fab -->
 
 # Grafana Dashboard Design (Verbose)
 

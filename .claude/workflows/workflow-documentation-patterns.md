@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/document layer=builtin version=0.0.0-dev.0 digest=d28ed8172e9b8e8c4562c84ad296b380fd1928a3384f84eb1bcaa308513a8049 -->
 # Workflow Documentation Patterns Workflow
 
 Documenting a workflow so the next person — often the on-call engineer at 3am — can

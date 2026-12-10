@@ -8,6 +8,7 @@ permissions:
   edit:
     '*': allow
 ---
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=45bbb5ddaa4f37a5ea9c7414a380624193b08d295b1971e3087f38c356b055d5 -->
 
 # Roadmap Planner (Verbose)
 

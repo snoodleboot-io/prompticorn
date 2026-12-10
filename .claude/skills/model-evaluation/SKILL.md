@@ -2,6 +2,7 @@
 name: model-evaluation
 description: "Every metric encodes an opinion about which mistake hurts."
 ---
+<!-- prompticorn: unit=skill/model-evaluation/verbose layer=builtin version=0.0.0-dev.0 digest=2ee1e5ff6f43e5fa443ae41c1f082e6a895db70b17c1c3ab059c5ba1964576f7 -->
 
 # Model Evaluation (Verbose)
 

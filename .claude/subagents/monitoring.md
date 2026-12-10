@@ -3,6 +3,7 @@ name: model-monitoring-&-drift-detection
 description: model monitoring & drift detection
 mode: subagent
 ---
+<!-- prompticorn: unit=agent/mlai layer=builtin version=0.0.0-dev.0 digest=8697e86fa53f7e34e070b171b7d100a0734df32d47eeca7892424ca707ac7782 -->
 
 ## Purpose
 

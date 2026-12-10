@@ -2,6 +2,7 @@
 name: kubernetes-resource-management
 description: "Two numbers with two different audiences."
 ---
+<!-- prompticorn: unit=skill/kubernetes-resource-management/verbose layer=builtin version=0.0.0-dev.0 digest=07d22ef790dcd248421fcdf897ed2a34e05b1e96101c07fbd8bf9743eca976ef -->
 
 # Kubernetes Resource Management (Verbose)
 

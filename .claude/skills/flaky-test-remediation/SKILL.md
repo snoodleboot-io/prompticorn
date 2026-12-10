@@ -2,6 +2,7 @@
 name: flaky-test-remediation
 description: "A flaky test is one that produces different results on unchanged code and an"
 ---
+<!-- prompticorn: unit=skill/flaky-test-remediation/verbose layer=builtin version=0.0.0-dev.0 digest=ca7c9f077edb801edb65267e95f87cb9ffd90658ad17e1f06c2f52d77eec78a0 -->
 
 # Flaky Test Remediation (Verbose)
 

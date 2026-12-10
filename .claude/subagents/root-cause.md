@@ -6,6 +6,7 @@ mode: subagent
 tags: [debug, root-cause, verbose]
 tools: [bash]
 ---
+<!-- prompticorn: unit=agent/debug layer=builtin version=0.0.0-dev.0 digest=b99eb9a16efa8d7588bd7d1be68af3309060b9ad42437d9e1ca37f8502e305f0 -->
 
 # Debug Root Cause (Verbose)
 

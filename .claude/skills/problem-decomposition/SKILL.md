@@ -2,6 +2,7 @@
 name: problem-decomposition
 description: "A stakeholder asks to make search faster."
 ---
+<!-- prompticorn: unit=skill/problem-decomposition/verbose layer=builtin version=0.0.0-dev.0 digest=29b3a6dfbde2608b8e5598a60bce7e40e3e88350a42911405024e6fc1e5ea31b -->
 
 # Problem Decomposition (Verbose)
 

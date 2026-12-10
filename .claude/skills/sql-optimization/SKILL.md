@@ -2,6 +2,7 @@
 name: sql-optimization
 description: "Always start with EXPLAIN ANALYZE to understand execution:"
 ---
+<!-- prompticorn: unit=skill/sql-optimization/verbose layer=builtin version=0.0.0-dev.0 digest=46f14bb03b401c4a169927d403615f63aa05773564d692ce3771692ee7372e40 -->
 
 # SQL Optimization (Verbose)
 

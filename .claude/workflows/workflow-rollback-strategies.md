@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=16b1fa34234183e823ff980efa3969b40b4e76e6d941621d83d314a958b2d2e6 -->
 # Workflow Rollback Strategies Workflow
 
 Getting back to a known-good workflow definition after a bad one ships.

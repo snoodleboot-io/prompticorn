@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=213dc43b795872383613f295686011f0cfe87299a2752d4e237900a12e90c459 -->
 ## Purpose
 
 This workflow provides comprehensive guidance for ensure regulatory compliance. It ensures teams follow best practices, consider trade-offs, and make informed decisions.

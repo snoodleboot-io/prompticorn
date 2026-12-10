@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/product layer=builtin version=0.0.0-dev.0 digest=0a95ca9bb85fee33c30c101e87efdff3fbc4c99fe0f214ef05ca5a21f6e6ea2c -->
 # Roadmap Planning Workflow - Comprehensive Guide
 
 ## Overview

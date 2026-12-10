@@ -2,6 +2,7 @@
 name: slowly-changing-dimensions
 description: "**When:** Not important (contact info)"
 ---
+<!-- prompticorn: unit=skill/slowly-changing-dimensions/verbose layer=builtin version=0.0.0-dev.0 digest=31ab4553ab8b2acb9b0d5c4a77c872feddbf006d5de3e1a73e2fc3264d22ded2 -->
 
 # Slowly Changing Dimensions (Verbose)
 

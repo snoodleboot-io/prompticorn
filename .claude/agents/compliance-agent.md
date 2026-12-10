@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=07e571b4b8792b2be94d0175722483dc3a4f90e7a6fb424e0170a4056e813893 -->
 # Compliance
 
 **Purpose:** SOC 2, ISO 27001, GDPR, HIPAA, PCI-DSS compliance  
@@ -45,6 +46,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 | Skill | Purpose | File Path | When to Use |
 |-------|---------|-----------|-------------|
+| Compliance Assessment | Scope is the first and most consequential decision in an assessment. | .claude/skills/compliance-assessment/SKILL.md | When workflow requires compliance-assessment |
 | Compliance Automation | The annual compliance scramble exists because controls are tested once, by | .claude/skills/compliance-automation/SKILL.md | When workflow requires compliance-automation |
 | Documentation Best Practices | Almost all bad documentation is well-intentioned writing in which two or more | .claude/skills/documentation-best-practices/SKILL.md | When workflow requires documentation-best-practices |
 | Quality Assurance | "Quality" is unmanageable until it is a set of numbers with agreed definitions. | .claude/skills/quality-assurance/SKILL.md | When workflow requires quality-assurance |

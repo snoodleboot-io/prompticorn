@@ -8,6 +8,7 @@ description: CI/CD, Docker, env config, deployment automation with examples
 mode: subagent
 tools: [read]
 ---
+<!-- prompticorn: unit=agent/orchestrator layer=builtin version=0.0.0-dev.0 digest=f6d2a5e3362a8e81c3df04f8fd0f7170db54a19b146bf70ace5c2cf288b2ab54 -->
 
 # DevOps Orchestration (Verbose)
 

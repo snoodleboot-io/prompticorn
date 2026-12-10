@@ -1,3 +1,4 @@
+<!-- prompticorn: unit=agent/architect layer=builtin version=0.0.0-dev.0 digest=4e154cfdbfd1ad97c55f0ebf13130a5a3315a627d009b96f5c2a0e89e0f14901 -->
 # Architect
 
 **Purpose:** System design, architecture planning, and technical decision making  
@@ -14,13 +15,15 @@ Use this mode for system design, architecture planning, or making technical deci
 **Read and follow this workflow file:**
 
 ```
-.claude/workflows/data-model.md
+.claude/workflows/capacity-planning.md
 ```
 
 This workflow will guide you through:
+- Purpose
+- When to Use This Workflow
+- Prerequisites
 - Steps
-- Common Mistakes
-- Examples
+- Common Pitfalls
 
 ## Subagents
 
@@ -49,6 +52,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Data Model Discovery | Comprehensive process for discovering and validating data model requirements before design | .claude/skills/data-model-discovery/SKILL.md | When workflow requires data-model-discovery |
 | Edge And Cdn Delivery | A CDN is a cache that obeys your origin's instructions. | .claude/skills/edge-and-cdn-delivery/SKILL.md | When workflow requires edge-and-cdn-delivery |
 | Feature Planning | Plan before implementing - understand scope and approach with detailed guidance | .claude/skills/feature-planning/SKILL.md | When workflow requires feature-planning |
+| Llm Application Architecture | Every architectural decision in an LLM application is a trade among three | .claude/skills/llm-application-architecture/SKILL.md | When workflow requires llm-application-architecture |
 | Managed Database Selection | The most expensive database mistakes are made before a single row is written, by | .claude/skills/managed-database-selection/SKILL.md | When workflow requires managed-database-selection |
 | Mermaid Erd Creation | Comprehensive guide for creating entity relationship diagrams using Mermaid syntax | .claude/skills/mermaid-erd-creation/SKILL.md | When workflow requires mermaid-erd-creation |
 | Message Queue Selection | Messaging systems fall into three fundamental shapes, and most bad choices come | .claude/skills/message-queue-selection/SKILL.md | When workflow requires message-queue-selection |
@@ -57,6 +61,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 | Nosql Database Selection | Relational modelling lets you defer query design: normalize the entities, and | .claude/skills/nosql-database-selection/SKILL.md | When workflow requires nosql-database-selection |
 | Post Implementation Checklist | Comprehensive checklist for documenting follow-up work and testing needs after implementation | .claude/skills/post-implementation-checklist/SKILL.md | When workflow requires post-implementation-checklist |
 | Problem Decomposition | A stakeholder asks to make search faster. | .claude/skills/problem-decomposition/SKILL.md | When workflow requires problem-decomposition |
+| Security Architecture Review | You cannot review what you cannot see. | .claude/skills/security-architecture-review/SKILL.md | When workflow requires security-architecture-review |
 | Serverless Architecture | Serverless is a billing-and-scaling model, not a badge of modernity. | .claude/skills/serverless-architecture/SKILL.md | When workflow requires serverless-architecture |
 | Technical Communication | Before writing anything, answer three questions: who reads this, what do they | .claude/skills/technical-communication/SKILL.md | When workflow requires technical-communication |
 | Technical Decision Making | The single most useful question before analysing anything is: *what does it cost | .claude/skills/technical-decision-making/SKILL.md | When workflow requires technical-decision-making |
@@ -77,7 +82,7 @@ Skills are reusable capabilities. Load only when workflow requires:
 
 1. **Read the workflow file now:**
    ```
-   Read: .claude/workflows/data-model.md
+   Read: .claude/workflows/capacity-planning.md
    ```
 
 2. **Follow the workflow steps sequentially**
