@@ -57,7 +57,8 @@ class ReplaceSectionPatch(PatchOperation):
             )
 
         start = found[0]
-        level = len(_ATX.match(wanted).group(1)) if _ATX.match(wanted) else 1
+        heading_match = _ATX.match(wanted)
+        level = len(heading_match.group(1)) if heading_match else 1
         end = len(lines)
         for index in range(start + 1, len(lines)):
             match = _ATX.match(lines[index])
