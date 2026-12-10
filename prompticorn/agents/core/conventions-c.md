@@ -3,8 +3,8 @@
 
 Language:             {{ language or "e.g., C" }}
 Version:              {{ runtime or "e.g., C17, C23" }}
-Compiler:                        e.g., GCC, Clang, MSVC
-Package Manager:      {{ package_manager | join_values or "e.g., CMake, make" }}
+{% if compiler %}Compiler:             {{ compiler | join_values }}
+{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., CMake, make" }}
 Linter:               {{ linter | join_values or "e.g., cppcheck, clang-tidy" }}
 Formatter:           {{ formatter | join_values or "e.g., clang-format" }}
 

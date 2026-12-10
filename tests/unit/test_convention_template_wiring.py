@@ -122,3 +122,39 @@ class TestTypeScriptTestingTools:
         for output in _render_both("typescript", {"language": "typescript"}):
             assert "e.g." in _line(output, "Mocking library:")
             assert "e.g." in _line(output, "Coverage tool:")
+
+
+@pytest.mark.unit
+class TestNoUnbackedPlaceholderRows:
+    """PRO-186: no hardcoded "e.g." row that no spec value can ever fill."""
+
+    @pytest.mark.parametrize(
+        ("language", "prefixes"),
+        [
+            ("c", ("Compiler:",)),
+            ("cpp", ("Compiler:",)),
+            ("terraform", ("Provider:", "State:", "Validation:", "Policy:")),
+            ("sql", ("Factory tool:", "Mocking library:", "Coverage tool:")),
+        ],
+    )
+    def test_unbacked_rows_are_gone(self, language, prefixes):
+        for output in _render_both(language, {"language": language}):
+            present = [ln for ln in output.splitlines() if ln.startswith(prefixes)]
+            assert not present, f"{language}: unbacked placeholder rows {present}"
+
+    def test_compiler_row_renders_a_configured_compiler(self):
+        for language in ("c", "cpp"):
+            for output in _render_both(language, {"language": language, "compiler": "clang"}):
+                assert _line(output, "Compiler:").endswith("clang")
+
+    def test_sql_examples_are_sql_tools(self):
+        for output in _render_both("sql", {"language": "sql"}):
+            framework = _line(output, "Framework:")
+            assert "pgTAP" in framework
+            assert not any(tool in framework for tool in ("pytest", "Go test", "Jest"))
+
+    def test_sql_tool_rows_render_configured_values(self):
+        spec = {"language": "sql", "test_framework": "pgTAP", "coverage_tool": "piggly"}
+        for output in _render_both("sql", spec):
+            assert _line(output, "Framework:").endswith("pgTAP")
+            assert _line(output, "Coverage tool:").endswith("piggly")
