@@ -24,16 +24,16 @@ RESOLVER_NAME = "resolver"
 class ContentResolver:
     """Resolves unit IDs to text across an ordered stack of sources.
 
-    Sources are consulted in order and the **first** that carries a unit wins,
-    so a higher-priority layer shadows the bundled tree without removing it.
+        Sources are consulted in order and the **first** that carries a unit wins,
+        so a higher-priority layer shadows the bundled tree without removing it.
 
-Patches (PRO-119) and parameter slots (PRO-118) are applied here, not by
-    each builder, so no consumer can forget to — which is exactly how workflow
-    and subagent overrides shipped broken in PRO-165. Configuration units are
-    exempt from both: the patch set, the slot schema and the slot values are
-    themselves configuration, and rewriting them would be circular.
+    Patches (PRO-119) and parameter slots (PRO-118) are applied here, not by
+        each builder, so no consumer can forget to — which is exactly how workflow
+        and subagent overrides shipped broken in PRO-165. Configuration units are
+        exempt from both: the patch set, the slot schema and the slot values are
+        themselves configuration, and rewriting them would be circular.
 
-    Still to come in the resolver milestone: resolution traces.
+        Still to come in the resolver milestone: resolution traces.
     """
 
     def __init__(
