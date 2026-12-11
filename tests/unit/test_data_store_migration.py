@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from prompticorn.config_handler import ConfigHandler, create_default_config
-from prompticorn.spec_values import legacy_data_system_context
+from prompticorn.spec_values import data_store_context
 
 migrate = ConfigHandler._migrate_databases_data_access_to_data_stores
 
@@ -184,11 +184,15 @@ class TestRenderBackCompat:
     )
     def test_migrated_context_equals_legacy_context(self, databases, data_access):
         legacy = _single(databases=databases, data_access=data_access)["spec"]
-        expected = legacy_data_system_context(legacy)
+        expected = data_store_context(legacy)
         config = {"spec": copy.deepcopy(legacy)}
         migrate(config)
-        assert legacy_data_system_context(config["spec"]) == expected
+        migrated = data_store_context(config["spec"])
+        assert {k: migrated[k] for k in ("databases", "data_access")} == {
+            k: expected[k] for k in ("databases", "data_access")
+        }
         assert expected == {
+            "data_stores": [],
             "databases": ", ".join(databases),
             "data_access": ", ".join(data_access),
         }

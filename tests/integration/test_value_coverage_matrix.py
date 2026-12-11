@@ -32,6 +32,11 @@ supported tool id:
   either sentinel-asserted or explicitly classified as not-rendered, so a
   newly-added dead-end key fails loudly.
 
+* ``test_flow_maps_chosen_answer_to_data_stores`` /
+  ``test_data_stores_round_trip`` / ``test_data_stores_reach_output`` — the
+  conditional, per-item ``data_stores`` flow (PRO-79): cardinality 0, 1 and N
+  stores, each with its own access layers, reach every tool's output per store.
+
 Known-open defects are pinned with ``strict`` xfail markers keyed to their
 remediation ticket. When a fix lands, its xfail flips to an unexpected pass and
 fails this suite — that is the signal to delete the marker. **Do not** silence a
@@ -105,6 +110,9 @@ _FLOW_MAPPED = {
     "abstract_class_style": "python_abstract_class_style",
 }
 
+# Legacy keys the flow must never write: ``data_stores`` replaced them (PRO-78).
+_FORBIDDEN_KEYS = {"databases", "data_access"}
+
 # Collected spec keys that are intentionally NOT asserted present as a literal
 # value, with the reason. Guards test_every_collected_key_is_accounted_for so a
 # newly-added collected key must be classified deliberately.
@@ -116,19 +124,32 @@ _KNOWN_NOT_RENDERED = {
     "error_handling": "may render '(not specified)'; covered by convention tests",
     "linters": "PRO-69: rendered when present, but a list; not sentinel-asserted",
     "abstract_class_style": "renders as a conditional block, not a literal value",
-    # PRO-177: single-language init now asks these too. They are lists rendered
-    # by the core conventions' Database section (omitted when empty); covered by
-    # test_core_conventions_project_settings rather than a string sentinel.
-    "data_stores": "PRO-78: list of {store, category, access_layers}; the core "
-    "conventions' Database section renders it as comma-joined databases / "
-    "data_access until PRO-79 renders it per store",
+    # PRO-177: single-language init asks the data stores too; the core conventions'
+    # Database section renders them per store (omitted when empty).
+    "data_stores": "structured list of {store, category, access_layers}; asserted by "
+    "test_data_stores_reach_output and test_data_stores_round_trip",
     "engine": "PRO-134: execution engine, rendered on the Runtime line of the "
     "typescript/javascript/csharp conventions only (where it differs from the "
     "language version); python's convention does not render it, so not asserted here",
 }
 
 
-def select_from_answers(answers: dict[str, str]):
+def _answer_for(answers: dict[str, Any], question: str) -> Any:
+    """The mapped answer for ``question``: an exact text match, else a prefix key.
+
+    A key ending in ``*`` matches every question starting with the text before
+    it. Item questions embed the store name ("Which access layer(s) does Redis
+    use?"), so a prefix key answers them per item.
+    """
+    if question in answers:
+        return answers[question]
+    for key, value in answers.items():
+        if key.endswith("*") and question.startswith(key[:-1]):
+            return value
+    return None
+
+
+def select_from_answers(answers: dict[str, Any]):
     """Build a UI selector that answers each question from an explicit map.
 
     ``answers`` maps a question's *display text* to the option to pick (the
@@ -136,7 +157,8 @@ def select_from_answers(answers: dict[str, str]):
     object, so text is the only key available). Any question not in the map
     takes its default; multi-select questions return a single-item list. This is
     the reusable seam for driving the flow with a chosen answer set without
-    touching the interactive Click command.
+    touching the interactive Click command. A value may be a list for a
+    multi-select question, and a key ending in ``*`` matches by prefix.
     """
 
     def selector(
@@ -149,10 +171,12 @@ def select_from_answers(answers: dict[str, str]):
         allow_multiple=False,
         none_index=None,
     ):
-        chosen = answers.get(question)
+        chosen = _answer_for(answers, question)
         if allow_multiple:
-            return [chosen] if chosen is not None else ([options[default_index]] if options else [])
-        if chosen is not None and chosen in options:
+            if chosen is None:
+                return [options[default_index]] if options else []
+            return list(chosen) if isinstance(chosen, list) else [chosen]
+        if isinstance(chosen, str) and chosen in options:
             return chosen
         return options[default_index] if options else ""
 
@@ -376,8 +400,106 @@ def test_every_collected_key_is_accounted_for():
     collected = set(config["spec"])
     classified = set(_SENTINELS) | set(_KNOWN_NOT_RENDERED)
     unclassified = collected - classified
+    assert not collected & _FORBIDDEN_KEYS, (
+        f"the flow wrote legacy keys {sorted(collected & _FORBIDDEN_KEYS)}; "
+        "data_stores replaced them (PRO-78)"
+    )
     assert not unclassified, (
         f"collected spec keys not classified as rendered or known-dead-end: "
         f"{sorted(unclassified)} — wire them into a template or add to "
         f"_KNOWN_NOT_RENDERED with a reason (see PRO-69)."
     )
+
+
+_DB_QUESTION = "Which database(s) does this folder use?"
+
+# Cardinality 0, 1 and N: store -> the access layers chosen for it.
+_STORE_FLOWS = {
+    "zero": ({}, []),
+    "one": ({"PostgreSQL": ["SQLAlchemy"]}, [("PostgreSQL", ["SQLAlchemy"])]),
+    "many": (
+        {"PostgreSQL": ["SQLAlchemy", "Raw SQL"], "Redis": [], "MongoDB": ["Beanie"]},
+        [("PostgreSQL", ["SQLAlchemy", "Raw SQL"]), ("Redis", []), ("MongoDB", ["Beanie"])],
+    ),
+}
+
+
+def _store_flow_config(chosen: dict[str, list[str]]) -> dict[str, Any]:
+    """Drive the real flow choosing ``chosen`` stores and their access layers."""
+    answers: dict[str, Any] = {
+        "What is your primary language?": "python",
+        _DB_QUESTION: list(chosen) or ["None"],
+    }
+    for store, layers in chosen.items():
+        # An empty list means the user picked the "None" marker for the store.
+        answers[f"Which access layer(s) does {store} use?"] = layers or ["None"]
+    config = HandleSingleLanguageQuestions(select_from_answers(answers)).handle("single-language")
+    config["variant"] = "minimal"
+    config["active_personas"] = ["software_engineer"]
+    return config
+
+
+def _row(expected: list[tuple[str, list[str]]]) -> str:
+    return ", ".join(f"{s} ({', '.join(ls)})" if ls else s for s, ls in expected)
+
+
+@pytest.mark.parametrize("flow", sorted(_STORE_FLOWS))
+def test_flow_maps_chosen_answer_to_data_stores(flow):
+    """Cardinality 0, 1 and N: each chosen store lands in ``data_stores`` with its
+    own access layers, in order, and no legacy key is written (PRO-79)."""
+    chosen, expected = _STORE_FLOWS[flow]
+    spec = _store_flow_config(chosen)["spec"]
+    assert [(i["store"], i["access_layers"]) for i in spec["data_stores"]] == expected
+    assert not set(spec) & _FORBIDDEN_KEYS
+
+
+@pytest.mark.parametrize("flow", sorted(_STORE_FLOWS))
+@pytest.mark.parametrize("tool", _ALL_TOOLS)
+def test_data_stores_round_trip(tool, flow, tmp_path):
+    """Flow answer -> every builder's output, per store, with no template leak."""
+    chosen, expected = _STORE_FLOWS[flow]
+    _, blob = _build_blob(tool, _store_flow_config(chosen), tmp_path)
+    assert not _JINJA.search(blob), f"{tool}: unrendered template syntax"
+    if expected:
+        assert f"Database:            {_row(expected)}\n" in blob
+        assert "Data access:         " not in blob
+    else:
+        assert "Database:            " not in blob
+
+
+@pytest.mark.parametrize("tool", _ALL_TOOLS)
+def test_data_stores_reach_output(tool, tmp_path):
+    """A structured store and its access layer (unique sentinels) reach the output
+    of every tool, rendered together on the Database row."""
+    config = _sentinel_config()
+    config["spec"]["data_stores"] = [
+        {
+            "store": "SENTINEL_STORE_X",
+            "category": "relational",
+            "access_layers": ["SENTINEL_LAYER_X"],
+        }
+    ]
+    _, blob = _build_blob(tool, config, tmp_path)
+    assert "SENTINEL_STORE_X (SENTINEL_LAYER_X)" in blob
+
+
+@pytest.mark.parametrize("tool", ["claude", "cursor", "kilo-cli", "copilot"])
+def test_legacy_config_renders_same_as_equivalent_data_stores(tool, tmp_path):
+    """A legacy-shape config run through the migration produces the same output as
+    its hand-written ``data_stores`` equivalent (design 7.4 parity)."""
+    from prompticorn.config_handler import ConfigHandler
+
+    legacy = _sentinel_config()
+    legacy["spec"].update({"databases": ["PostgreSQL", "Redis"], "data_access": ["SQLAlchemy"]})
+    ConfigHandler._migrate_databases_data_access_to_data_stores(legacy)
+    assert "databases" not in legacy["spec"]
+
+    structured = _sentinel_config()
+    structured["spec"]["data_stores"] = [
+        {"store": "PostgreSQL", "category": "relational", "access_layers": ["SQLAlchemy"]},
+        {"store": "Redis", "category": "cache", "access_layers": []},
+    ]
+    _, from_legacy = _build_blob(tool, legacy, tmp_path / "legacy")
+    _, from_structured = _build_blob(tool, structured, tmp_path / "structured")
+    assert from_legacy == from_structured
+    assert "Database:            PostgreSQL (SQLAlchemy), Redis\n" in from_legacy

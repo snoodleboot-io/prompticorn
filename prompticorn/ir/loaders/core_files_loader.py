@@ -11,8 +11,8 @@ from prompticorn.coverage_presets import resolve_coverage_targets
 from prompticorn.language_areas import area_languages, language_areas
 from prompticorn.source_layouts import get_source_layout
 from prompticorn.spec_values import (
+    data_store_context,
     effective_linters,
-    legacy_data_system_context,
     register_spec_filters,
 )
 from prompticorn.text_utils import strip_source_header_comments
@@ -164,18 +164,17 @@ class CoreFilesLoader:
         repository_type = (config.get("repository") or {}).get("type", "")
         project = config.get("project") or {}
 
-        # Data-system (databases / data_access) and layout/error-handling settings
-        # are per-folder/per-language spec values. Derive the scalar template vars
-        # from the primary spec's multi-select lists (comma-joined).
-        data_system = legacy_data_system_context(spec)
+        # Data-system (data_stores, plus the flat databases / data_access strings)
+        # and layout/error-handling settings are per-folder/per-language spec
+        # values, taken from the primary spec.
+        data_system = data_store_context(spec)
 
         context = {
             "repository_type": repository_type,
             "source_layout": get_source_layout(
                 spec.get("language", ""), spec.get("layout_style", "flat")
             ),
-            "databases": data_system["databases"],
-            "data_access": data_system["data_access"],
+            **data_system,
             "error_handling": spec.get("error_handling", ""),
             "commit_style": project.get("commit_style", ""),
             "pr_size": project.get("pr_size", ""),

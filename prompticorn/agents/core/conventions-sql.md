@@ -2,9 +2,9 @@
 # Core Conventions SQL
 
 Dialect:             {{ sql_dialect or "e.g., PostgreSQL, T-SQL, PL/SQL, MySQL" }}
-Database:            {{ databases or "e.g., PostgreSQL, MySQL, SQLite" }}
+{% if data_stores %}Database:            {% for store in data_stores %}{{ store.store }}{% if store.access_layers %} ({{ store.access_layers | join(", ") }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{{ "\n" }}{% else %}Database:            {{ databases or "e.g., PostgreSQL, MySQL, SQLite" }}
 Data access:         {{ data_access or "e.g., raw SQL, stored procedures, dbt" }}
-
+{% endif +%}
 ### Naming Conventions
 
 Files:              snake_case
