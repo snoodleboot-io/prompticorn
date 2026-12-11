@@ -1,8 +1,10 @@
 """Profiles as files a human can read, diff and commit (PRO-130).
 
-The authoritative half of the store. A SQLite index over these arrives later and
-is derived — deleting it must cost nothing — so everything needed to reconstruct
-that index lives here, in YAML, under ``~/.prompticorn/profiles``.
+The authoritative half of the store. The SQLite index over these (PRO-131,
+``SqliteIndex``) is derived — deleting it must cost nothing — so everything
+needed to reconstruct it lives here, in YAML, under ``~/.prompticorn/profiles``.
+This class is the only constructor of the index and updates it after a file
+lands, never before.
 
 Layout::
 
@@ -39,7 +41,9 @@ from prompticorn.profiles.errors import (
     ProfileNotFoundError,
 )
 from prompticorn.profiles.profile import FIRST_VERSION, Profile
-from prompticorn.store.store_paths import ensure_directory, profiles_root
+from prompticorn.profiles.profile_summary import ProfileSummary
+from prompticorn.profiles.sqlite_index import SqliteIndex
+from prompticorn.store.store_paths import DATABASE_FILENAME, ensure_directory, profiles_root
 
 # Names become directories, so they are restricted to what is unambiguous on
 # every filesystem: no separators, no traversal, no leading dot.
@@ -122,8 +126,73 @@ class FileProfileStore:
 
     def current_version(self, name: str) -> int | None:
         """The highest stored version, or None if the profile does not exist."""
+        summary = self.summary(name)
+        return summary.current_version if summary else None
+
+    # -- the derived index ------------------------------------------------
+
+    @property
+    def index_path(self) -> Path:
+        """The shared ``store.db``, beside the profiles directory.
+
+        For the default root this is exactly ``database_path()``; for an
+        explicit root it sits next to it, so a store pointed at a temp
+        directory never touches the real database.
+        """
+        return self.root.parent / DATABASE_FILENAME
+
+    def _index(self) -> SqliteIndex:
+        # Built here and nowhere else: the service layer never sees the index.
+        return SqliteIndex(self.index_path)
+
+    def summary(self, name: str) -> ProfileSummary | None:
+        """Listing metadata for one profile, or None if it does not exist.
+
+        The index is only a hint. A hit is trusted solely when the files agree
+        with it (its version exists and no newer one does); otherwise the
+        directory is scanned and the index refreshed from what it finds.
+        """
+        self.validate_name(name)
+        hint = self._index().lookup(name)
+        if hint is not None and self._agrees_with_disk(name, hint.current_version):
+            return hint
         versions = self.versions_of(name)
-        return versions[-1] if versions else None
+        if not versions:
+            if hint is not None:
+                self._index().forget(name)
+            return None
+        return self._refresh(name, versions[-1])
+
+    def summaries(self) -> tuple[ProfileSummary, ...]:
+        """Every profile's summary, sorted by name."""
+        found = (self.summary(name) for name in self.names())
+        return tuple(item for item in found if item is not None)
+
+    def rebuild_index(self) -> bool:
+        """Reconstruct the index entirely from ``profiles/*/v*.yaml``."""
+        profiles = []
+        for name in self.names():
+            for version in self.versions_of(name):
+                try:
+                    profiles.append(self.load(name, version))
+                except (InvalidProfileError, ProfileNotFoundError):
+                    continue
+        return self._index().rebuild(profiles)
+
+    def _agrees_with_disk(self, name: str, version: int) -> bool:
+        return (
+            self.path_for(name, version).is_file()
+            and not self.path_for(name, version + 1).is_file()
+        )
+
+    def _refresh(self, name: str, version: int) -> ProfileSummary:
+        """Summarise from the file and best-effort update the index."""
+        try:
+            profile = self.load(name, version)
+        except (InvalidProfileError, ProfileNotFoundError):
+            return ProfileSummary(name, version, "")
+        self._index().record(profile)
+        return ProfileSummary(name, version, profile.created_at)
 
     def load(self, name: str, version: int | None = None) -> Profile:
         """One version of a profile, defaulting to the newest.
@@ -168,6 +237,9 @@ class FileProfileStore:
                 created_at=created_at,
             )
             if self._claim(directory, candidate, profile):
+                # After the file has landed: an index that trails reality is
+                # recoverable, one that leads it is not.
+                self._index().record(profile)
                 return profile
         raise InvalidProfileError(
             str(directory), f"could not claim a version after {_CLAIM_ATTEMPTS} attempts"
@@ -222,4 +294,5 @@ class FileProfileStore:
                 child.unlink()
                 removed += 1
         directory.rmdir()
+        self._index().forget(name)
         return removed
