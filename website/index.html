@@ -1782,7 +1782,7 @@ personas:
     <!-- CLI Reference -->
     <div style="margin-top: 4rem;">
       <h3 class="reveal" style="margin-bottom: 0.5rem;">CLI Reference</h3>
-      <p class="reveal reveal-delay-1" style="margin-bottom: 2rem; color: var(--white-dim);">Sixteen commands. Complete lifecycle coverage.</p>
+      <p class="reveal reveal-delay-1" style="margin-bottom: 2rem; color: var(--white-dim);">Seventeen commands. Complete lifecycle coverage.</p>
       <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;" class="reveal">
         <table class="cli-table" aria-label="CLI commands">
           <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -1803,6 +1803,7 @@ personas:
             <tr><td><code class="cli-cmd">prompticorn cache</code></td><td class="cli-desc">Inspects and purges the machine-local blob cache under <code>~/.prompticorn/cas</code>. Shared by every repo on the machine; clearing it costs a refetch and nothing else.</td></tr>
             <tr><td><code class="cli-cmd">prompticorn artifact</code></td><td class="cli-desc">Authors your own artifacts: <code>init</code> scaffolds one, <code>validate</code> checks schema, unit IDs, patch targets and IR compatibility, and <code>list</code> shows what a source offers, including entry-point providers and their trust level.</td></tr>
             <tr><td><code class="cli-cmd">prompticorn publish</code></td><td class="cli-desc">Validates an artifact, then writes and tags it into a git or local-directory source. Published versions are immutable unless you pass <code>--force</code>.</td></tr>
+            <tr><td><code class="cli-cmd">prompticorn upgrade</code></td><td class="cli-desc">Re-resolves the project, shows the diff, then applies the generated tree and the lock together as one atomic step. <code>--dry-run</code> writes nothing; a failure part way restores both byte for byte.</td></tr>
           </tbody>
         </table>
       </div>
