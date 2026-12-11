@@ -572,7 +572,7 @@
     ".cline/skills/user-needs-discovery/SKILL.md": "c8c63b6df772a8f00541a37ff2317c25b102115094f701b6caf49b78a60a38e1",
     ".cline/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
-    ".clinerules": "6a0f316f720d70c25ae6d93a05f9e86a45ecfd94684c90845b41a751251b3ca6",
+    ".clinerules": "dfdb9d8692925dab8e6feb551c231ed5991e1c24dc8681e07788ae15d0a53c6e",
     ".prompticorn/provenance.json": "e9300afdd3e04f94e8cdf666ddcb94d7112c16bff2872bce71cc00a3575909f4",
     "AGENTS.md": "b3f323b2676d696dcde80413a74f5f61675d0d9e4296f74fa027a457105bbc02"
   },
@@ -631,7 +631,7 @@
     ".cline/skills/user-needs-discovery/SKILL.md": "83caf6b0f868ad9ebbd378ab5e4ce81c5165455d168928c33937d5fab403c9ea",
     ".cline/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
-    ".clinerules": "08d117d5b660ea9d357e9cf1aa6a9c540d75898add7aacb08f0bd42045e800cc",
+    ".clinerules": "b4fd6991b8244a4b28c8ae33539348d9f5bbcb65cddf0bde3380104dc34266d4",
     ".prompticorn/provenance.json": "9981a7811696499e50d32ed13002951741162c9dbf7a79f268e2d8702131e44b",
     "AGENTS.md": "b3f323b2676d696dcde80413a74f5f61675d0d9e4296f74fa027a457105bbc02"
   },
@@ -1072,7 +1072,7 @@
     ".prompticorn/provenance.json": "c28669672357c3ce271db6d7ee0436667501cc1b25c325228f9345f703ca9ed4"
   },
   "go-single::copilot::minimal": {
-    ".github/copilot-instructions.md": "98597332dd913aa3a6e4371de948598a8cabcf4c3b8772e8db216f331dd1dfc5",
+    ".github/copilot-instructions.md": "f3dc40c71786a34b4f0b2273eec56a5703fd8ee4ea924a7b6be72e4f63cda80f",
     ".github/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".github/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
     ".github/skills/api-versioning-strategy/SKILL.md": "e6d2f17ca2719aec2fe79f24f571d8bc5def4f23cdfd5ff7babcc758e8a83cbb",
@@ -1131,7 +1131,7 @@
     "AGENTS.md": "b3f323b2676d696dcde80413a74f5f61675d0d9e4296f74fa027a457105bbc02"
   },
   "go-single::copilot::verbose": {
-    ".github/copilot-instructions.md": "bbeb51bf648c3c9f6eaa4bfd7c2565b116abb69cc9cfd7d7f5d7f22cca1b4e14",
+    ".github/copilot-instructions.md": "5fb8989320a086a7b49c539ef14e11c3c29cc046a922fcfdce8e7f16c57a3e9a",
     ".github/skills/agent-tool-design/SKILL.md": "5292d1d38986affd9320c5484090db906102b5cab77f781ebc7cb33e8314264e",
     ".github/skills/api-security-hardening/SKILL.md": "f8e61de6c1132b7e7c1121e3adcdce6a737b60e337eb625fab3702d43d37bf8d",
     ".github/skills/api-versioning-strategy/SKILL.md": "8ea0a537f323e7511161e8756c8488626711a02c3a0e6a41fc0187b31231177f",
@@ -1244,7 +1244,7 @@
     ".cursor/skills/user-needs-discovery/SKILL.md": "c8c63b6df772a8f00541a37ff2317c25b102115094f701b6caf49b78a60a38e1",
     ".cursor/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
-    ".cursorrules": "f1b3191a95fa7b4e75b737acb3b194a7dcab70d9b87fff50aba09547ae26342c",
+    ".cursorrules": "85a10ab3bdd90e9f33ee84d941691e961f29863993cc9786b088af0eaa32758c",
     ".prompticorn/provenance.json": "59eeaed09e533c00a62e480a02969c8163c754f549f65f55af628a467d3bc4cd",
     "AGENTS.md": "b3f323b2676d696dcde80413a74f5f61675d0d9e4296f74fa027a457105bbc02"
   },
@@ -1303,7 +1303,7 @@
     ".cursor/skills/user-needs-discovery/SKILL.md": "83caf6b0f868ad9ebbd378ab5e4ce81c5165455d168928c33937d5fab403c9ea",
     ".cursor/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
-    ".cursorrules": "821609444838ef52926b1e2e59defa08329e3c9a4266cb5ed99d1a4cebedd328",
+    ".cursorrules": "139a9be4727cf49a302630ae09989152a9348b418e682e717a5948a10776d197",
     ".prompticorn/provenance.json": "75daf167053c8137992437ddfdab8274bb729286b53927e0e2520ff0703ab54c",
     "AGENTS.md": "b3f323b2676d696dcde80413a74f5f61675d0d9e4296f74fa027a457105bbc02"
   },
@@ -3683,7 +3683,7 @@
     ".cline/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".cline/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
-    ".clinerules": "4ca7c9d40e55dca8be24e6fc712d8aea5989ad0082430170201b8bb78aab6dd9",
+    ".clinerules": "490aba54523075c497a445c3f52f5a2635d765c100516ffd4f2636f4737a31d8",
     ".prompticorn/provenance.json": "d94e93f6367364c35daa8e45098dffce244658bade72d2bc683d98835af7cfce",
     "AGENTS.md": "cbdc387993bef84095d2b70a7f8245d828eb2e644b1b9e70d568d1326c586994"
   },
@@ -3771,7 +3771,7 @@
     ".cline/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".cline/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
-    ".clinerules": "f3681844ba80a3e104b8a91a4d824456b38f95092d6f74778b82d61bb158fb44",
+    ".clinerules": "39c0ba6e79930a4865f33878648084e2a15dd48f93111506042af4c9d5f8ccaa",
     ".prompticorn/provenance.json": "b4d3aef6d37c251a9e1f8db9a4815b58ed4fad504458469aaf83d0526ff1673a",
     "AGENTS.md": "cbdc387993bef84095d2b70a7f8245d828eb2e644b1b9e70d568d1326c586994"
   },
@@ -4408,7 +4408,7 @@
     ".prompticorn/provenance.json": "914c33b739da552eb74887de4c76f884b4013f53ffa232313e2d40b18acb7b48"
   },
   "monorepo::copilot::minimal": {
-    ".github/copilot-instructions.md": "3eb9b0d9782d1c6232260ce4a7fb9979eca8764ef11425455881f1bbb141c3b4",
+    ".github/copilot-instructions.md": "f26764c0a92383e8b759a53532ee1a1496d12b4783d4bfe16008e05dd7b74824",
     ".github/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".github/skills/anomaly-detection-techniques/SKILL.md": "30d9185ff4dfeb96d7122440a8f4bc066a3582b13ae66e2fbd9f133e83bf6854",
     ".github/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
@@ -4496,7 +4496,7 @@
     "AGENTS.md": "cbdc387993bef84095d2b70a7f8245d828eb2e644b1b9e70d568d1326c586994"
   },
   "monorepo::copilot::verbose": {
-    ".github/copilot-instructions.md": "b94a3d738cd74d9505a9985a88ac5e8d7e1ef9fe306a680ae95d7bd70d62da9d",
+    ".github/copilot-instructions.md": "cd7ca4152ad914715edc60db698f49a7e8b4e658ed73dc209538ffdca6b3df8c",
     ".github/skills/agent-tool-design/SKILL.md": "5292d1d38986affd9320c5484090db906102b5cab77f781ebc7cb33e8314264e",
     ".github/skills/anomaly-detection-techniques/SKILL.md": "3e47de0b4e00c4d4f9b81a5998c95bd874c874cb0bcfb45a7c1af99fc3f5de4b",
     ".github/skills/api-security-hardening/SKILL.md": "f8e61de6c1132b7e7c1121e3adcdce6a737b60e337eb625fab3702d43d37bf8d",
@@ -4667,7 +4667,7 @@
     ".cursor/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".cursor/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
-    ".cursorrules": "5e13dc43317c533b392554c293a22b6ea472cba7f27e6a7d1c85e7626c623e18",
+    ".cursorrules": "e538f53de649f3f9a4adbcfc4a520a4802fedb3ed15d8f3ec0561aa6754cf5a1",
     ".prompticorn/provenance.json": "3b5709da8918303bde676e9d6beb6b33a132d15210e8e0a82e822d2886779ce0",
     "AGENTS.md": "cbdc387993bef84095d2b70a7f8245d828eb2e644b1b9e70d568d1326c586994"
   },
@@ -4755,7 +4755,7 @@
     ".cursor/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".cursor/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
-    ".cursorrules": "69df5e16b6f977253140ed104959e78040a782950fa297ba4b070c7e7b81fed6",
+    ".cursorrules": "b68a02f2345e97eb230867f9aec58dff1bfbec1e28cd6e7581fcc6199acc3837",
     ".prompticorn/provenance.json": "6c1bb832b3c23bd139550dca78230bb7aa7608461541d1fe0647bd681323fc82",
     "AGENTS.md": "cbdc387993bef84095d2b70a7f8245d828eb2e644b1b9e70d568d1326c586994"
   },
@@ -7585,7 +7585,7 @@
     ".cline/skills/user-needs-discovery/SKILL.md": "c8c63b6df772a8f00541a37ff2317c25b102115094f701b6caf49b78a60a38e1",
     ".cline/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
-    ".clinerules": "973fe22cc93655ec85dacefae4f04755f3e6cbc82f736cc6631107ec35d803d3",
+    ".clinerules": "9a071b92a1654341ccfa0312529a023aaa72644b908264aff3ad613d537e8fe5",
     ".prompticorn/provenance.json": "473767916c56ae9070371c6ccf81b05c31a139f13b57b5b7c9e8fe8ffedf28d6",
     "AGENTS.md": "320a313b98909dfeb7fb463ada9529cc4c0423ca187a4d690afcbd6ba5305cce"
   },
@@ -7643,7 +7643,7 @@
     ".cline/skills/user-needs-discovery/SKILL.md": "83caf6b0f868ad9ebbd378ab5e4ce81c5165455d168928c33937d5fab403c9ea",
     ".cline/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
-    ".clinerules": "006e3aa0336859ef2a892e835c0be7a8b145a7c86c7f6578ce24827bb11f90ce",
+    ".clinerules": "7bb2d01d57be466600c7c5429bd0cc78aa696c13a83fe720fe6e1f5a20eac124",
     ".prompticorn/provenance.json": "49675046b946df917836f94272a00235f7df467a1953371628662de94b98895c",
     "AGENTS.md": "320a313b98909dfeb7fb463ada9529cc4c0423ca187a4d690afcbd6ba5305cce"
   },
@@ -8078,7 +8078,7 @@
     ".prompticorn/provenance.json": "ed15e6903e3aa679b1148c8d9d099aaf838e41e5bd7fce03d858ef96d7253a68"
   },
   "python-single::copilot::minimal": {
-    ".github/copilot-instructions.md": "d0f8531530fe46b20df94e353584fff2d047a7e21d302ca906078d1fbd9b94d5",
+    ".github/copilot-instructions.md": "c9f340606639a5eacc0097bbb4dab4b6ba639c2dfb220aeca56c4c4f6defaac3",
     ".github/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".github/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
     ".github/skills/api-versioning-strategy/SKILL.md": "e6d2f17ca2719aec2fe79f24f571d8bc5def4f23cdfd5ff7babcc758e8a83cbb",
@@ -8136,7 +8136,7 @@
     "AGENTS.md": "320a313b98909dfeb7fb463ada9529cc4c0423ca187a4d690afcbd6ba5305cce"
   },
   "python-single::copilot::verbose": {
-    ".github/copilot-instructions.md": "f1da52a2bdcc733928e0b9d76d27627fac1c19dcf7e609e5fb0f8b314d19d4df",
+    ".github/copilot-instructions.md": "f2bb8b140106d6bfce541ebd8470eada42bd9c4d5689700a3e28713608b24ebf",
     ".github/skills/agent-tool-design/SKILL.md": "5292d1d38986affd9320c5484090db906102b5cab77f781ebc7cb33e8314264e",
     ".github/skills/api-security-hardening/SKILL.md": "f8e61de6c1132b7e7c1121e3adcdce6a737b60e337eb625fab3702d43d37bf8d",
     ".github/skills/api-versioning-strategy/SKILL.md": "8ea0a537f323e7511161e8756c8488626711a02c3a0e6a41fc0187b31231177f",
@@ -8247,7 +8247,7 @@
     ".cursor/skills/user-needs-discovery/SKILL.md": "c8c63b6df772a8f00541a37ff2317c25b102115094f701b6caf49b78a60a38e1",
     ".cursor/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
-    ".cursorrules": "46fca2851ccacc775d18500da8376f7389cb8bca7a48169380e764972af685e6",
+    ".cursorrules": "84fa7f1792b7c58079286ea4af755fcfa655dc2f29506a14c6900fa16b00f3e9",
     ".prompticorn/provenance.json": "2177822b4ef71e8b253951490ba731daa36c27dc442d9e95515cbd60dbe7f649",
     "AGENTS.md": "320a313b98909dfeb7fb463ada9529cc4c0423ca187a4d690afcbd6ba5305cce"
   },
@@ -8305,7 +8305,7 @@
     ".cursor/skills/user-needs-discovery/SKILL.md": "83caf6b0f868ad9ebbd378ab5e4ce81c5165455d168928c33937d5fab403c9ea",
     ".cursor/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
-    ".cursorrules": "7ee39f6a6dd25671629c974fd8bb5e304d84e183e48567d9673fb5d94a6349cd",
+    ".cursorrules": "922e47458f7f2baf1811f437520a459b8a997d52e5036c1894edb0cc8f746277",
     ".prompticorn/provenance.json": "332e969fa7789b655215cd82a341016e45951bcae7bf0ab7489a55b1ca187d57",
     "AGENTS.md": "320a313b98909dfeb7fb463ada9529cc4c0423ca187a4d690afcbd6ba5305cce"
   },
@@ -10389,7 +10389,7 @@
     ".cline/skills/user-needs-discovery/SKILL.md": "c8c63b6df772a8f00541a37ff2317c25b102115094f701b6caf49b78a60a38e1",
     ".cline/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
-    ".clinerules": "c0212cd41ae19e3149a693895e483a30f8c19927d0f306e80c43a0ceb041fa58",
+    ".clinerules": "b3a55a65e52b780a5f0c7414772237fd26edd884c1504e60cd74b9baa2122687",
     ".prompticorn/provenance.json": "8f37f67d00b24d48175ec02070a455369d50406d9531ebc7c5a064dae4c042e8",
     "AGENTS.md": "d6e1f90c81548049f76ca1b2f83d9ad48aeddc1bf4dd542c9ac3470d1e9a75b2"
   },
@@ -10447,7 +10447,7 @@
     ".cline/skills/user-needs-discovery/SKILL.md": "83caf6b0f868ad9ebbd378ab5e4ce81c5165455d168928c33937d5fab403c9ea",
     ".cline/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".cline/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
-    ".clinerules": "0a524a992b31628df3a6ad005baf2e5b3feb85aa0bb37ef1b67c764bad13944a",
+    ".clinerules": "54a068dd06f2b112bfee307024f9f2ce9d54f5f6e6784b8de3d87230829bc858",
     ".prompticorn/provenance.json": "7cd7eeedb5875d6b5365aa2e543c66b6089c8da2024a8a9b03758c1c590a8673",
     "AGENTS.md": "d6e1f90c81548049f76ca1b2f83d9ad48aeddc1bf4dd542c9ac3470d1e9a75b2"
   },
@@ -10886,7 +10886,7 @@
     ".prompticorn/provenance.json": "1bbd39a15c37462dce1ba74b19526ccbfeffa1ff4dff157d3e309bfa2ec24fcd"
   },
   "typescript-single::copilot::minimal": {
-    ".github/copilot-instructions.md": "a2c49f68a07c063de6659f9159281b7a9aa8613ca4ba06befe428ef31d25fed5",
+    ".github/copilot-instructions.md": "4dbc38612f1481ee6923c2545a7f8c63cf781cc166e125e64cb28ddfcb22ddfd",
     ".github/skills/agent-tool-design/SKILL.md": "50d0df3137f102d61d75c4297cf01374974928fc9864758a64598a33443d29c6",
     ".github/skills/api-security-hardening/SKILL.md": "7ebe761851ea96592e790961e5d3a48d1d3f38684585a419451dd30107b6cd34",
     ".github/skills/api-versioning-strategy/SKILL.md": "e6d2f17ca2719aec2fe79f24f571d8bc5def4f23cdfd5ff7babcc758e8a83cbb",
@@ -10944,7 +10944,7 @@
     "AGENTS.md": "d6e1f90c81548049f76ca1b2f83d9ad48aeddc1bf4dd542c9ac3470d1e9a75b2"
   },
   "typescript-single::copilot::verbose": {
-    ".github/copilot-instructions.md": "6bc8d6732512bd4a7968fa80ca0ed41577cd6faccf98099cca263f4b8f8d3bc0",
+    ".github/copilot-instructions.md": "f32346db144ab95eb4ddf3a395df6741f77912d2e1ffea3d73f94b7dfa149e1c",
     ".github/skills/agent-tool-design/SKILL.md": "5292d1d38986affd9320c5484090db906102b5cab77f781ebc7cb33e8314264e",
     ".github/skills/api-security-hardening/SKILL.md": "f8e61de6c1132b7e7c1121e3adcdce6a737b60e337eb625fab3702d43d37bf8d",
     ".github/skills/api-versioning-strategy/SKILL.md": "8ea0a537f323e7511161e8756c8488626711a02c3a0e6a41fc0187b31231177f",
@@ -11055,7 +11055,7 @@
     ".cursor/skills/user-needs-discovery/SKILL.md": "c8c63b6df772a8f00541a37ff2317c25b102115094f701b6caf49b78a60a38e1",
     ".cursor/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
-    ".cursorrules": "705a0201fbf4c96512e36ce558d11a3c91180e3938a8dafcfc6a486597db0577",
+    ".cursorrules": "170633d55e12fe7f32e2b1df844f55052b515d77b8dc8e279b3e1a632ae1caf3",
     ".prompticorn/provenance.json": "a660c5686a05119e209e596c128fc304b5df552514e36f4993ab78335926eee4",
     "AGENTS.md": "d6e1f90c81548049f76ca1b2f83d9ad48aeddc1bf4dd542c9ac3470d1e9a75b2"
   },
@@ -11113,7 +11113,7 @@
     ".cursor/skills/user-needs-discovery/SKILL.md": "83caf6b0f868ad9ebbd378ab5e4ce81c5165455d168928c33937d5fab403c9ea",
     ".cursor/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
-    ".cursorrules": "abdbb9ca826f6c3342ee06a8fea57874cfe79d2a4c4d8e85559295557aeca765",
+    ".cursorrules": "f76aa778714dc91e692325078a259bb169061dc5ef4aa4613272ea6c13f97f62",
     ".prompticorn/provenance.json": "b5de79b8e2fca75a90b46e0c661009b5f5029ba9813899b3ec4752b36e756545",
     "AGENTS.md": "d6e1f90c81548049f76ca1b2f83d9ad48aeddc1bf4dd542c9ac3470d1e9a75b2"
   },
