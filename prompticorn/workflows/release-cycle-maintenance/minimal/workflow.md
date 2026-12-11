@@ -13,7 +13,7 @@ project's own test runner, version file and package registry:
 | Python | `pyproject.toml` (`[project] version`) | `uv version --bump minor` / `poetry version minor` / `hatch version minor` | `uv build && uv publish` / `twine upload dist/*` |
 | Node | `package.json` | `npm version minor --no-git-tag-version` | `npm publish` |
 | Go | the git tag (`vX.Y.Z`) | (tag only) | push the tag |
-| Rust | `Cargo.toml` | `cargo set-version --bump minor` | `cargo publish` |
+| Rust | `Cargo.toml` | `cargo set-version --bump minor` (cargo-edit) | `cargo publish` |
 | Java (Maven) | `pom.xml` | `mvn versions:set -DnewVersion=X.Y.Z` | `mvn deploy` |
 
 **Week Before Release (Thursday)**

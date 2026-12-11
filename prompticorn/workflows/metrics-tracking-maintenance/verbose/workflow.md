@@ -21,7 +21,7 @@ cd "$(git rev-parse --show-toplevel)"
 | Ecosystem | Coverage (machine-readable) | List tests | Outdated dependencies |
 |-----------|-----------------------------|------------|-----------------------|
 | Python | `pytest --cov=<package> --cov-report=json` (`coverage.json`) | `pytest --collect-only -q` | `pip list --outdated` |
-| JavaScript/TypeScript | `jest --coverage --coverageReporters=json-summary` (`coverage/coverage-summary.json`) | `jest --listTests` | `npm outdated` |
+| JavaScript/TypeScript | `jest --coverage --coverageReporters=json-summary` (`coverage/coverage-summary.json`) | `jest --json --outputFile=jest.json` (`numTotalTests`) | `npm outdated` |
 | Go | `go test -coverprofile=coverage.out ./...` + `go tool cover -func=coverage.out` | `go test -list . ./...` | `go list -m -u all` |
 | Rust | `cargo llvm-cov --summary-only` | `cargo test -- --list` | `cargo outdated` |
 | Java (Maven) | `mvn test jacoco:report` (`target/site/jacoco/jacoco.csv`) | Surefire reports | `mvn versions:display-dependency-updates` |
