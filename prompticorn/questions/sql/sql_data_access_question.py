@@ -12,6 +12,7 @@ class SqlDataAccessQuestion(ToolChoiceQuestion):
     other languages' data-access questions.
     """
 
+    depends_on = ("databases",)
     question_key = "data_access"
     prompt_text = "How is the data accessed?"
     prompt_explanation = "How the SQL in this project is organised and called. Documented in the core conventions. Select all that apply."

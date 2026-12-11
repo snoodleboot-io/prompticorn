@@ -11,6 +11,8 @@ class PythonDataAccessQuestion(Question):
     plus Raw SQL for hot paths), so multiple selections are allowed.
     """
 
+    depends_on = ("databases",)
+
     @property
     def key(self) -> str:
         return "data_access"

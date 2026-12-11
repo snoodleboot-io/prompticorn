@@ -11,6 +11,8 @@ class RustDataAccessQuestion(Question):
     selections are allowed.
     """
 
+    depends_on = ("databases",)
+
     @property
     def key(self) -> str:
         return "data_access"

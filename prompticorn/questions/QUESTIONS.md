@@ -280,6 +280,21 @@ may select several of each; frontend folders never see them. SQL asks both in
   `TypeScriptDataAccessQuestion`, `GoDataAccessQuestion`, ...) so each language
   offers idiomatic options. Covers ORMs, query builders, ODMs, and raw SQL.
 
+Every `*DataAccessQuestion` declares `depends_on = ("databases",)`: it is asked
+only when `databases` is non-empty. A skipped question is not presented and its
+spec key is removed (even if seeded), so a no-database spec has no `data_access`
+key.
+
+### Conditional questions and the shared runner
+
+`Question.depends_on` (tuple of spec keys) and `Question.applies(answers)` decide
+whether a question is asked; `Question.present(answers)` builds the
+`Presentation` (text, options, default index/indices, `none_index`) shown to the
+user. `prompticorn/questions/runner.py` (`run_questions`, `ask_question`) is the
+one place that skips and stores answers; single-language init and the monorepo
+per-folder flow both call it. A `depends_on` key must be seeded or produced by an
+earlier question in the same list (enforced by `tests/unit/questions/test_runner.py`).
+
 These appear under the `fungible.backend/api`, `fungible.backend/worker`,
 `fungible.backend/cli`, and `fungible.backend/data` keys of each backend-capable
 language.
