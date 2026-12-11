@@ -31,7 +31,33 @@ def _utc_now() -> str:
     metavar="VERSION",
     help="Resolve to this version (or NAMESPACE/NAME@VERSION) instead of the newest.",
 )
-def upgrade_command(dry_run: bool, yes: bool, to: str | None):
+@click.option(
+    "--all",
+    "all_repos",
+    is_flag=True,
+    help="Upgrade every repository in the install index, not just this one.",
+)
+@click.option(
+    "--filter",
+    "pattern",
+    metavar="GLOB",
+    help="With --all: only repositories whose path or directory name matches.",
+)
+@click.option(
+    "--format",
+    "output_format",
+    type=click.Choice(["text", "json"]),
+    default=None,
+    help="With --all: `json` prints one machine-readable summary on stdout.",
+)
+def upgrade_command(
+    dry_run: bool,
+    yes: bool,
+    to: str | None,
+    all_repos: bool,
+    pattern: str | None,
+    output_format: str | None,
+):
     """
     Re-resolve the project, show what would change, then apply it atomically.
 
@@ -41,6 +67,12 @@ def upgrade_command(dry_run: bool, yes: bool, to: str | None):
     Unlike `build --frozen`, --dry-run exits 0 when there is drift: it reports,
     it does not gate. Content that changed under an unchanged version is shown
     and never applied; investigate it, then run `prompticorn lock`.
+
+    With --all, every repository in the machine-local install index (filled by
+    `prompticorn status`) is re-resolved and diffed, and one confirmation applies
+    them. A repository that fails is reported and skipped; each one is atomic on
+    its own. Repositories missing from disk are reported and, on confirmation,
+    removed from the index. Exit is non-zero if any repository failed.
 
     \b
     Exit codes:
@@ -55,7 +87,19 @@ def upgrade_command(dry_run: bool, yes: bool, to: str | None):
         prompticorn upgrade --dry-run
         prompticorn upgrade --yes
         prompticorn upgrade --to 1.2.0
+        prompticorn upgrade --all --dry-run
+        prompticorn upgrade --all --yes --filter 'svc-*' --format json
     """
+    if all_repos:
+        if to is not None:
+            raise click.UsageError("--to cannot be combined with --all.")
+        from prompticorn.commands.upgrade_all import run_upgrade_all
+
+        run_upgrade_all(dry_run, yes, pattern, output_format or "text")
+        return
+    if pattern is not None or output_format is not None:
+        raise click.UsageError("--filter and --format only apply with --all.")
+
     project = ProjectContext.load(Path("."))
     service = UpgradeService(project.root, project.tool, project.config, project.output_paths)
 

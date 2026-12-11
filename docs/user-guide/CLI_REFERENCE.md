@@ -532,6 +532,36 @@ the manifest. Local-directory sources need no network.
 | `3` | There is no lock, or it is unusable |
 | `5` | A declared source could not supply an artifact |
 
+### `prompticorn upgrade --all`
+
+```bash
+prompticorn upgrade --all --dry-run                 # per-repo diff, writes nothing
+prompticorn upgrade --all                           # combined diff, one confirmation
+prompticorn upgrade --all --yes --filter 'svc-*'    # only matching repositories
+prompticorn upgrade --all --yes --format json       # one machine-readable summary
+```
+
+Iterates the repositories in the machine-local install index, re-resolves each,
+shows a combined diff, and applies on confirmation. `--to` cannot be combined
+with `--all`.
+
+- **One failure does not stop the rest.** A repository that cannot be read,
+  resolved or built is reported and skipped; each one that is applied is atomic
+  on its own, so a repository that fails part way is restored before the next
+  starts. Content changed under an unchanged version counts as a failure for
+  that repository.
+- **Missing repositories** are reported and, on confirmation (or `--yes`),
+  removed from the index. They are not failures.
+- **Exit code** is non-zero if any repository failed. `--filter` matches a
+  repository's full path or its directory name.
+- **`--format json`** prints only JSON on stdout (`dry_run`, `summary`,
+  `filtered_out`, `pruned`, and one entry per repository with `status`, `detail`
+  and `diff`); prompts go to stderr.
+
+The index is filled by `prompticorn status`. An entry that holds only a relative
+path cannot be located from another directory and is reported as skipped.
+
+
 ---
 
 ## `prompticorn rollback`
