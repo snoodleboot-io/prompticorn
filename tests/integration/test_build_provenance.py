@@ -24,6 +24,8 @@ from prompticorn.provenance import OutputFormat, ProvenanceHeader
 TOOLS = ("claude", "amazonq", "kilo-ide", "aider")
 
 SIDECAR = ".prompticorn/provenance.json"
+# Describes resolution rather than a generated output, so it is not attributed (PRO-120).
+TRACE = ".prompticorn/resolution.json"
 
 CONFIG = {
     "spec": {"language": "python"},
@@ -47,7 +49,7 @@ def test_the_sidecar_covers_every_file_the_build_wrote(tool: str) -> None:
 
         on_disk = {
             path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()
-        } - {SIDECAR}
+        } - {SIDECAR, TRACE}
 
         assert on_disk == set(sidecar)
 
