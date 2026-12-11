@@ -4,10 +4,12 @@ This module defines the Skill model, which represents a reusable capability
 that can be composed into agents and workflows.
 """
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from prompticorn.ir.models.versioned_model import VersionedModel
 
 
-class Skill(BaseModel):
+class Skill(VersionedModel):
     """Represents a reusable skill that agents can perform.
 
     Skills are composable capabilities that can be assigned to agents.
@@ -35,8 +37,3 @@ class Skill(BaseModel):
         default_factory=list,
         description="List of tool names required by this skill",
     )
-
-    class Config:
-        """Pydantic configuration for the Skill model."""
-
-        frozen = True

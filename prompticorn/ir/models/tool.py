@@ -6,10 +6,12 @@ agents can invoke to perform actions.
 
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from prompticorn.ir.models.versioned_model import VersionedModel
 
 
-class Tool(BaseModel):
+class Tool(VersionedModel):
     """Represents a tool that agents can invoke.
 
     Tools are capabilities that agents can use to perform actions.
@@ -31,8 +33,3 @@ class Tool(BaseModel):
         default_factory=dict,
         description="JSON schema describing the tool's parameters",
     )
-
-    class Config:
-        """Pydantic configuration for the Tool model."""
-
-        frozen = True

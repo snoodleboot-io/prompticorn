@@ -6,10 +6,12 @@ for a project containing agents, skills, workflows, and tools.
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from prompticorn.ir.models.versioned_model import VersionedModel
 
 
-class Project(BaseModel):
+class Project(VersionedModel):
     """Represents a project configuration.
 
     A project encapsulates registry settings, verbosity preferences,
@@ -33,8 +35,3 @@ class Project(BaseModel):
         default_factory=dict,
         description="Dictionary of builder-specific configurations",
     )
-
-    class Config:
-        """Pydantic configuration for the Project model."""
-
-        frozen = True

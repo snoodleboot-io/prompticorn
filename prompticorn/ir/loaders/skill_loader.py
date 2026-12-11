@@ -8,9 +8,10 @@ from typing import Any
 
 from pydantic import ValidationError as PydanticValidationError
 
-from prompticorn.ir.exceptions import ParseError, ValidationError
+from prompticorn.ir.exceptions import IRCompatibilityError, ParseError, ValidationError
 from prompticorn.ir.models import Skill
 from prompticorn.ir.parsers import MarkdownParser, YAMLParser
+from prompticorn.ir.versioning.ir_compatibility import IRCompatibility
 
 
 class SkillLoader:
@@ -41,6 +42,7 @@ class SkillLoader:
         """Initialize the SkillLoader."""
         self._yaml_parser = YAMLParser()
         self._markdown_parser = MarkdownParser()
+        self._compat = IRCompatibility()
 
     def parse(self, text: str, source: str = "<memory>") -> Skill:
         """Load a skill from a markdown file.
@@ -76,12 +78,20 @@ class SkillLoader:
             # Build the skill data
             skill_data = self._build_skill_data(metadata, sections, source)
 
+            # Version gate: major mismatch fails, newer minor warns once, and
+            # unknown fields are rejected or carried through, never dropped.
+            known = frozenset(Skill.model_fields) | {"system_prompt"}
+            extras = self._compat.admit(metadata, known, source)
+            if "ir_version" in metadata:
+                skill_data["ir_version"] = metadata["ir_version"]
+            skill_data.update({k: metadata[k] for k in extras})
+
             # Create and validate the Skill model
             return Skill(**skill_data)
 
         except PydanticValidationError as e:
             raise ValidationError(f"Invalid skill definition in {source}: {str(e)}") from e
-        except ParseError:
+        except (ParseError, IRCompatibilityError):
             raise
         except Exception as e:
             raise ParseError(f"Failed to parse skill from {source}: {str(e)}") from e

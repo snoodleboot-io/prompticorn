@@ -6,10 +6,12 @@ guidelines that govern behavior across agents and workflows.
 
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from prompticorn.ir.models.versioned_model import VersionedModel
 
 
-class Rules(BaseModel):
+class Rules(VersionedModel):
     """Represents rules and constraints for agent behavior.
 
     Rules define constraints and guidelines that govern how agents,
@@ -29,8 +31,3 @@ class Rules(BaseModel):
         default_factory=dict,
         description="Dictionary of guidelines organized by category",
     )
-
-    class Config:
-        """Pydantic configuration for the Rules model."""
-
-        frozen = True

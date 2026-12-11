@@ -8,9 +8,10 @@ from typing import Any
 
 from pydantic import ValidationError as PydanticValidationError
 
-from prompticorn.ir.exceptions import ParseError, ValidationError
+from prompticorn.ir.exceptions import IRCompatibilityError, ParseError, ValidationError
 from prompticorn.ir.models import Workflow
 from prompticorn.ir.parsers import MarkdownParser, YAMLParser
+from prompticorn.ir.versioning.ir_compatibility import IRCompatibility
 
 
 class WorkflowLoader:
@@ -43,6 +44,7 @@ class WorkflowLoader:
         """Initialize the WorkflowLoader."""
         self._yaml_parser = YAMLParser()
         self._markdown_parser = MarkdownParser()
+        self._compat = IRCompatibility()
 
     def parse(self, text: str, source: str = "<memory>") -> Workflow:
         """Load a workflow from a markdown file.
@@ -75,12 +77,20 @@ class WorkflowLoader:
             # Build the workflow data
             workflow_data = self._build_workflow_data(metadata, source)
 
+            # Version gate: major mismatch fails, newer minor warns once, and
+            # unknown fields are rejected or carried through, never dropped.
+            known = frozenset(Workflow.model_fields) | {"system_prompt"}
+            extras = self._compat.admit(metadata, known, source)
+            if "ir_version" in metadata:
+                workflow_data["ir_version"] = metadata["ir_version"]
+            workflow_data.update({k: metadata[k] for k in extras})
+
             # Create and validate the Workflow model
             return Workflow(**workflow_data)
 
         except PydanticValidationError as e:
             raise ValidationError(f"Invalid workflow definition in {source}: {str(e)}") from e
-        except ParseError:
+        except (ParseError, IRCompatibilityError):
             raise
         except ValidationError:
             raise
