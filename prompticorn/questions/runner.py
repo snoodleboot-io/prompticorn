@@ -5,10 +5,12 @@ place that decides whether a question is skipped and the one place that writes
 answers into the spec, so a skipped question can never leave a key behind.
 """
 
+from collections import ChainMap
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
 from prompticorn.questions.base.question import Question
+from prompticorn.questions.base.repeat_group_question import RepeatGroupQuestion
 
 
 def resolve_answer(question: Question, answer: Any) -> Any:
@@ -74,6 +76,52 @@ def ask_question(
     return resolve_answer(question, answer)
 
 
+def _selected_items(group: RepeatGroupQuestion, answer: Any, spec: Mapping[str, Any]) -> list[str]:
+    """Normalise the selector answer to unique selected options, in order.
+
+    The exclusive "none" option (``none_index``) is not an item.
+    """
+    chosen = [answer] if isinstance(answer, str) else list(answer or [])
+    options = group.selector.present(spec).options
+    none_index = group.selector.none_index
+    none_option = (
+        options[none_index] if none_index is not None and none_index < len(options) else None
+    )
+    return [v for v in dict.fromkeys(chosen) if v != none_option]
+
+
+def run_group(
+    group: RepeatGroupQuestion,
+    spec: dict[str, Any],
+    language: str,
+    select_option: Callable[..., Any],
+) -> None:
+    """Ask a repeat group and store its list of items in ``spec``.
+
+    The group is skipped (its key removed) when it does not apply or its
+    selector has no options. Otherwise the key holds one dict per selected
+    option, in selection order, or ``[]`` when nothing was selected. Item
+    questions see ``ChainMap(item_so_far, spec)`` and store nothing in the item
+    when skipped.
+    """
+    spec_key = spec_key_for(group, language)
+    if not group.applies(spec) or not group.selector.present(spec).options:
+        spec.pop(spec_key, None)
+        return
+    selected = _selected_items(group, ask_question(group.selector, spec, select_option), spec)
+    items: list[dict[str, Any]] = []
+    for value in selected:
+        item = group.new_item(value, spec)
+        scope = ChainMap(item, spec)
+        for question_cls in group.item_questions:
+            item_question = question_cls()
+            if not item_question.applies(scope) or not item_question.present(scope).options:
+                continue
+            item[item_question.item_field] = ask_question(item_question, scope, select_option)
+        items.append(item)
+    spec[spec_key] = items
+
+
 def run_questions(
     questions: Sequence[Question],
     spec: dict[str, Any],
@@ -88,6 +136,9 @@ def run_questions(
     """
     for question in questions:
         spec_key = spec_key_for(question, language)
+        if isinstance(question, RepeatGroupQuestion):
+            run_group(question, spec, language, select_option)
+            continue
         if not question.applies(spec) or not question.present(spec).options:
             spec.pop(spec_key, None)
             continue
