@@ -296,8 +296,8 @@ class ClineBuilder(Builder):
     def _format_workflows_section(self, workflow_names: list[str]) -> str:
         """Format the agent's workflows as a list of names.
 
-        The workflow text is written once, in the shared section near the top
-        of the file, by ``write_shared_workflows`` (PRO-192).
+        The workflow text is written once, in the shared section ahead of the
+        agent blocks, by ``write_shared_workflows`` (PRO-192).
 
         Args:
             workflow_names: List of workflow names from agent

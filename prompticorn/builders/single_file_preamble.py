@@ -152,13 +152,13 @@ def shared_workflows_section(workflow_names: list[str], variant: str) -> str:
 def workflow_references(workflow_names: list[str]) -> str:
     """An agent block's ``## Workflows`` section: names only (PRO-192).
 
-    The workflow text lives once in the shared section near the top of the
-    file, so the agent block only points at it.
+    The workflow text lives once in the shared section ahead of the agent
+    blocks, so each agent block only points at it.
     """
     lines = [
         "## Workflows",
         "",
-        "Follow these workflows, defined under Shared Workflows near the top of this file:",
+        "Follow these workflows, defined under Shared Workflows earlier in this file:",
         "",
     ]
     lines += [f"- `{name}`" for name in workflow_names]
