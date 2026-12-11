@@ -48,6 +48,10 @@ GENERATED_TREE_CONFIG: dict[str, object] = {
 
 # Paths the generated-output build owns. Drift is measured over exactly these.
 GENERATED_PATHS = (".claude", "CLAUDE.md")
+#: Local-only state that lives under a generated path but is never generated:
+#: Claude Code's agent worktrees (never tracked). Without this, ``verify`` reads every
+#: file of every checked-out worktree as stale output.
+_UNGENERATED_PREFIXES = (".claude/worktrees/",)
 
 
 @dataclass(frozen=True)
@@ -354,8 +358,9 @@ def _relative_files(root: Path) -> dict[str, bytes]:
             files[target] = path.read_bytes()
         elif path.is_dir():
             for child in sorted(path.rglob("*")):
-                if child.is_file():
-                    files[child.relative_to(root).as_posix()] = child.read_bytes()
+                relative = child.relative_to(root).as_posix()
+                if child.is_file() and not relative.startswith(_UNGENERATED_PREFIXES):
+                    files[relative] = child.read_bytes()
     return files
 
 
