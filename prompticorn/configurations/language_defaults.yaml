@@ -28,7 +28,8 @@ javascript:
 go:
   runtime: "1.26"
   engine: "Go 1.26 toolchain"
-  package_manager: "go mod"
+  # No package_manager: Go modules are the only choice, so init asks nothing
+  # and the Go conventions render the row only when it is set (PRO-176).
   test_framework: "go test"
   linter: "golangci-lint"
   formatter: "gofmt"

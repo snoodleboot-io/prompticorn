@@ -4,8 +4,8 @@
 Language:             {{ language or "e.g., PHP 8.3" }}
 Runtime:              {{ runtime or "e.g., PHP-FPM, Laravel Octane" }}
 Package Manager:      {{ package_manager | join_values or "e.g., Composer" }}
-Linter:               {{ linter | join_values or "e.g., PHP CS Fixer, Pint" }}
-Formatter:           {{ formatter | join_values or "e.g., Pint, PHP CS Fixer" }}
+Linter:               {{ linter | join_values or "e.g., PHPStan, Psalm" }}
+Formatter:           {{ formatter | join_values or "e.g., PHP-CS-Fixer, Laravel Pint" }}
 
 ### Naming Conventions
 
@@ -60,8 +60,8 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 
 #### Framework & Tools
 Framework:       {{ test_framework | join_values or "e.g., PHPUnit, Pest" }}
-Mocking:        {{ mocking_library | join_values or "e.g., Mockery, PHP-Mock" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., Xdebug, PCOV" }}
+Mocking:        {{ mocking_library | join_values or "e.g., PHPUnit mocks, Mockery" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., PCOV, Xdebug" }}
 
 #### Scaffolding
 

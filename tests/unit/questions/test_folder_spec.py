@@ -205,7 +205,8 @@ class TestFolderSpecDefaults:
         )
 
         assert spec.runtime == "1.26"
-        assert spec.package_manager == "go mod"
+        # Not seeded: Go has no package-manager choice to ask about (PRO-176).
+        assert not spec.package_manager
         assert spec.test_framework == "go test"
         assert spec.linter == "golangci-lint"
         assert spec.formatter == "gofmt"

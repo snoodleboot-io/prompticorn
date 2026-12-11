@@ -5,9 +5,12 @@ and ``CoreFilesLoader`` (kilo/cline/cursor/copilot, StrictUndefined). Both are
 exercised so a fix on one path cannot silently miss the other.
 """
 
+import re
+
 import pytest
 
 from prompticorn.builders.convention_generator import generate_language_convention
+from prompticorn.content.content_resolver import read_core_convention, read_language_convention
 from prompticorn.ir.loaders import CoreFilesLoader
 from prompticorn.questions.language import LanguageRegistry
 
@@ -180,3 +183,164 @@ class TestShellLinter:
         question = ShellLinterQuestion()
         assert "shfmt" not in question.options
         assert question.default in question.options
+
+
+# A row whose value is an ``e.g.`` literal in the template source itself, with
+# no variable behind it, e.g. ``Property tool:           e.g., test.check``.
+_BARE_EXAMPLE_ROW = re.compile(r"^[A-Za-z][\w &/#+().-]*:\s+e\.g\.", re.MULTILINE)
+
+
+@pytest.mark.unit
+class TestNoBareExampleRows:
+    """PRO-196: no row is a hardcoded e.g. literal that no spec value can fill."""
+
+    @pytest.mark.parametrize("language", _LANGUAGES)
+    def test_language_convention_has_no_bare_example_row(self, language):
+        source = read_language_convention(language) or ""
+        rows = _BARE_EXAMPLE_ROW.findall(source)
+        assert not rows, f"conventions-{language}.md has rows with no variable: {rows}"
+
+    def test_core_convention_has_no_bare_example_row(self):
+        assert not _BARE_EXAMPLE_ROW.findall(read_core_convention("conventions") or "")
+
+    def test_pattern_detects_a_bare_row(self):
+        assert _BARE_EXAMPLE_ROW.findall("Property tool:           e.g., test.check\n")
+        assert not _BARE_EXAMPLE_ROW.findall('Linter:   {{ linter or "e.g., x" }}\n')
+
+    @pytest.mark.parametrize(
+        ("language", "prefix"),
+        [
+            ("clojure", "Property tool:"),
+            ("scala", "Property tool:"),
+            ("elixir", "Property tool:"),
+            ("haskell", "Property tool:"),
+            ("elm", "Fuzz tool:"),
+            ("javascript", "E2E tool:"),
+        ],
+    )
+    def test_unbacked_rows_are_gone(self, language, prefix):
+        for output in _render_both(language, {"language": language}):
+            assert not any(line.startswith(prefix) for line in output.splitlines())
+
+
+@pytest.mark.unit
+class TestRowsRenderOnlyWhenSettable:
+    """PRO-176: rows with no question behind them render only when set."""
+
+    @pytest.mark.parametrize(
+        ("language", "prefixes"),
+        [
+            ("go", ("Package Manager:",)),
+            ("dart", ("Package Manager:", "Formatter:", "Coverage tool:")),
+            ("elixir", ("Package Manager:", "Formatter:")),
+            ("elm", ("Package Manager:", "Linter:", "Formatter:", "Coverage tool:")),
+            ("fsharp", ("Linter:", "Formatter:")),
+            ("groovy", ("Linter:", "Formatter:", "Coverage tool:")),
+            ("haskell", ("Coverage tool:",)),
+            ("julia", ("Linter:", "Formatter:", "Framework:", "Coverage tool:")),
+            ("lua", ("Package Manager:", "Coverage tool:")),
+            ("r", ("Linter:", "Coverage tool:")),
+            ("scala", ("Formatter:", "Coverage tool:")),
+            ("shell", ("Package Manager:",)),
+            ("clojure", ("Coverage tool:",)),
+        ],
+    )
+    def test_unset_rows_are_omitted_and_set_rows_render(self, language, prefixes):
+        for output in _render_both(language, {"language": language}):
+            present = [ln for ln in output.splitlines() if ln.startswith(prefixes)]
+            assert not present, f"{language}: rows rendered with nothing set: {present}"
+        spec = {
+            "language": language,
+            "package_manager": "pm-x",
+            "linter": "lint-x",
+            "formatter": "fmt-x",
+            "test_framework": "tf-x",
+            "coverage_tool": "cov-x",
+        }
+        for output in _render_both(language, spec):
+            for prefix in prefixes:
+                assert _line(output, prefix).endswith("-x"), (language, prefix)
+
+    def test_guarded_rows_keep_one_blank_line_before_naming(self):
+        """Omitted header rows leave the same spacing on both render paths."""
+        for output in _render_both("elm", {"language": "elm", "runtime": "0.19"}):
+            assert "\n\n### Naming Conventions" in output
+            assert "\n\n\n### Naming Conventions" not in output
+
+    def test_terraform_renders_no_coverage_targets(self):
+        spec = {"language": "terraform", "coverage": "standard"}
+        for output in _render_both("terraform", spec):
+            assert "Coverage Targets" not in output
+
+
+@pytest.mark.unit
+class TestProseFollowsConfiguredTools:
+    """PRO-196: prose names the configured tool, not a hardcoded one."""
+
+    def test_shell_testing_rule_uses_configured_framework(self):
+        for output in _render_both("shell", {"language": "shell", "test_framework": "ShellSpec"}):
+            assert "- Use ShellSpec for testing" in output
+            assert "bats-core for testing" not in output
+
+    def test_swift_rules_use_configured_tools(self):
+        spec = {"language": "swift", "linter": ["swift-format"], "formatter": "swift-format"}
+        for output in _render_both("swift", spec):
+            assert "- Use swift-format for linting" in output
+            assert "- Use swift-format for formatting" in output
+            assert "Use SwiftLint" not in output
+
+    @pytest.mark.parametrize(
+        ("language", "linter", "rule"),
+        [
+            ("ruby", "Standard", "- Use Standard for linting"),
+            ("haskell", "Stan", "- Use Stan for linting"),
+            ("python", ["flake8"], "- Follow PEP 8 (enforced by flake8)"),
+        ],
+    )
+    def test_linting_rule_uses_configured_linter(self, language, linter, rule):
+        for output in _render_both(language, {"language": language, "linter": linter}):
+            assert rule in output
+
+
+@pytest.mark.unit
+class TestSqlScaffolding:
+    """PRO-196: SQL's scaffolding is SQL and follows the configured framework."""
+
+    @pytest.mark.parametrize(
+        ("framework", "marker"),
+        [("pgTAP", "pg_prove"), ("tSQLt", "tSQLt.RunAll"), ("utPLSQL", "ut.expect")],
+    )
+    def test_example_matches_framework(self, framework, marker):
+        spec = {"language": "sql", "test_framework": framework}
+        for output in _render_both("sql", spec):
+            assert marker in output
+            assert "pytest" not in output
+            assert "import " not in output
+
+    def test_default_example_is_pgtap(self):
+        for output in _render_both("sql", {"language": "sql"}):
+            assert "SELECT plan(" in output
+            assert "```python" not in output
+
+
+@pytest.mark.unit
+class TestFrameworkRows:
+    """PRO-177: framework answers render in the conventions that ask for them."""
+
+    @pytest.mark.parametrize(
+        ("language", "framework"),
+        [
+            ("python", "fastapi"),
+            ("javascript", "Express"),
+            ("typescript", "NestJS"),
+            ("csharp", "ASP.NET Core"),
+            ("fsharp", "Giraffe"),
+        ],
+    )
+    def test_framework_row(self, language, framework):
+        spec = {"language": language, "framework": framework}
+        for output in _render_both(language, spec):
+            assert _line(output, "Framework:").split(":", 1)[1].strip() == framework
+        for output in _render_both(language, {"language": language}):
+            header = output.split("### Naming", 1)[0]
+            assert "Framework:" not in header

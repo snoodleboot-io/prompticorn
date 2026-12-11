@@ -3,9 +3,9 @@
 
 Language:             {{ language or "e.g., Lua 5.4" }}
 Runtime:              {{ runtime or "e.g., LuaJIT, Lua VM" }}
-Package Manager:      {{ package_manager | join_values or "e.g., LuaRocks" }}
-Linter:               {{ linter | join_values or "e.g., luacheck" }}
-Formatter:           {{ formatter | join_values or "e.g., lua-format" }}
+{% if package_manager %}Package Manager:      {{ package_manager | join_values }}
+{% endif %}Linter:               {{ linter | join_values or "e.g., luacheck, selene" }}
+Formatter:           {{ formatter | join_values or "e.g., StyLua" }}
 
 ### Naming Conventions
 
@@ -33,4 +33,5 @@ Environment vars:   UPPER_SNAKE_CASE always
 
 ### Testing
 Framework:       {{ test_framework | join_values or "e.g., busted" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., luacov" }}
+{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif %}

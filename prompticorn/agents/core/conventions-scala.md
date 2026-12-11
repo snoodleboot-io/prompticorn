@@ -4,9 +4,9 @@
 Language:             {{ language or "e.g., Scala 3.4" }}
 Runtime:              {{ runtime or "e.g., JVM 21" }}
 Build tool:           {{ build_tool | join_values or "e.g., sbt, mill" }}
-Linter:               {{ linter | join_values or "e.g., Scalafmt, Scalafix" }}
-Formatter:           {{ formatter | join_values or "e.g., Scalafmt" }}
-
+Linter:               {{ linter | join_values or "e.g., Scalafix, WartRemover" }}
+{% if formatter %}Formatter:           {{ formatter | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:               PascalCase
@@ -61,9 +61,8 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 #### Framework & Tools
 Framework:       {{ test_framework | join_values or "e.g., ScalaTest, MUnit, specs2" }}
 Mocking:        {{ mocking_library | join_values or "e.g., ScalaMock, Mockito" }}
-Property tool:           e.g., ScalaCheck
-Coverage tool:  {{ coverage_tool | join_values or "e.g., scoverage" }}
-
+{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif +%}
 #### Scaffolding
 
 ```scala

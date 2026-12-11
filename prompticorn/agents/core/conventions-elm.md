@@ -3,10 +3,10 @@
 
 Language:             {{ language or "e.g., Elm 0.19" }}
 Runtime:              {{ runtime or "e.g., Browser, Node.js" }}
-Package Manager:      {{ package_manager | join_values or "e.g., elm" }}
-Linter:               {{ linter | join_values or "e.g., elm-format, elm-review" }}
-Formatter:           {{ formatter | join_values or "e.g., elm-format" }}
-
+{% if package_manager %}Package Manager:      {{ package_manager | join_values }}
+{% endif %}{% if linter %}Linter:               {{ linter | join_values }}
+{% endif %}{% if formatter %}Formatter:           {{ formatter | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:              PascalCase
@@ -58,9 +58,8 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 
 #### Framework & Tools
 Framework:       {{ test_framework | join_values or "e.g., elm-test" }}
-Fuzz tool:                  e.g., elm-test (built-in)
-Coverage tool:  {{ coverage_tool | join_values or "e.g., elm-coverage" }}
-
+{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif +%}
 #### Scaffolding
 
 ```bash

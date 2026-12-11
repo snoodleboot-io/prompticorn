@@ -6,7 +6,7 @@ Language:             {{ language or "e.g., Java 25" }}
 Runtime:              {{ runtime or "e.g., JDK 21, OpenJDK" }}
 Build tool:           {{ build_tool | join_values or "e.g., Maven, Gradle" }}
 Linter:               {{ linter | join_values or "e.g., Checkstyle, SpotBugs" }}
-Formatter:           {{ formatter | join_values or "e.g., Google Java Format, Spotless" }}
+Formatter:           {{ formatter | join_values or "e.g., google-java-format, Spotless" }}
 
 ### Naming Conventions
 

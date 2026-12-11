@@ -3,8 +3,8 @@
 
 Language:             {{ language or "e.g., Objective-C" }}
 Runtime:              {{ runtime or "e.g., macOS, iOS" }}
-Package Manager:      {{ package_manager | join_values or "e.g., CocoaPods, Carthage" }}
-Linter:               {{ linter | join_values or "e.g., clang-tidy" }}
+Package Manager:      {{ package_manager | join_values or "e.g., CocoaPods, Swift Package Manager" }}
+Linter:               {{ linter | join_values or "e.g., clang-tidy, OCLint" }}
 Formatter:           {{ formatter | join_values or "e.g., clang-format" }}
 
 ### Naming Conventions

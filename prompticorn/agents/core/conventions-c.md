@@ -4,7 +4,7 @@
 Language:             {{ language or "e.g., C" }}
 Version:              {{ runtime or "e.g., C17, C23" }}
 {% if compiler %}Compiler:             {{ compiler | join_values }}
-{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., CMake, make" }}
+{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., vcpkg, Conan" }}
 Linter:               {{ linter | join_values or "e.g., cppcheck, clang-tidy" }}
 Formatter:           {{ formatter | join_values or "e.g., clang-format" }}
 

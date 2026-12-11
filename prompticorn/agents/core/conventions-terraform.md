@@ -33,11 +33,6 @@ Environment vars:   UPPER_SNAKE_CASE always
 
 ### Testing
 
-#### Coverage Targets
-Line:           {{ coverage_targets.get('line', '') or "e.g., 80%" }}
-Branch:         {{ coverage_targets.get('branch', '') or "e.g., 70%" }}
-Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
-
 #### Test Types
 
 ##### Plan Review
@@ -60,7 +55,7 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 - Use examples for validation
 
 #### Framework & Tools
-Linting:       {{ linter | join_values or "e.g., tflint, checkov" }}
+Linting:       {{ linter | join_values or "e.g., tflint, checkov, trivy" }}
 
 #### Scaffolding
 

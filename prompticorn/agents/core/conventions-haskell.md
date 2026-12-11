@@ -5,7 +5,7 @@ Language:             {{ language or "e.g., Haskell 9.8" }}
 Compiler:             {{ compiler or "e.g., GHC" }}
 Build tool:           {{ build_tool | join_values or "e.g., Cabal, Stack" }}
 Linter:               {{ linter | join_values or "e.g., HLint, Stan" }}
-Formatter:           {{ formatter | join_values or "e.g., Brittany, Ormolu" }}
+Formatter:           {{ formatter | join_values or "e.g., Ormolu, Fourmolu" }}
 
 ### Naming Conventions
 
@@ -31,9 +31,9 @@ Environment vars:   UPPER_SNAKE_CASE always
 
 ### Code Style
 - Follow Haskell style guide
-- Use hlint for linting
+- Use {{ linter | join_values or "HLint" }} for linting
 
 ### Testing
-Framework:       {{ test_framework | join_values or "e.g., HSpec, QuickCheck" }}
-Property tool:           e.g., QuickCheck, Hedgehog
-Coverage tool:  {{ coverage_tool | join_values or "e.g., HPC" }}
+Framework:       {{ test_framework | join_values or "e.g., Hspec, Tasty" }}
+{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif %}
