@@ -13,9 +13,12 @@ from prompticorn.builders.base import Builder, BuildOptions
 from prompticorn.builders.builder import Builder as LegacyBuilder
 from prompticorn.builders.errors import BuilderValidationError
 from prompticorn.builders.single_file_preamble import (
+    append_section,
     core_sections,
     language_sections,
     render_section,
+    shared_workflows_section,
+    workflow_references,
     write_preamble,
 )
 from prompticorn.builders.windsurf_builder import _LANG_EXT
@@ -59,8 +62,7 @@ class CopilotBuilder(Builder):
 
         ## Workflows
 
-        ### Workflow: workflow-name
-        Workflow instructions
+        - `workflow-name` (text in the shared section, once per file)
 
         ## Subagents
 
@@ -141,9 +143,8 @@ class CopilotBuilder(Builder):
 
         # 5. Workflows (if requested)
         if options.include_workflows and agent.workflows:
-            markdown_sections.append(
-                self._format_workflows_section(agent.workflows, options.variant)
-            )
+            # Names only: the text is in the shared section (PRO-192).
+            markdown_sections.append(self._format_workflows_section(agent.workflows))
             markdown_sections.append("")
 
         # 6. Subagents (if requested)
@@ -187,6 +188,30 @@ class CopilotBuilder(Builder):
                 + render_section(heading, body)
             )
         return write_preamble(output_dir, COPILOT_INSTRUCTIONS_PATH, "\n\n".join(blocks))
+
+    def write_shared_workflows(
+        self, output_dir: Path, workflow_names: list[str], variant: str
+    ) -> list[str]:
+        """Append every workflow's text to the instructions file, once.
+
+        Runs after ``write_rules_files`` and before any agent block, so each
+        workflow appears once in the file and the agent blocks list them by
+        name (PRO-192). The section gets its own ``applyTo: '**'`` frontmatter
+        so it is not scoped by the language block before it.
+
+        Args:
+            output_dir: Root output directory.
+            workflow_names: Distinct workflow names used by the built agents.
+            variant: Variant to load (minimal/verbose).
+
+        Returns:
+            ``[".github/copilot-instructions.md"]`` when a section was written,
+            else ``[]``.
+        """
+        section = shared_workflows_section(workflow_names, variant)
+        if section:
+            section = _frontmatter_block({"applyTo": "**"}) + "\n\n" + section
+        return append_section(output_dir, COPILOT_INSTRUCTIONS_PATH, section)
 
     def validate(self, agent: Agent) -> list[str]:
         """Validate an Agent IR model for Copilot.
@@ -302,39 +327,19 @@ class CopilotBuilder(Builder):
 
         return "\n".join(lines)
 
-    def _format_workflows_section(self, workflow_names: list[str], variant: str = "minimal") -> str:
-        """Format workflows section for Copilot instructions.
+    def _format_workflows_section(self, workflow_names: list[str]) -> str:
+        """Format the agent's workflows as a list of names.
+
+        The workflow text is written once, in the shared section near the top
+        of the file, by ``write_shared_workflows`` (PRO-192).
 
         Args:
             workflow_names: List of workflow names from agent
-            variant: Variant to load (minimal/verbose)
 
         Returns:
-            Formatted workflows section with full content
+            Formatted workflows section referencing each workflow by name
         """
-        from prompticorn.builders.workflow_loader import WorkflowLoader
-
-        lines = ["## Workflows\n"]
-
-        # Load and embed each workflow with full content
-        for workflow in workflow_names:
-            workflow_content = WorkflowLoader.load_workflow(workflow, variant)
-
-            if workflow_content:
-                # Format workflow content (strip frontmatter)
-                formatted_content = WorkflowLoader.format_workflow_content(
-                    workflow_content, include_frontmatter=False
-                )
-
-                lines.append(f"### {workflow}")
-                lines.append("")
-                lines.append(formatted_content)
-                lines.append("")
-            else:
-                # Fallback to just name if content not found
-                lines.append(f"- {workflow}")
-
-        return "\n".join(lines)
+        return workflow_references(workflow_names)
 
     def _format_subagents_section(self, subagent_names: list[str]) -> str:
         """Format subagents section for Copilot instructions.

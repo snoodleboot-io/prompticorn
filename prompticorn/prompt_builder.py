@@ -377,6 +377,21 @@ class PromptBuilder:
                 _never_swallow(e)
                 actions.append(f"✗ Failed to write rules files: {e}")
 
+        # Single-file layouts (Cline, Cursor, Copilot): each workflow's text goes
+        # into the file once, after the core and before any agent block, and the
+        # agent blocks list workflows by name. Inlining them per agent put 18
+        # copies of ``feature`` in one verbose .cursorrules (PRO-192).
+        if self.layout.shares_workflows and not dry_run:
+            try:
+                shared_files = self.builder.write_shared_workflows(
+                    output, self._shared_workflow_names(all_agents, language), variant
+                )
+                emitted.update(shared_files)
+                actions.extend([f"✓ {f}" for f in shared_files if f not in rules_files_written])
+            except Exception as e:
+                _never_swallow(e)
+                actions.append(f"✗ Failed to write shared workflows: {e}")
+
         # Build each top-level agent (skip subagents, they're included in parent)
         for agent_name, agent in all_agents.items():
             if "/" in agent_name:  # Skip subagents for agent file generation
@@ -680,6 +695,29 @@ class PromptBuilder:
             # content, without the surrounding quotes).
             replacement = json.dumps(value)[1:-1] if path.suffix == ".json" else value
             write_text(path, text.replace(token, replacement))
+
+    def _shared_workflow_names(
+        self, all_agents: dict[str, Agent], language: str | None
+    ) -> list[str]:
+        """Distinct workflows across the top-level agents, in first-use order.
+
+        Resolved through :meth:`_filter_agent_for_language` exactly as the agent
+        loop does, so the shared section carries every workflow an agent block
+        references, and nothing more (PRO-192).
+
+        Args:
+            all_agents: Agents in scope for this build, keyed by registry name.
+            language: Primary language code, or None.
+
+        Returns:
+            Workflow names, each once.
+        """
+        names: dict[str, None] = {}
+        for agent_name, agent in all_agents.items():
+            if "/" in agent_name:
+                continue
+            names.update(dict.fromkeys(self._filter_agent_for_language(agent, language).workflows))
+        return list(names)
 
     def _filter_agent_for_language(
         self, agent: Agent, language: str | None, agent_name: str | None = None

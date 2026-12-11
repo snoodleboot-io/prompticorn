@@ -5,14 +5,22 @@ inline the core files into every agent block, so a three-persona verbose build
 carried 18 copies of the core (3.3 MB). These tests build through the real
 pipeline and pin that each core section appears exactly once, ahead of the agent
 blocks, and that a monorepo gets conventions for every configured language.
+
+PRO-192 extends this to workflows: each workflow's text appears once, in a shared
+section after the core, and agent blocks list workflows by name. The duplicate
+check runs over every heading-delimited section of the aggregate, not just the
+core headings.
 """
 
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
 import yaml
 
+from prompticorn.builders.single_file_preamble import SHARED_WORKFLOWS_HEADING
+from prompticorn.builders.workflow_loader import WorkflowLoader
 from prompticorn.ir.loaders import CoreFilesLoader
 from prompticorn.prompt_builder import get_prompt_builder
 
@@ -123,7 +131,122 @@ def test_copilot_apply_to_values_are_glob_strings(tmp_path: Path) -> None:
     assert globs[0] == "**"
     assert "**/*.py" in globs
     assert "**/*.ts" in globs
-    assert len(blocks) == 3 + len(_AGENT_HEADER["copilot"].findall(text))
+    # Core, two languages, the shared workflows (PRO-192, back to '**' so the
+    # language glob before it does not scope it), then one block per agent.
+    assert globs[3] == "**"
+    assert len(blocks) == 4 + len(_AGENT_HEADER["copilot"].findall(text))
     # No multi-line applyTo list of agent metadata survives anywhere.
     assert re.search(r"^applyTo:\s*$", text, re.M) is None
     assert "parentAgents" not in text
+
+
+# PRO-192: every workflow once per file; agent blocks reference them by name.
+_HEADING = re.compile(r"^#{1,6} \S")
+_WORKFLOW_HEADING = re.compile(r"^### Workflow: (\S+)$", re.M)
+
+# Per-agent sections the builders emit by design in every agent block: short,
+# agent-specific name lists (or Cursor's fixed constraints), not shared text.
+_AGENT_SECTIONS = frozenset(
+    {
+        "## Core Constraints",
+        "## Workflows",
+        "## Skills",
+        "## Subagents",
+        "## Subagents Available",
+        "## Tools",
+        "## Available Tools",
+    }
+)
+
+
+def _sections(text: str) -> list[tuple[str, str]]:
+    """``(heading, body)`` for every heading outside fenced code.
+
+    A section runs to the next heading of any level. Per-agent sections (and
+    anything nested in them) are skipped.
+    """
+    found: list[tuple[str, list[str]]] = []
+    fenced = False
+    skip_level: int | None = None
+    current: tuple[str, list[str]] | None = None
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        if fenced or not _HEADING.match(line):
+            if current is not None:
+                current[1].append(line)
+            continue
+        level = len(line) - len(line.lstrip("#"))
+        if skip_level is not None and level <= skip_level:
+            skip_level = None
+        current = None
+        if skip_level is not None:
+            continue
+        if line in _AGENT_SECTIONS:
+            skip_level = level
+            continue
+        current = (line, [])
+        found.append(current)
+    return [(heading, "\n".join(body).strip()) for heading, body in found]
+
+
+def _workflow_names(text: str) -> list[str]:
+    return _WORKFLOW_HEADING.findall(text)
+
+
+@pytest.mark.parametrize("tool", sorted(SINGLE_FILE_OUTPUTS))
+def test_no_section_is_repeated_across_the_aggregate(tool: str, tmp_path: Path) -> None:
+    text = _build(tool, _PYTHON, tmp_path)
+
+    # Some authored workflows share boilerplate sections with each other. That
+    # is content, not emission, so a section may recur as often as it does
+    # across the distinct sources (core + each workflow once) and no more.
+    core = CoreFilesLoader().get_core_files("python", _PYTHON)
+    sources = list(core.values())
+    for name in _workflow_names(text):
+        content = WorkflowLoader.load_workflow(name, _PYTHON["variant"])
+        assert content is not None
+        sources.append(WorkflowLoader.format_workflow_content(content))
+    allowed = Counter(_sections("\n\n".join(sources)))
+
+    counts = Counter(_sections(text))
+    repeated = {
+        heading: count
+        for (heading, body), count in counts.items()
+        if count > max(1, allowed[(heading, body)])
+    }
+    assert not repeated, f"sections repeated in {tool}: {repeated}"
+
+
+@pytest.mark.parametrize("tool", sorted(SINGLE_FILE_OUTPUTS))
+def test_each_workflow_appears_once_before_the_agents(tool: str, tmp_path: Path) -> None:
+    text = _build(tool, _PYTHON, tmp_path)
+    names = _workflow_names(text)
+    assert names, f"no shared workflows in {tool}"
+    assert len(names) == len(set(names))
+    assert _lines_equal(text, SHARED_WORKFLOWS_HEADING) == 1
+
+    first_agent = _AGENT_HEADER[tool].search(text)
+    assert first_agent is not None
+    assert text.find(f"\n{SHARED_WORKFLOWS_HEADING}\n") < first_agent.start()
+    assert text.rfind("\n### Workflow: ") < first_agent.start()
+
+    # Each workflow's text is in the file exactly once.
+    for name in names:
+        content = WorkflowLoader.load_workflow(name, _PYTHON["variant"])
+        assert content is not None
+        body = WorkflowLoader.format_workflow_content(content)
+        assert text.count(body) == 1, f"{name} text repeated in {tool}"
+
+
+@pytest.mark.parametrize("tool", sorted(SINGLE_FILE_OUTPUTS))
+def test_agent_blocks_reference_shared_workflows_by_name(tool: str, tmp_path: Path) -> None:
+    text = _build(tool, _PYTHON, tmp_path)
+    shared = set(_workflow_names(text))
+    first_agent = _AGENT_HEADER[tool].search(text)
+    assert first_agent is not None
+    agents = text[first_agent.start() :]
+    referenced = set(re.findall(r"^- `([^`]+)`$", agents, re.M))
+    assert referenced, f"no workflow references in {tool} agent blocks"
+    # No dangling reference, and no workflow nobody uses.
+    assert referenced == shared

@@ -133,6 +133,26 @@ class Builder:
         """
         return []
 
+    def write_shared_workflows(
+        self, output_dir: Path, workflow_names: list[str], variant: str
+    ) -> list[str]:
+        """Write every workflow's text once into a single-file output.
+
+        Only the single-file builders (Cline, Cursor, Copilot), whose layout
+        sets ``shares_workflows``, implement this: their agent blocks list
+        workflows by name instead of inlining them per agent (PRO-192). The
+        base implementation is a no-op.
+
+        Args:
+            output_dir: Root output directory.
+            workflow_names: Distinct workflow names used by the built agents.
+            variant: Variant to load (minimal/verbose).
+
+        Returns:
+            List of written file paths (empty for builders without one).
+        """
+        return []
+
     def get_tool_name(self) -> str:
         """Get the name of the tool this builder targets.
 
