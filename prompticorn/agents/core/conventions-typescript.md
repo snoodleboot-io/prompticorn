@@ -8,8 +8,7 @@ Language:             {{ language or "e.g., TypeScript 7.x" }}{{ (" " + runtime)
 Linter:               {{ linter | join_values or "e.g., ESLint" }}
 Formatter:           {{ formatter | join_values or "e.g., Prettier" }}
 {% if framework %}Framework:            {{ framework | join_values }}
-{% endif %}
-
+{% endif +%}
 ### Naming Conventions
 
 Files:               kebab-case

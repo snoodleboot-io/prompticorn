@@ -7,8 +7,7 @@ Language:             {{ language or "e.g., C# 14" }}{{ (" " + runtime) if runti
 Linter:               {{ linter | join_values or "e.g., Roslyn analyzers, StyleCop.Analyzers" }}
 Formatter:           {{ formatter | join_values or "e.g., dotnet format, CSharpier" }}
 {% if framework %}Framework:            {{ framework | join_values }}
-{% endif %}
-
+{% endif +%}
 ### Naming Conventions
 
 Files:               PascalCase

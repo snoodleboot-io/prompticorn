@@ -7,8 +7,7 @@ Package Manager:      {{ package_manager | join_values or "e.g., NuGet, Paket" }
 {% if linter %}Linter:               {{ linter | join_values }}
 {% endif %}{% if formatter %}Formatter:           {{ formatter | join_values }}
 {% endif %}{% if framework %}Framework:            {{ framework | join_values }}
-{% endif %}
-
+{% endif +%}
 ### Naming Conventions
 
 Files:              PascalCase

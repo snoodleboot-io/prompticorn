@@ -9,7 +9,7 @@ Linter:               {{ linter | join_values or "e.g., Ruff, flake8" }}
 Formatter:           {{ formatter | join_values or "e.g., Ruff, Black" }}
 Abstract Class Style: {{ abstract_class_style or "e.g., abc, interface" }}
 {% if framework %}Framework:            {{ framework | join_values }}
-{% endif %}
+{% endif +%}
 ### Naming Conventions
 
 Files:               snake_case
@@ -85,7 +85,7 @@ Environment vars:    UPPER_SNAKE_CASE always
 {% endif %}{% if extra_linters %}- Additional linters: {{ extra_linters | join_values }}
 {% endif %}
 {% endif %}### Code Style
-- Follow PEP 8 (enforced by {{ linter | join_values or "Ruff" }})
+- Follow PEP 8; lint with {{ linter | join_values or "Ruff" }}
 - Use f-strings for string formatting
 - Use `dataclasses` for simple data containers
 - Use `pydantic` for complex validation

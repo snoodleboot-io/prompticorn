@@ -261,9 +261,18 @@ class TestRowsRenderOnlyWhenSettable:
             for prefix in prefixes:
                 assert _line(output, prefix).endswith("-x"), (language, prefix)
 
-    def test_guarded_rows_keep_one_blank_line_before_naming(self):
-        """Omitted header rows leave the same spacing on both render paths."""
-        for output in _render_both("elm", {"language": "elm", "runtime": "0.19"}):
+    @pytest.mark.parametrize("language", _LANGUAGES)
+    @pytest.mark.parametrize("filled", [False, True], ids=["bare", "filled"])
+    def test_header_keeps_one_blank_line_before_naming(self, language, filled):
+        """Guarded header rows leave the same spacing on both render paths,
+        whether they render or not (trim_blocks differs between the paths)."""
+        spec = {"language": language}
+        if filled:
+            spec |= {
+                key: f"{key}-x"
+                for key in ("package_manager", "linter", "formatter", "framework", "compiler")
+            }
+        for output in _render_both(language, spec):
             assert "\n\n### Naming Conventions" in output
             assert "\n\n\n### Naming Conventions" not in output
 
@@ -294,7 +303,7 @@ class TestProseFollowsConfiguredTools:
         [
             ("ruby", "Standard", "- Use Standard for linting"),
             ("haskell", "Stan", "- Use Stan for linting"),
-            ("python", ["flake8"], "- Follow PEP 8 (enforced by flake8)"),
+            ("python", ["flake8"], "- Follow PEP 8; lint with flake8"),
         ],
     )
     def test_linting_rule_uses_configured_linter(self, language, linter, rule):
