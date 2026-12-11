@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from prompticorn.content import slots
 from prompticorn.content.content_resolver import ContentResolver
 from prompticorn.content.content_unit import ContentUnit
+from prompticorn.content.unit_id import UnitId
 from prompticorn.content.unit_kind import UnitKind
 from prompticorn.provenance.unit_origins import UnitOrigins
 from prompticorn.trace.layer_digest import LayerDigest
@@ -48,6 +49,20 @@ class TraceBuilder:
             for unit in self.resolver.units()
         }
         return ResolutionTrace(units=traces)
+
+    def trace_unit(self, unit_id: UnitId) -> UnitTrace | None:
+        """The trace for one unit, or None when no layer carries it.
+
+        Answers a single question without tracing the whole stack, so
+        ``prompticorn why`` costs one unit's reads rather than every unit's.
+        """
+        unit = next((item for item in self.resolver.units() if item.id == unit_id), None)
+        if unit is None:
+            return None
+        schema = self.schema if self.schema is not None else slots.SlotSchema.load()
+        values = self.values if self.values is not None else slots.SlotValues.load()
+        origins = UnitOrigins.from_resolver(self.resolver, self.bundled_version)
+        return self._trace_unit(unit, origins, schema, values)
 
     def _trace_unit(
         self,
