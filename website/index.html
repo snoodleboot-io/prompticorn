@@ -1782,7 +1782,7 @@ personas:
     <!-- CLI Reference -->
     <div style="margin-top: 4rem;">
       <h3 class="reveal" style="margin-bottom: 0.5rem;">CLI Reference</h3>
-      <p class="reveal reveal-delay-1" style="margin-bottom: 2rem; color: var(--white-dim);">Eighteen commands. Complete lifecycle coverage.</p>
+      <p class="reveal reveal-delay-1" style="margin-bottom: 2rem; color: var(--white-dim);">Nineteen commands. Complete lifecycle coverage.</p>
       <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;" class="reveal">
         <table class="cli-table" aria-label="CLI commands">
           <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -1805,6 +1805,7 @@ personas:
             <tr><td><code class="cli-cmd">prompticorn publish</code></td><td class="cli-desc">Validates an artifact, then writes and tags it into a git or local-directory source. Published versions are immutable unless you pass <code>--force</code>.</td></tr>
             <tr><td><code class="cli-cmd">prompticorn upgrade</code></td><td class="cli-desc">Re-resolves the project, shows the diff, then applies the generated tree and the lock together as one atomic step. <code>--dry-run</code> writes nothing; a failure part way restores both byte for byte.</td></tr>
             <tr><td><code class="cli-cmd">prompticorn why</code></td><td class="cli-desc">Explains how one unit resolved: the winning layer, the layers it shadowed, every patch applied in order, and every slot fill. <code>--format json</code> for tooling; unknown units get near-miss suggestions.</td></tr>
+            <tr><td><code class="cli-cmd">prompticorn rollback</code></td><td class="cli-desc">Returns to the previous lock and regenerates the tree it describes, offline and atomically. Refuses, like <code>regenerate</code>, if the sources no longer match it.</td></tr>
           </tbody>
         </table>
       </div>
