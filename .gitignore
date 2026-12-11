@@ -59,6 +59,8 @@ credentials/
 # Written by `harness.py regen`; repeats the provenance headers already in the
 # tracked .claude/ files, and the harness verify gate does not read it (PRO-193).
 .prompticorn/provenance.json
+# Likewise the resolution trace (PRO-120): derived from source, not read by verify.
+.prompticorn/resolution.json
 
 # --- Actionable Reports (active) ---
 .promptosaurus/reports/
