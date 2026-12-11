@@ -67,3 +67,26 @@ def corrupt_a_unit_digest(project: Path) -> None:
     lock = LockReader.read(lock_path(project))
     units = (replace(lock.units[0], digest="f" * 64), *lock.units[1:])
     LockWriter.write(replace(lock, units=units), lock_path(project))
+
+
+def make_project(tmp_path: Path, monkeypatch) -> tuple[Path, Path]:
+    """A project built and locked at 1.0.0, with 1.1.0 and 2.0.0 since published.
+
+    Returns:
+        ``(project, registry)``, with the working directory set to the project.
+    """
+    from prompticorn.store import store_paths
+
+    monkeypatch.setenv(store_paths.HOME_VARIABLE, str(tmp_path / "store"))
+    registry = tmp_path / "registry"
+    registry.mkdir()
+    publish(registry, "1.0.0")
+    project = tmp_path / "project"
+    project.mkdir()
+    write_manifest(project, registry, ">=1.0.0")
+    monkeypatch.chdir(project)
+    run("build")
+    run("lock")
+    publish(registry, "1.1.0", "# Two\n")
+    publish(registry, "2.0.0", "# Three\n")
+    return project, registry

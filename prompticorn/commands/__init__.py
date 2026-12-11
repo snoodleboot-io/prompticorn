@@ -10,6 +10,7 @@ services, which is what lets it be tested without a terminal.
 """
 
 from prompticorn.commands.profile_group import profile_group
+from prompticorn.commands.rollback import rollback_command
 from prompticorn.commands.upgrade import upgrade_command
 
-__all__ = ["profile_group", "upgrade_command"]
+__all__ = ["profile_group", "rollback_command", "upgrade_command"]

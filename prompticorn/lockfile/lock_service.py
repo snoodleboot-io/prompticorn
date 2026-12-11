@@ -19,6 +19,11 @@ from prompticorn.lockfile.lock_reader import LockReader
 from prompticorn.lockfile.lock_resolver import LOCK_FILENAME, LockResolver
 from prompticorn.lockfile.lock_writer import LockWriter
 from prompticorn.sources.errors import SourceError
+from prompticorn.text_writer import write_text
+
+# The one previous generation, kept beside the lock whenever it is replaced
+# (PRO-123). Local state: not committed, and not a generated output.
+PREVIOUS_LOCK_SUFFIX = ".prev"
 
 NO_LOCK_HINT = (
     "No lock file. Run `prompticorn lock` to record what this build resolved to, "
@@ -181,20 +186,54 @@ class LockService:
         )
 
     @classmethod
-    def write(cls, root: Path, lock: LockFile) -> bool:
-        """Persist a resolved lock. Returns whether the file changed."""
-        return LockWriter.write(lock, cls.lock_path(root))
+    def previous_path(cls, root: Path) -> Path:
+        """Where the previous generation of the lock is kept."""
+        path = cls.lock_path(root)
+        return path.with_name(path.name + PREVIOUS_LOCK_SUFFIX)
 
     @classmethod
-    def prepare(cls, root: Path, lock: LockFile) -> dict[str, str]:
+    def write(cls, root: Path, lock: LockFile) -> bool:
+        """Persist a resolved lock. Returns whether the file changed.
+
+        Not atomic with anything else: callers that must move the lock together
+        with a generated tree use :meth:`prepare` and stage the result.
+        """
+        files = cls.prepare(root, lock)
+        for relative, content in files.items():
+            destination = root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if isinstance(content, bytes):
+                destination.write_bytes(content)
+            else:
+                write_text(destination, content)
+        return bool(files)
+
+    @classmethod
+    def prepare(cls, root: Path, lock: LockFile) -> dict[str, str | bytes]:
         """The files persisting ``lock`` would write, keyed by path relative to ``root``.
 
         Empty when the lock is already up to date. Nothing is written, so a
         caller can stage the result with the generated tree and commit both as
         one step (PRO-122).
+
+        When a readable lock is being replaced its exact bytes are included at
+        :meth:`previous_path` - one generation, not a history (PRO-123). An
+        unreadable lock is not kept: it would be a "previous" nothing could
+        roll back to, and it would displace a good one.
         """
         path = cls.lock_path(root)
         rendered = LockWriter.prepare(lock, path)
         if rendered is None:
             return {}
-        return {path.relative_to(root).as_posix(): rendered}
+        files: dict[str, str | bytes] = {path.relative_to(root).as_posix(): rendered}
+        if path.is_file() and cls._is_readable(path):
+            files[cls.previous_path(root).relative_to(root).as_posix()] = path.read_bytes()
+        return files
+
+    @staticmethod
+    def _is_readable(path: Path) -> bool:
+        try:
+            LockReader.read(path)
+        except LockError:
+            return False
+        return True
