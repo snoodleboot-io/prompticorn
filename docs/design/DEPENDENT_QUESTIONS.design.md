@@ -312,7 +312,7 @@ Schema:
 | Field | Type | Source | Notes |
 |---|---|---|---|
 | `store` | str | selector answer | required, unique within the list |
-| `category` | `relational \| document \| cache \| search \| warehouse \| other` | derived (`STORE_CATEGORY[store]`, `other` if unknown) | stored for readability and so templates need no lookup; the loader re-derives it if missing |
+| `category` | `relational \| document \| wide_column \| key_value \| cache \| search \| warehouse \| other` | derived (`STORE_CATEGORY[store]`, `other` if unknown) | stored for readability and so templates need no lookup; the loader re-derives it if missing |
 | `access_layers` | list[str] | item question | plural list because the existing questions are multi-select and migration must be lossless. Ticket text said `access_layer`; the plural is deliberate |
 
 It lives at `spec.data_stores` (a list of dicts, in the single spec dict or in each
@@ -399,7 +399,7 @@ STORE_CATEGORY = {
     "PostgreSQL": "relational", "MySQL": "relational",
     "MariaDB": "relational",    "SQLite": "relational",
     "MongoDB": "document",      "Firestore": "document",
-    "DynamoDB": "document",     "Cassandra": "document",
+    "Cassandra": "wide_column", "DynamoDB": "key_value",
     "Redis": "cache",           "Memcached": "cache",
     "Elasticsearch": "search",
     "BigQuery": "warehouse",    "Snowflake": "warehouse",
@@ -408,15 +408,19 @@ STORE_CATEGORY = {
 
 ### 5.2 Category to access-layer options
 
-Keyed `ACCESS_LAYERS[language][category]`, with a `STORE_ACCESS_OVERRIDES[(language, store)]`
-for stores where the category list would be wrong. Resolution order: store override, then
+Seven categories: relational, document, wide_column, key_value, cache, search, warehouse
+(plus `other` for an unknown store). Keyed `ACCESS_LAYERS[language][category]`, with a
+`STORE_ACCESS_OVERRIDES[(language, store)]` used only where a category's default list is
+wrong for one store (Python: Firestore within `document`). Resolution order: store override, then
 language+category, then the language-independent `ANY` fallback. Python:
 
 | Category | Python options (default first) |
 |---|---|
 | relational | SQLAlchemy, Django ORM, Tortoise ORM, Query builder, Raw SQL |
-| document (MongoDB) | Beanie, Motor, PyMongo |
-| document, overrides | Firestore: Firestore client; DynamoDB: boto3, PynamoDB; Cassandra: cassandra-driver |
+| document | Beanie, Motor, PyMongo (MongoDB's ODM and drivers) |
+| document, override | Firestore: Firestore client (google-cloud-firestore) |
+| wide_column | cassandra-driver, scylla-driver (ScyllaDB-compatible fork of the same API) |
+| key_value | boto3, PynamoDB |
 | cache | Native client, None |
 | search | Native client |
 | warehouse | SQL, Native connector |
@@ -426,8 +430,8 @@ Rules:
   moved verbatim (all current `data_access` values are relational), so migration is
   lossless. SQL language: relational and warehouse use the `SqlDataAccessQuestion` set.
 - `ANY` fallback for categories a language has no table for: `cache` -> Native client,
-  None; `search` -> Native client; `warehouse` -> SQL, Native connector; `document` ->
-  Official client.
+  None; `search` -> Native client; `warehouse` -> SQL, Native connector; `document`,
+  `wide_column`, `key_value` -> Official client.
 - `None` here means "no access layer" and is stored as `access_layers: []`, via `get_value`
   like `DatabasesQuestion` does. It is exclusive (`none_index`).
 - Languages with no data pipeline (dart, lua, r, ...) never ask the group.
@@ -560,13 +564,26 @@ does not start failing.
 
 ### 6.2 Back-compat for templates
 
-`databases` and `data_access` stay as comma-joined strings. For a migrated legacy config the
-strings are byte-identical to today's: stores keep their order, and because the full legacy
-`data_access` list is attached to every relational store, first-seen de-duplication gives the
-same order. So `conventions.md:122-126` and `conventions-sql.md:5` need no edit and the
-tracked tree and golden corpus do not move. Per-store rendering (for example
-`PostgreSQL (SQLAlchemy), Redis`) is a new row that changes output; it is **out of scope** for
-the first PRO-79 PR and should be a separate, reviewed golden-corpus change.
+`databases` and `data_access` stay as comma-joined strings, still provided for any template
+or custom layer that reads them. For a migrated legacy config they are byte-identical to
+today's: stores keep their order, and because the full legacy `data_access` list is attached
+to every relational store, first-seen de-duplication gives the same order.
+
+**Per-store rendering is in scope for PRO-79** (its acceptance criterion is that a per-store
+access layer renders in the conventions). `agents/core/conventions.md:122-126` changes from
+the two flat rows to a store-aware row, for example:
+
+```
+Database:            PostgreSQL (SQLAlchemy, Raw SQL), Redis, MongoDB (Beanie)
+```
+
+Rendered by a Jinja loop over `data_stores`, guarded by `{% if data_stores %}`, falling back
+to the flat `databases`/`data_access` rows when only those are set (a spec built without
+migration). A store with no layers renders as its bare name. This changes generated output,
+so PRO-79 regenerates the tracked `.claude/` tree and the golden corpus and must say so in
+its PR; `conventions-sql.md:5` keeps `databases` until its own row is decided there. The
+byte-identical guarantee above therefore holds for the context variables, not for the core
+Database row.
 
 ### 6.3 `spec_key_for`
 
@@ -611,6 +628,11 @@ owns `present` and `Presentation`; PRO-75 owns `depends_on`, `applies`, the runn
 skip rule. To keep the two PRs independent, PRO-75 lands `ask_question` with the default
 `present` already in place (a faithful move of `_ask_question` `:169-186`), and PRO-77 only
 adds overrides and tests.
+
+**Behaviour change PRO-75 must call out explicitly in its PR description:** monorepo init
+now honours `question.default`, `default_indices` and `none_index` and applies the
+dependency skip (2.3). Prompt behaviour changes; generated output for existing configs does
+not.
 
 **Files PRO-75 touches:**
 - `questions/base/question.py` (`depends_on`, `applies`)
@@ -669,9 +691,10 @@ spec[group.config_key] = items                                         # [] when
 
 ### 7.3 PRO-78 (data-store remodel)
 
-- **New** `questions/data/data_stores.py`: `STORE_CATEGORY` (5.1), `category_of(store)`,
+- **New** `questions/data/data_stores.py`: `STORE_CATEGORY` (5.1, seven categories), `category_of(store)`,
   `ACCESS_LAYERS`, `STORE_ACCESS_OVERRIDES`, `access_options(language, store)` (5.2),
-  `ANY` fallback. Relational tables are the existing per-language `choices`/option lists,
+  `ANY` fallback (including `wide_column` and `key_value`). Overrides only where a category
+  default is wrong for one store. Relational tables are the existing per-language `choices`/option lists,
   moved here verbatim with their explanations.
 - **New** `questions/data/data_stores_question.py`: `DataStoresQuestion(RepeatGroupQuestion)`
   with `config_key = "data_stores"`, `selector = DatabasesQuestion()`;
@@ -702,6 +725,11 @@ spec[group.config_key] = items                                         # [] when
 
 ### 7.4 PRO-79 (rendering + harness)
 
+- **Per-store rendering (6.2):** edit `agents/core/conventions.md` Database row; regenerate
+  the tracked tree (`tools/harness.py regen`) and the golden corpus; add a test that a store
+  with two layers and a store with none render as `PostgreSQL (SQLAlchemy, Raw SQL), Redis`.
+  Files add `prompticorn/agents/core/conventions.md`, the regenerated `.claude/` tree and
+  `tests/golden/`.
 - **Context:** `data_store_context(spec)` in `spec_values.py` (6.1); the three call sites
   `convention_generator.py:118-122`, `:191-201`, `core_files_loader.py:166-175` use it.
   `databases`/`data_access` strings remain (6.2). Update the docstrings that say "databases /
@@ -717,8 +745,8 @@ spec[group.config_key] = items                                         # [] when
      ["SENTINEL_LAYER_X"]}]` must show both strings in the output (the same shape as
      `test_chosen_values_reach_output`, `:285-292`).
   3. Parity test: a legacy-shape config run through the migration produces the same tool
-     output as its hand-written `data_stores` equivalent, and equals the output produced by
-     the pre-change code (use a golden string for `conventions.md`'s Database section).
+     output as its hand-written `data_stores` equivalent, and the context strings
+     `databases`/`data_access` equal the pre-change values.
   4. `select_from_answers` (`:130-158`) matches on exact question text; item prompts embed
      the store name, so extend it to accept a `callable | prefix` matcher and answer per
      item. `_non_default_selector` (`:161-185`) needs no change: it already handles
@@ -792,21 +820,19 @@ Verdict:
    match 5.2.
 5. PRO-79: 7.4.
 
-## 9. Open questions for the orchestrator
+## 9. Decisions log
 
-1. **Categories.** The ticket names five (relational, document, cache, search, warehouse).
-   Cassandra, DynamoDB and Firestore do not fit "document" cleanly, and Beanie/Motor/PyMongo
-   are MongoDB-only. This design keeps five categories and adds per-store overrides. The
-   alternative is a sixth category (`wide_column`/`key_value`) and no overrides. Pick one
-   before PRO-78.
-2. **`access_layers` plural.** Chosen over the ticket's `access_layer` example because the
-   source questions are multi-select and migration must not drop values. Confirm.
-3. **Monorepo prompt-behaviour change.** Routing the monorepo through the shared runner
-   makes defaults, preselection and the exclusive `None` option work in monorepo init for the
-   first time (2.3). Output for existing configs is unchanged. Confirm that is acceptable
-   inside PRO-75 rather than a separate ticket.
-4. **Per-store rendering.** 6.2 keeps rendered output byte-identical. Showing
-   `PostgreSQL (SQLAlchemy)` in the core conventions changes the golden corpus and the
-   tracked tree; do you want that inside PRO-79 or as a follow-up?
-5. **Orphan `data_access`.** 5.4 step 5 keeps a legacy `data_access` key when there are no
-   stores. Alternative: drop it. It is only reachable through SQL today.
+Open questions from the first draft, resolved by the coordinator:
+
+1. **Categories:** seven, as PRO-78's scope lists: relational, document, wide_column,
+   key_value, cache, search, warehouse. Cassandra -> wide_column, DynamoDB -> key_value,
+   Firestore and MongoDB -> document; unknown -> `other`. `STORE_ACCESS_OVERRIDES` is kept
+   only for a store whose category default is wrong (Python: Firestore). (5.1, 5.2, D5, 7.3)
+2. **`access_layers`** (plural list) approved.
+3. **Monorepo behaviour change** inside PRO-75 approved; the PRO-75 PR must call it out
+   explicitly (7.1).
+4. **Per-store rendering** is part of PRO-79, which regenerates the tree and goldens
+   (6.2, 7.4).
+5. **Orphan `data_access`:** keep the legacy key when no store exists (5.4 step 5).
+6. Also approved: a SQL project with no store is no longer asked an access layer; an unknown
+   store maps to category `other`.
