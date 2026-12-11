@@ -31,7 +31,9 @@ The check runs when content is loaded (`SkillLoader`, `WorkflowLoader`, and
 Unknown fields are never silently discarded. They are either accepted under
 the rules above or rejected. The one exception is **authoring metadata**
 (`category`, `tags`, `version`, `type`, `variant`, `agent`, `languages`,
-`related_workflows`, `when_to_use`, `minimal`): documented, accepted, and not
+`related_workflows`, `when_to_use`, `minimal`, and the cross-reference keys
+`subagents`, `skills`, `workflows`, `tools`, `mode`, `permissions` that
+bundled skills and workflows already carry): documented, accepted, and not
 part of the IR. Adding a name to that list is itself a policy change.
 
 A builder or tool that does not understand a carried-through field must ignore

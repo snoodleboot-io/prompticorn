@@ -27,12 +27,18 @@ class IRCompatibility:
             "category",
             "languages",
             "minimal",
+            "mode",
+            "permissions",
             "related_workflows",
+            "skills",
+            "subagents",
             "tags",
+            "tools",
             "type",
             "variant",
             "version",
             "when_to_use",
+            "workflows",
         }
     )
 
