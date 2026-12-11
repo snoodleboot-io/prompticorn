@@ -10,9 +10,12 @@ from prompticorn.builders.base import Builder, BuildOptions
 from prompticorn.builders.builder import Builder as LegacyBuilder
 from prompticorn.builders.errors import BuilderValidationError
 from prompticorn.builders.single_file_preamble import (
+    append_section,
     core_sections,
     language_sections,
     render_section,
+    shared_workflows_section,
+    workflow_references,
     write_preamble,
 )
 from prompticorn.ir.loaders import CoreFilesLoader
@@ -123,7 +126,8 @@ class ClineBuilder(Builder):
 
         # 5. Workflows section (if requested)
         if options.include_workflows and agent.workflows:
-            sections.append(self._format_workflows_section(agent.workflows, options.variant))
+            # Names only: the text is in the shared section (PRO-192).
+            sections.append(self._format_workflows_section(agent.workflows))
             sections.append("")
 
         # 6. Subagents section (if requested)
@@ -158,6 +162,27 @@ class ClineBuilder(Builder):
             for _, heading, body in language_sections(self.core_loader, config)
         ]
         return write_preamble(output_dir, ".clinerules", "\n\n".join(blocks))
+
+    def write_shared_workflows(
+        self, output_dir: Path, workflow_names: list[str], variant: str
+    ) -> list[str]:
+        """Append every workflow's text to ``.clinerules``, once.
+
+        Runs after ``write_rules_files`` and before any agent block, so each
+        workflow appears once in the file and the agent blocks list them by
+        name (PRO-192).
+
+        Args:
+            output_dir: Root output directory.
+            workflow_names: Distinct workflow names used by the built agents.
+            variant: Variant to load (minimal/verbose).
+
+        Returns:
+            ``[".clinerules"]`` when a section was written, else ``[]``.
+        """
+        return append_section(
+            output_dir, ".clinerules", shared_workflows_section(workflow_names, variant)
+        )
 
     def validate(self, agent: Agent) -> list[str]:
         """Validate an Agent IR model for Cline.
@@ -268,39 +293,19 @@ class ClineBuilder(Builder):
 
         return "\n".join(lines)
 
-    def _format_workflows_section(self, workflow_names: list[str], variant: str = "minimal") -> str:
-        """Format workflows section with step-by-step instructions.
+    def _format_workflows_section(self, workflow_names: list[str]) -> str:
+        """Format the agent's workflows as a list of names.
+
+        The workflow text is written once, in the shared section ahead of the
+        agent blocks, by ``write_shared_workflows`` (PRO-192).
 
         Args:
             workflow_names: List of workflow names from agent
-            variant: Variant to load (minimal/verbose)
 
         Returns:
-            Formatted markdown section with full workflow content
+            Formatted markdown section referencing each workflow by name
         """
-        from prompticorn.builders.workflow_loader import WorkflowLoader
-
-        lines = ["## Workflows", ""]
-
-        # Load and embed each workflow with full content
-        for workflow in workflow_names:
-            workflow_content = WorkflowLoader.load_workflow(workflow, variant)
-
-            if workflow_content:
-                # Format workflow content (strip frontmatter)
-                formatted_content = WorkflowLoader.format_workflow_content(
-                    workflow_content, include_frontmatter=False
-                )
-
-                lines.append(f"### {workflow}")
-                lines.append("")
-                lines.append(formatted_content)
-                lines.append("")
-            else:
-                # Fallback to just name if content not found
-                lines.append(f"- {workflow}")
-
-        return "\n".join(lines)
+        return workflow_references(workflow_names)
 
     def _format_subagents_section(self, subagent_names: list[str]) -> str:
         """Format subagents section with delegation instructions.

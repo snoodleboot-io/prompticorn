@@ -54,6 +54,9 @@ class ToolLayout:
     writes_workflows: bool = False
     #: Whether this tool writes core rules/convention files before agents.
     writes_rules: bool = False
+    #: Whether the builder writes each workflow's text once into a single
+    #: output file, ahead of agent blocks that list workflows by name (PRO-192).
+    shares_workflows: bool = False
     #: Whether the root doc is CLAUDE.md (True) or AGENTS.md (False).
     emits_claude_md: bool = False
     #: Whether to emit the root AGENTS.md at all. False for tools that carry
@@ -117,6 +120,8 @@ class ClineLayout(ToolLayout):
     # The builder's write_rules_files starts the file with the core
     # conventions once; agent blocks are appended after it (PRO-172).
     writes_rules = True
+    # write_shared_workflows then adds each workflow's text once (PRO-192).
+    shares_workflows = True
 
     def write_agent(
         self, output: Path, agent_name: str, content: str | dict[str, Any]
@@ -134,6 +139,8 @@ class CursorLayout(ToolLayout):
     # The builder's write_rules_files starts the file with the core
     # conventions once; agent blocks are appended after it (PRO-172).
     writes_rules = True
+    # write_shared_workflows then adds each workflow's text once (PRO-192).
+    shares_workflows = True
 
     def write_agent(
         self, output: Path, agent_name: str, content: str | dict[str, Any]
@@ -151,6 +158,8 @@ class CopilotLayout(ToolLayout):
     # The builder's write_rules_files starts the file with the core
     # conventions once; agent blocks are appended after it (PRO-172).
     writes_rules = True
+    # write_shared_workflows then adds each workflow's text once (PRO-192).
+    shares_workflows = True
 
     def write_agent(
         self, output: Path, agent_name: str, content: str | dict[str, Any]

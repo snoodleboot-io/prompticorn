@@ -12,15 +12,25 @@ before any agent is appended).
 The same module fixes the monorepo case: language conventions are emitted for
 every distinct configured language, each templated against its own spec,
 rather than for ``spec[0]`` only.
+
+Workflows had the same problem one level down: every agent block inlined the
+full text of each workflow it uses, so ``feature`` appeared once per agent (18
+copies) and a verbose build was still ~2.6 MB after the core was shared. The
+build now appends a shared workflows section once, right after the core, and
+each agent block lists its workflows by name (PRO-192).
 """
 
 from pathlib import Path
 
+from prompticorn.builders.workflow_loader import WorkflowLoader
 from prompticorn.ir.loaders import CoreFilesLoader
 from prompticorn.text_writer import write_text
 
 #: Core files in emission order.
 CORE_KEYS = ("system", "conventions", "session")
+
+#: Heading of the section that carries every workflow's text once (PRO-192).
+SHARED_WORKFLOWS_HEADING = "## Shared Workflows"
 
 
 def language_specs(config: dict | None) -> list[dict]:
@@ -103,4 +113,74 @@ def write_preamble(output_dir: Path, rel_path: str, preamble: str) -> list[str]:
         return []
     path.parent.mkdir(parents=True, exist_ok=True)
     write_text(path, preamble)
+    return [rel_path]
+
+
+def workflow_heading(name: str) -> str:
+    """The heading a workflow's text sits under in the shared section."""
+    return f"### Workflow: {name}"
+
+
+def shared_workflows_section(workflow_names: list[str], variant: str) -> str:
+    """Every named workflow's full text, once, under one shared heading (PRO-192).
+
+    Agent blocks reference these by name (:func:`workflow_references`) instead
+    of inlining them. A workflow no content layer carries is left out here; the
+    agent blocks still list it by name, as they always did.
+
+    Args:
+        workflow_names: Distinct workflow names, in emission order.
+        variant: Variant to load (minimal/verbose).
+
+    Returns:
+        The section's markdown, or ``""`` when no workflow has content.
+    """
+    blocks: list[str] = []
+    for name in workflow_names:
+        content = WorkflowLoader.load_workflow(name, variant)
+        if content:
+            body = WorkflowLoader.format_workflow_content(content, include_frontmatter=False)
+            blocks.append(render_section(workflow_heading(name), body))
+    if not blocks:
+        return ""
+    intro = (
+        "Agents below name the workflows they follow; each workflow's steps are defined once here."
+    )
+    return "\n\n".join([SHARED_WORKFLOWS_HEADING, intro, *blocks])
+
+
+def workflow_references(workflow_names: list[str]) -> str:
+    """An agent block's ``## Workflows`` section: names only (PRO-192).
+
+    The workflow text lives once in the shared section ahead of the agent
+    blocks, so each agent block only points at it.
+    """
+    lines = [
+        "## Workflows",
+        "",
+        "Follow these workflows, defined under Shared Workflows earlier in this file:",
+        "",
+    ]
+    lines += [f"- `{name}`" for name in workflow_names]
+    return "\n".join(lines)
+
+
+def append_section(output_dir: Path, rel_path: str, section: str) -> list[str]:
+    """Append ``section`` to the single output file, creating it if needed.
+
+    Runs after :func:`write_preamble` and before any agent block is appended,
+    so the section lands between the core preamble and the agents (PRO-192).
+
+    Returns:
+        ``[rel_path]`` when something was written, else ``[]``.
+    """
+    if not section:
+        return []
+    path = output_dir / rel_path
+    if path.exists():
+        existing = path.read_text(encoding="utf-8")
+        write_text(path, f"{existing}\n\n{section}")
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_text(path, section)
     return [rel_path]
