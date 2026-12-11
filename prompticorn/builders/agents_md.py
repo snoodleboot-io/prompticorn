@@ -35,7 +35,7 @@ def generate_agents_md(
         primary_language: Primary project language, used for the source-tree
             layout in the core conventions.
         primary_spec: Primary folder/language spec, used to derive per-folder
-            conventions (databases, data_access, error_handling, layout_style).
+            conventions (data_stores, error_handling, layout_style).
         language_specs: All selected language/folder specs. Their per-language
             conventions are inlined after the core conventions so the user's
             toolchain choices (runtime, linter, formatter, test framework, …)

@@ -14,8 +14,8 @@ from prompticorn.coverage_presets import resolve_coverage_targets
 from prompticorn.language_areas import area_languages, language_areas
 from prompticorn.source_layouts import get_source_layout
 from prompticorn.spec_values import (
+    data_store_context,
     effective_linters,
-    legacy_data_system_context,
     register_spec_filters,
 )
 from prompticorn.text_utils import strip_source_header_comments
@@ -108,7 +108,7 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     context["abstract_class_style"] = spec.get("abstract_class_style") or "interface"
     # Expose the full spec as ``config`` for templates using ``config.<field>``.
     context["config"] = {
-        **legacy_data_system_context(spec),
+        **data_store_context(spec),
         **spec,
         "abstract_class_style": context["abstract_class_style"],
     }
@@ -123,7 +123,7 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     # language convention (e.g. conventions-sql.md) references these directly, so
     # they must be present here too — the Kilo/CoreFilesLoader path already
     # injects them, and this keeps the Claude/AGENTS.md path consistent (PRO-70).
-    context.update(legacy_data_system_context(spec))
+    context.update(data_store_context(spec))
     # Parity with the CoreFilesLoader context (kilo/cline/cursor/copilot) so a
     # convention referencing any of these renders consistently rather than
     # StrictUndefined-crashing on one path and rendering on the other (PRO-87).
@@ -175,8 +175,8 @@ def generate_core_sections(
             source-tree layout for that language.
         primary_spec: Primary folder/language spec. The database/orm,
             error_handling and layout_style template vars are derived from this
-            spec's per-folder values (databases / data_access lists are
-            comma-joined into the scalar template vars).
+            spec's per-folder values (``data_stores`` renders per store; the
+            ``databases`` / ``data_access`` strings remain as the flat fallback).
         specs: Every configured folder/language spec. The Repository Structure
             section lists these (folder, type/subtype, language convention) so
             a monorepo shows its real folders (PRO-180). Defaults to
@@ -191,7 +191,7 @@ def generate_core_sections(
     primary_spec = primary_spec or {}
 
     # Data-system and layout/error-handling settings are per-folder spec values.
-    data_system = legacy_data_system_context(primary_spec)
+    data_system = data_store_context(primary_spec)
     areas = language_areas(specs if specs is not None else primary_spec)
 
     context = {
@@ -199,8 +199,7 @@ def generate_core_sections(
         "source_layout": get_source_layout(
             primary_language, primary_spec.get("layout_style", "flat")
         ),
-        "databases": data_system["databases"],
-        "data_access": data_system["data_access"],
+        **data_system,
         "error_handling": primary_spec.get("error_handling", ""),
         "language_areas": areas,
         "languages": area_languages(areas),
@@ -240,8 +239,8 @@ def generate_core_convention(
             source-tree layout for that language.
         primary_spec: Primary folder/language spec. The database/orm,
             error_handling and layout_style template vars are derived from this
-            spec's per-folder values (databases / data_access lists are
-            comma-joined into the scalar template vars).
+            spec's per-folder values (``data_stores`` renders per store; the
+            ``databases`` / ``data_access`` strings remain as the flat fallback).
         specs: See :func:`generate_core_sections`.
 
     Returns:

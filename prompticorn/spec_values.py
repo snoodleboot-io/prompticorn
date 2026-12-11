@@ -98,37 +98,55 @@ def register_spec_filters(environment: Any) -> None:
     environment.filters["join_values"] = join_values
 
 
-def legacy_data_system_context(spec: dict[str, Any]) -> dict[str, str]:
-    """Comma-joined ``databases`` / ``data_access`` strings for convention templates.
+def data_store_context(spec: dict[str, Any]) -> dict[str, Any]:
+    """Template variables for a spec's data stores (PRO-79, design 6.1).
 
-    Templates still read these two scalars. A spec carries ``data_stores``
-    (PRO-78) or, if it never went through ``load_config``, the legacy lists; both
-    give the same strings, so generated output is unchanged. Per-store rendering
-    replaces this in PRO-79.
+    ``data_stores`` is the normalised structured list that templates loop over for
+    per-store rendering. ``databases`` / ``data_access`` stay as comma-joined
+    strings for the flat fallback rows and any custom layer reading them.
+
+    A spec that only carries the legacy ``databases`` / ``data_access`` keys (it
+    never went through ``load_config``) yields ``data_stores == []`` and the flat
+    strings exactly as before, so templates fall back to the flat rows.
 
     Args:
         spec: A language/folder spec.
 
     Returns:
-        ``{"databases": ..., "data_access": ...}``: store names in order, and the
-        unique access layers in first-seen order plus any orphan legacy
-        ``data_access``.
+        ``data_stores``: ``[{store, category, access_layers}]`` in order, with a
+        missing category re-derived and missing layers as ``[]``.
+        ``databases``: store names, in order. ``data_access``: unique layers in
+        first-seen order plus any orphan legacy ``data_access``.
     """
-    stores = spec.get("data_stores")
-    if not isinstance(stores, list):
+    raw = spec.get("data_stores")
+    if not isinstance(raw, list):
         return {
+            "data_stores": [],
             "databases": ", ".join(as_list(spec.get("databases"))),
             "data_access": ", ".join(as_list(spec.get("data_access"))),
         }
-    names: list[str] = []
-    layers: list[str] = []
-    for item in stores:
+    # Imported lazily: the questions package imports this module.
+    from prompticorn.questions.data.data_stores import category_of
+
+    stores: list[dict[str, Any]] = []
+    for item in raw:
         if not isinstance(item, dict):
             continue
-        names.extend(as_list(item.get("store")))
-        layers.extend(as_list(item.get("access_layers")))
+        names = as_list(item.get("store"))
+        if not names:
+            continue
+        category = item.get("category") or category_of(names[0])
+        stores.append(
+            {
+                "store": names[0],
+                "category": str(category),
+                "access_layers": as_list(item.get("access_layers")),
+            }
+        )
+    layers = [layer for store in stores for layer in store["access_layers"]]
     layers.extend(as_list(spec.get("data_access")))
     return {
-        "databases": ", ".join(names),
+        "data_stores": stores,
+        "databases": ", ".join(store["store"] for store in stores),
         "data_access": ", ".join(dict.fromkeys(layers)),
     }

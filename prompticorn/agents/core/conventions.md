@@ -118,12 +118,14 @@ Testing conventions are language-specific. See your language's conventions file 
 
 {# Asked per backend folder, and once in single-language init for the languages
    with a data-access question (PRO-177). Languages without one cannot set it, and
-   a project may use no database, so the section renders only what is set. -#}
-{% if databases or data_access %}## Database
+   a project may use no database, so the section renders only what is set. Per-store
+   access layers render from ``data_stores`` (PRO-79); the flat rows are the
+   fallback for a spec that only carries databases / data_access. -#}
+{% if data_stores or databases or data_access %}## Database
 
-{% if databases %}Database:            {{ databases }}
+{% if data_stores %}Database:            {% for store in data_stores %}{{ store.store }}{% if store.access_layers %} ({{ store.access_layers | join(", ") }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{{ "\n" }}{% else %}{% if databases %}Database:            {{ databases }}
 {% endif %}{% if data_access %}Data access:         {{ data_access }}
-{% endif +%}
+{% endif %}{% endif +%}
 {% endif %}## Git & PR Conventions
 
 Branch naming:       feat|fix|chore|docs / ticket-id - short-description

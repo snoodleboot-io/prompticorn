@@ -327,9 +327,11 @@ idempotent migrations run in order:
    touched.
 
 Both mutate the config in memory; the file is rewritten on the next save.
-Templates still read the comma-joined `databases` / `data_access` strings, which
-the render context derives from `data_stores` (`legacy_data_system_context` in
-`spec_values.py`) until PRO-79 renders per store.
+The core and SQL conventions render `data_stores` per store (`PostgreSQL
+(SQLAlchemy, Raw SQL), Redis`) from the render context built by
+`data_store_context` in `spec_values.py`. That context also keeps the
+comma-joined `databases` / `data_access` strings; a spec that only carries those
+legacy keys renders the flat rows.
 
 ## See Also
 

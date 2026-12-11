@@ -46,9 +46,6 @@ CONSUMED_ELSEWHERE: dict[str, str] = {
     # ``coverage_targets`` (a bare ``coverage`` would collide with the macro
     # module alias the templates import).
     "coverage": "rendered as coverage_targets by the convention context",
-    # The context derives the comma-joined ``databases`` / ``data_access`` the
-    # templates read from data_stores (PRO-78); PRO-79 renders it per store.
-    "data_stores": "rendered as databases / data_access by the convention context",
 }
 
 # Template variables the render context derives from a differently named spec
@@ -56,7 +53,7 @@ CONSUMED_ELSEWHERE: dict[str, str] = {
 DERIVED_FROM: dict[str, str] = {
     "coverage_targets": "coverage",  # resolve_coverage_targets(spec.coverage)
     "linters": "linter",  # effective_linters() follows the linter answer
-    "databases": "data_stores",  # legacy_data_system_context() joins the store names
+    "databases": "data_stores",  # data_store_context() joins the store names
     "data_access": "data_stores",  # ... and the stores' access layers
 }
 
