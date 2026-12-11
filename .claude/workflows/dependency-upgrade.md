@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/migration layer=builtin version=0.0.0-dev.0 digest=ccbc7ad1531b119551556d2abd40709f5439e8b0dfb52654cc67076eb2eedb97 -->
+<!-- prompticorn: unit=agent/migration layer=builtin version=0.0.0-dev.0 digest=c2f464f0fd9aad26ec3e0a4fa3d3d2ad7b407b7f5f62988d6245204eff91a0f8 -->
 ## Steps
 
 ### Step 1: Assess current state and dependency impact analysis
@@ -195,7 +195,7 @@ Run all tests to catch compatibility issues. Measure coverage to ensure tests ar
 
 ```bash
 # Python
-pytest --cov=prompticorn --cov-report=html
+pytest --cov=<package> --cov-report=html
 
 # TypeScript
 npm test -- --coverage

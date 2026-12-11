@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=462a9e3e192f92f1a468018cde880dc229e30487ce88f57ba1438cfaf1b14d46 -->
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=5e66f5da83e58e0d0eb3171251d0d4f6aaccde4af85cd2c010a53f605a1ff1b6 -->
 # Performance Monitoring Workflow
 name: "performance-monitoring-maintenance"
 
@@ -11,86 +11,82 @@ name: "performance-monitoring-maintenance"
 
 ## Quick Reference
 
-### Weekly Performance Check (30 min)
+Every step below is phrased in terms of the project's own tooling: its **test
+runner**, **build tool**, **benchmark harness** and a **complexity analyser**.
+Run them from the repository root:
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
-
-# 1. Test suite performance
-time pytest --cov -q
-
-# 2. Code complexity
-radon cc prompticorn/ -a > complexity-report.txt
-
-# 3. Line count and maintainability
-radon mi prompticorn/ > maintainability-report.txt
-
-# 4. Dependency size
-pip show -v prompticorn | grep -i size
 ```
+
+| Ecosystem | Time the suite | Slowest tests | Run tests in parallel | Benchmarks |
+|-----------|----------------|---------------|-----------------------|------------|
+| Python | `time pytest -q` | `pytest --durations=10` | `pytest -n auto` (pytest-xdist) | `pytest-benchmark` |
+| JavaScript/TypeScript | `time npm test` | Jest/Vitest per-test timings (`--verbose`) | on by default (`--maxWorkers`) | `vitest bench`, `tinybench` |
+| Go | `time go test ./...` | `go test -json ./...` (per-test `Elapsed`) | `t.Parallel()`, `-p N` | `go test -bench=. -benchmem` |
+| Rust | `time cargo test` | `cargo nextest run` (flags slow tests) | on by default | `cargo bench` (criterion) |
+| Java (Maven) | `time mvn test` | Surefire reports (per-test time) | Surefire `parallel` / `forkCount` | JMH |
+| .NET | `time dotnet test` | `dotnet test --logger "console;verbosity=detailed"` | xUnit/NUnit parallelization | BenchmarkDotNet |
+
+| Ecosystem | Complexity | Maintainability |
+|-----------|------------|-----------------|
+| Any | `lizard <src>` (cyclomatic complexity and function length) | SonarQube / Code Climate rating |
+| Python | `radon cc <src> -a` | `radon mi <src>` |
+| JavaScript/TypeScript | ESLint `complexity` rule | `eslint-plugin-sonarjs` |
+| Go | `gocyclo -avg .` | `gocognit .` |
+| Java | PMD `CyclomaticComplexity` | PMD / SonarQube |
+
+### Weekly Performance Check (30 min)
+1. Time the full test suite and list the slowest tests.
+2. Measure average and maximum complexity for the source tree.
+3. Check maintainability for the modules that changed most.
+4. Record the size of the build artifact or bundle (`du -sh` on the build
+   output, or the bundler's size report).
 
 ---
 
 ## Metrics to Monitor
 
 ### Test Suite Performance
-**Target:** < 25 seconds for full suite
+**Target:** a team-agreed budget for the full suite (record the baseline first)
 
-```bash
-time pytest --cov -q
-```
+Time the full suite with the test runner.
 
 **What to do if slow:**
-- If > 30 sec: Investigate slow tests
-- Use `pytest --durations=10` to see slowest tests
-- Consider parallelizing with `pytest -n auto`
+- If well over budget: Investigate slow tests
+- List the slowest tests with the test runner's timing report
+- Run tests in parallel if the runner supports it
 - Move slow integration tests to separate CI job
 
 ### Code Complexity
 **Target:** Average cyclomatic complexity < 5
 
-```bash
-radon cc prompticorn/ -a
-```
+Measure with `lizard <src>` or the ecosystem's analyser.
 
 **Interpretation:**
-- A-B (1-5): Simple, clear
-- C (6-10): Moderate, watch this
-- D (11-20): High complexity, consider refactoring
-- E (21+): Very high, refactor required
+- 1-5: Simple, clear
+- 6-10: Moderate, watch this
+- 11-20: High complexity, consider refactoring
+- 21+: Very high, refactor required
 
 **Action:**
 - If avg complexity > 5: Schedule refactoring
-- Focus on functions with complexity D or E
+- Focus on functions above 10
 - Extract helper functions
 
 ### Maintainability Index
-**Target:** > 80 (Excellent)
-
-```bash
-radon mi prompticorn/
-```
-
-**Scale:**
-- 100-20: Excellent
-- 20-10: Good
-- 10-0: Poor
+**Target:** the tool's top band (for example radon rank `A`, SonarQube `A`)
 
 **Action:**
-- If < 20: Not urgent but monitor
-- If < 10: Schedule improvement work
+- If a module drops a band: Not urgent but monitor
+- If a module reaches the bottom band: Schedule improvement work
 - Focus on files with lowest scores
 
 ### Code Size Metrics
 **Monitor these quarterly:**
-- Total lines of code
+- Total lines of code (`cloc <src>` or `tokei`)
 - Number of functions/classes
-- Average function length (target: < 30 lines)
-
-```bash
-wc -l prompticorn/**/*.py
-cloc prompticorn/
-```
+- Average function length (target: < 30 lines; `lizard` reports it)
 
 ---
 
@@ -116,6 +112,7 @@ cloc prompticorn/
 ## Build/Deploy
 - CI duration: X min
 - Deploy duration: X min
+- Artifact / bundle size: X
 - Failures: X
 - Status: ✅ / ⚠️
 
@@ -132,7 +129,7 @@ cloc prompticorn/
 ## Decision Tree
 
 **Test suite slower than last week?**
-- YES: Run with --durations=10, identify slow tests
+- YES: List the slowest tests, identify what changed
 - NO: Continue to next metric
 
 **Code complexity increasing?**
@@ -151,11 +148,11 @@ cloc prompticorn/
 
 ## Optimization Opportunities
 
-### If Test Suite > 30 seconds
-1. Identify slowest tests: `pytest --durations=10`
-2. Check if they use real I/O or mocks
-3. Parallelize: `pip install pytest-xdist` then `pytest -n auto`
-4. Use fixtures for setup/teardown
+### If the Test Suite Is Over Budget
+1. Identify the slowest tests with the runner's timing report
+2. Check if they use real I/O or test doubles
+3. Run tests in parallel (see the Quick Reference table)
+4. Share expensive setup through fixtures / setup hooks
 5. Consider splitting into unit/integration/slow
 
 ### If Complexity Rising
@@ -170,7 +167,7 @@ cloc prompticorn/
 2. Remove commented-out code
 3. Reduce function length (target < 30 lines)
 4. Extract duplicated code
-5. Add docstrings to unclear functions
+5. Document unclear functions
 
 ---
 
@@ -182,6 +179,7 @@ Track over time:
 - Coverage trend
 - Lines of code growth
 - Dependency count
+- Artifact / bundle size
 
 **Maintenance log entry:**
 ```
@@ -196,26 +194,15 @@ PERFORMANCE - WEEK OF YYYY-MM-DD
 
 ## Tools Setup
 
-### radon (complexity analysis)
-```bash
-pip install radon
+Install the analysers as development dependencies with the project's package
+manager, or run them from CI, so every contributor gets the same versions:
 
-# Cyclomatic complexity
-radon cc prompticorn/ -a
-
-# Maintainability Index
-radon mi prompticorn/
-
-# Raw metrics
-radon raw prompticorn/
-```
-
-### pytest plugins (for performance)
-```bash
-pip install pytest-durations  # Built-in, use --durations=N
-pip install pytest-xdist      # Parallel execution: -n auto
-pip install pytest-benchmark  # For performance tests
-```
+- **Complexity:** `lizard` works across most languages; use the ecosystem's
+  analyser where the team already has one (see the table above).
+- **Test timing and parallelism:** usually built into the test runner or a
+  plugin for it (see the table above).
+- **Benchmarks:** the ecosystem's benchmark harness, run on a quiet machine and
+  compared against a stored baseline.
 
 ---
 

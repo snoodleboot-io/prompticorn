@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=624b5644a162f818fb85a2df662f57e7f4dd5d6450a9bb6a0bc0f270eb4834b4 -->
+<!-- prompticorn: unit=agent/devops layer=builtin version=0.0.0-dev.0 digest=12cc0fb1bf0b03719d449ddcf24bf915354a7cd8906292fe0fa6158409ba11c0 -->
 # Release Cycle Workflow
 name: "release-cycle-maintenance"
 
@@ -11,6 +11,27 @@ name: "release-cycle-maintenance"
 
 ## Quick Reference
 
+Every step below is phrased in terms of the project's own tooling: its **test
+runner**, **linter** and **type checker**, its **version file** (wherever the
+release version is declared), and the **package registry** it publishes to, if
+any. Run them from the repository root:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+```
+
+| Ecosystem | Version lives in | Bump | Build + publish | Verify published |
+|-----------|------------------|------|-----------------|------------------|
+| Python | `pyproject.toml` (`[project] version`) or `__version__` | `uv version --bump minor` / `poetry version minor` / `hatch version minor` | `uv build && uv publish` / `python -m build && twine upload dist/*` | `pip install <name>==X.Y.Z` |
+| Node (npm) | `package.json` | `npm version minor --no-git-tag-version` | `npm publish` | `npm view <name>@X.Y.Z` |
+| Go | the git tag (`vX.Y.Z`; `/vN` module path for v2+) | (tag only) | push the tag | `go list -m <module>@vX.Y.Z` |
+| Rust | `Cargo.toml` | `cargo set-version --bump minor` (cargo-edit) | `cargo publish` | `cargo search <name>` |
+| Java (Maven) | `pom.xml` `<version>` | `mvn versions:set -DnewVersion=X.Y.Z` | `mvn deploy` | resolve `X.Y.Z` from the repository |
+| .NET | `*.csproj` `<Version>` | edit the property | `dotnet pack && dotnet nuget push` | `dotnet add package <name> --version X.Y.Z` |
+
+Applications that deploy rather than publish skip the registry columns and
+follow their deployment pipeline after tagging.
+
 ### Monthly Release Checklist (3 hours)
 
 **Week Before Release (Thursday)**
@@ -18,37 +39,17 @@ name: "release-cycle-maintenance"
 # Prepare release branch
 git checkout main
 git pull origin main
-git checkout -b release/v[MAJOR].[MINOR].[PATCH]
+git checkout -b release/vX.Y.Z
 ```
 
 **Release Day (Friday)**
-```bash
-# 1. Verify all tests pass
-pytest --cov -q
-
-# 2. Update version
-# File: prompticorn/__init__.py
-# Change: __version__ = "x.y.z"
-
-# 3. Update changelog
-# File: CHANGELOG.md
-# Add new version section with commits
-
-# 4. Create release tag
-git tag -a v[VERSION] -m "Release v[VERSION]"
-
-# 5. Push and create PR
-git push origin release/v[VERSION]
-# Create PR for review
-
-# 6. After approval, merge to main
-git checkout main && git pull
-git merge --no-ff release/v[VERSION]
-git push origin main
-
-# 7. Create release on GitHub
-gh release create v[VERSION] --generate-notes
-```
+1. Verify all tests pass with the full test suite (with coverage if measured).
+2. Update the version in the project's version file.
+3. Update `CHANGELOG.md` with a new version section.
+4. Create the release tag: `git tag -a vX.Y.Z -m "Release vX.Y.Z"`
+5. Push the branch and create a PR for review.
+6. After approval, merge to main and push the tag.
+7. Create the release on the code host and publish the package.
 
 ---
 
@@ -75,20 +76,13 @@ git log v[LAST-VERSION]..HEAD --oneline
 - PATCH (0.0.x): Bug fixes only
 
 ### 2. Testing (2 hours)
-```bash
-# Full test suite
-pytest --cov -q
-
-# Integration tests
-pytest tests/integration/ -q
-
-# Performance check
-time pytest --cov -q
-```
+- Run the full test suite with coverage
+- Run the integration suite (wherever the project keeps it)
+- Time the suite and compare with the last release
 
 **Must pass:**
 - All tests: 100% pass
-- Coverage: >= 64% (maintain or improve)
+- Coverage: at or above the project's threshold (maintain or improve)
 - No new warnings
 
 ### 3. Documentation (1 hour)
@@ -101,11 +95,10 @@ time pytest --cov -q
 ```bash
 # What's new since last release?
 git log v[LAST-VERSION]..HEAD --stat
-
-# Quality check
-ruff check .
-pyright .
 ```
+
+Then run the project's linter and type checker (or compiler with warnings as
+errors) over the whole tree.
 
 ---
 
@@ -115,19 +108,17 @@ pyright .
 ```bash
 git checkout main
 git pull origin main
-git checkout -b release/v[MAJOR].[MINOR].[PATCH]
+git checkout -b release/vX.Y.Z
 ```
 
 ### 2. Update Version (10 min)
-**File:** `prompticorn/__init__.py`
-```python
-__version__ = "2.2.0"  # Update this
-```
+Bump the version with the ecosystem's command (see the Quick Reference table) or
+edit the version file directly.
 
 **Commit:**
 ```bash
-git add prompticorn/__init__.py
-git commit -m "chore(release): Bump version to 2.2.0"
+git add <version file>
+git commit -m "chore(release): bump version to X.Y.Z"
 ```
 
 ### 3. Update CHANGELOG (20 min)
@@ -135,7 +126,7 @@ git commit -m "chore(release): Bump version to 2.2.0"
 
 Format:
 ```markdown
-## [2.2.0] - 2026-04-12
+## [X.Y.Z] - YYYY-MM-DD
 
 ### Added
 - New feature X
@@ -159,27 +150,27 @@ Format:
 **Commit:**
 ```bash
 git add CHANGELOG.md
-git commit -m "docs(changelog): Update for v2.2.0 release"
+git commit -m "docs(changelog): update for vX.Y.Z release"
 ```
 
 ### 4. Tag Release (5 min)
 ```bash
-git tag -a v2.2.0 -m "Release v2.2.0
+git tag -a vX.Y.Z -m "Release vX.Y.Z
 
 See CHANGELOG.md for details."
 
 # Verify tag
-git tag -l v2.2.0 -n
+git tag -l vX.Y.Z -n
 ```
 
 ### 5. Create PR (5 min)
 ```bash
-git push origin release/v2.2.0
+git push origin release/vX.Y.Z
 
-# Create PR: release/v2.2.0 → main
-gh pr create --title "Release v2.2.0" \
+# Create PR: release/vX.Y.Z → main
+gh pr create --title "Release vX.Y.Z" \
   --body "$(cat <<EOF
-## Release v2.2.0
+## Release vX.Y.Z
 
 See CHANGELOG.md for complete details.
 
@@ -207,24 +198,29 @@ EOF
 ```bash
 git checkout main
 git pull origin main
-git merge --no-ff release/v2.2.0
+git merge --no-ff release/vX.Y.Z
 git push origin main
+git push origin vX.Y.Z
 
 # Delete release branch
-git branch -d release/v2.2.0
-git push origin --delete release/v2.2.0
+git branch -d release/vX.Y.Z
+git push origin --delete release/vX.Y.Z
 ```
 
-### 8. Create GitHub Release (5 min)
+### 8. Create the Release and Publish (5 min)
 ```bash
 # Create release with auto-generated notes
-gh release create v2.2.0 --generate-notes
+gh release create vX.Y.Z --generate-notes
 
 # Or with custom notes
-gh release create v2.2.0 \
-  --title "Version 2.2.0" \
+gh release create vX.Y.Z \
+  --title "Version X.Y.Z" \
   --notes "See CHANGELOG.md for details"
 ```
+
+If the project ships to a package registry, build and publish with the
+ecosystem's command (see the Quick Reference table), ideally from a CI job
+triggered by the tag rather than a laptop.
 
 ---
 
@@ -233,40 +229,44 @@ gh release create v2.2.0 \
 ### Verify Release
 ```bash
 # Confirm tag exists
-git tag -l | grep v2.2.0
+git tag -l | grep vX.Y.Z
 
 # Confirm it's published
-gh release view v2.2.0
-
-# Test installation (optional)
-pip install prompticorn==2.2.0
+gh release view vX.Y.Z
 ```
 
-### Create Next Development Cycle
+If the project publishes a package, confirm the new version resolves from the
+registry (see "Verify published" in the Quick Reference table), ideally by
+installing it into a clean environment.
+
+### Start the Next Development Cycle
+Ecosystems that mark unreleased work in the version (Python `X.Y.Z.dev0`, Maven
+`X.Y.Z-SNAPSHOT`) bump to the next development version now:
+
 ```bash
-# Create dev branch for next cycle
 git checkout main
 git pull origin main
-git checkout -b feat/next-cycle
+git checkout -b chore/start-next-cycle
 
-# Update version to next development version
-# In __init__.py: __version__ = "2.3.0-dev"
-
-git add prompticorn/__init__.py
-git commit -m "chore(dev): Start development cycle for v2.3.0"
-git push origin feat/next-cycle
+# Update the version file to the next development version
+git add <version file>
+git commit -m "chore(dev): start development cycle for the next version"
+git push origin chore/start-next-cycle
 ```
+
+Ecosystems that only set the version at release time (npm, Go, Cargo) skip this
+step.
 
 ---
 
 ## Release Notes Template
 
-**File:** `RELEASE_NOTES_v2.2.0.md`
+**File:** `RELEASE_NOTES_vX.Y.Z.md`
 
 ```markdown
-# Release Notes v2.2.0
+# Release Notes vX.Y.Z
 
-**Release Date:** April 12, 2026
+**Release Date:** YYYY-MM-DD
 
 ## Summary
 [1-2 sentence description of this release]
@@ -287,12 +287,9 @@ git push origin feat/next-cycle
 
 ## Upgrade Guide
 
-### From v2.1.x to v2.2.0
+### From the previous minor version
 
-No breaking changes. Standard upgrade:
-```bash
-pip install --upgrade prompticorn
-```
+No breaking changes. Upgrade with your package manager as usual.
 
 [If breaking changes, detailed upgrade guide here]
 
@@ -304,12 +301,12 @@ pip install --upgrade prompticorn
 [Any deprecated features]
 
 ## Contributors
-- @contributor1
-- @contributor2
+- [contributor 1]
+- [contributor 2]
 
 ## Links
 - [Full Changelog](CHANGELOG.md)
-- [Issues/PRs](https://github.com/org/prompticorn)
+- [Issues/PRs](<repository URL>)
 ```
 
 ---
@@ -355,15 +352,15 @@ pip install --upgrade prompticorn
 # Release v[X.Y.Z] Checklist
 
 - [ ] All tests passing
-- [ ] Coverage >= 64% (maintain or improve)
+- [ ] Coverage at or above the project threshold (maintain or improve)
 - [ ] CHANGELOG.md updated
-- [ ] Version number updated in __init__.py
+- [ ] Version number updated in the version file
 - [ ] Release notes created
 - [ ] No new deprecation warnings
 - [ ] Documentation reviewed
 - [ ] PR reviewed and approved
 - [ ] Merged to main
 - [ ] Tag created and pushed
-- [ ] GitHub release created
-- [ ] Published to PyPI (if applicable)
+- [ ] Code-host release created
+- [ ] Published to the package registry (if applicable)
 ```
