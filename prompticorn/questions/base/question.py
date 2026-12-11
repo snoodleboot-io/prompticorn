@@ -8,7 +8,7 @@ Classes:
     Question: Interface class for all questions.
 """
 
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping, Sequence
 from typing import Any
 
 from prompticorn.questions.base.presentation import Presentation
@@ -182,3 +182,49 @@ class Question:
             allow_multiple=self.allow_multiple,
             none_index=self.none_index,
         )
+
+    def build_presentation(
+        self,
+        options: Sequence[str],
+        *,
+        default: str | None = None,
+        default_values: Collection[str] | None = None,
+        none_option: str | None = None,
+        option_explanations: Mapping[str, str] | None = None,
+        question_text: str | None = None,
+        explanation: str | None = None,
+    ) -> Presentation:
+        """Build a presentation from options computed at run time.
+
+        The helper for ``present`` overrides (design D3, option providers).
+        Defaults and the exclusive option are given by value, never by index,
+        and resolved against ``options`` here, so they can never point outside
+        the computed options. A missing default falls back to index 0.
+
+        Args:
+            options: The computed options. Empty means the question is skipped.
+            default: Preselected option for single-select; falls back to the first.
+            default_values: Preselected options for multi-select; absent values
+                are dropped, and the first option is used if none remain.
+            none_option: The option exclusive with all others, if present.
+            option_explanations: Computed explanations (static ones when omitted).
+            question_text: Computed question text (static when omitted).
+            explanation: Computed explanation (static when omitted).
+
+        Returns:
+            A presentation whose indices are valid for ``options``.
+        """
+        computed = list(options)
+        wanted = set(default_values) if default_values is not None else set()
+        return Presentation(
+            question_text=self.question_text if question_text is None else question_text,
+            explanation=self.explanation if explanation is None else explanation,
+            options=computed,
+            option_explanations=dict(
+                self.option_explanations if option_explanations is None else option_explanations
+            ),
+            default_index=computed.index(default) if default in computed else 0,
+            default_indices={i for i, o in enumerate(computed) if o in wanted},
+            allow_multiple=self.allow_multiple,
+            none_index=computed.index(none_option) if none_option in computed else None,
+        ).normalized()
