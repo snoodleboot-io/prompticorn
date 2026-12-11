@@ -5,18 +5,18 @@ name: "performance-monitoring-maintenance"
 
 ### Weekly Performance Check (30 min)
 
-```bash
-cd "$(git rev-parse --show-toplevel)"
+Run from the repository root (`cd "$(git rev-parse --show-toplevel)"`) with the
+project's own test runner and build tool:
 
-# 1. Test suite performance
-time pytest --cov -q
+| Ecosystem | Time the suite | Slowest tests | Benchmarks |
+|-----------|----------------|---------------|------------|
+| Python | `time pytest -q` | `pytest --durations=10` | `pytest-benchmark` |
+| JavaScript/TypeScript | `time npm test` | Jest/Vitest per-test timings (`--verbose`) | `vitest bench` |
+| Go | `time go test ./...` | `go test -json ./...` (per-test `Elapsed`) | `go test -bench=. -benchmem` |
+| Rust | `time cargo test` | `cargo nextest run` (flags slow tests) | `cargo bench` |
+| Java (Maven) | `time mvn test` | Surefire reports | JMH |
 
-# 2. Code complexity
-radon cc prompticorn/ -a > complexity-report.txt
-
-# 3. Line count and maintainability
-radon mi prompticorn/ > maintainability-report.txt
-
-# 4. Dependency size
-pip show -v prompticorn | grep -i size
-```
+1. Time the full test suite and note the slowest tests.
+2. Measure complexity with `lizard <src>` (or the ecosystem's tool).
+3. Record the size of the build artifact or bundle.
+4. Compare each number with last week.

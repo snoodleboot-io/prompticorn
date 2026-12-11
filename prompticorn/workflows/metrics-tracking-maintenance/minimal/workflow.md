@@ -5,24 +5,21 @@ name: "metrics-tracking-maintenance"
 
 ### Weekly Metrics Collection (30 min)
 
-```bash
-cd "$(git rev-parse --show-toplevel)"
+Run from the repository root (`cd "$(git rev-parse --show-toplevel)"`) with the
+project's own test runner, coverage tool and package manager:
 
-# Collect all metrics
-echo "=== Metrics for Week of $(date +%Y-%m-%d) ===" >> metrics-log.csv
+| Ecosystem | Coverage (machine-readable) | List tests | Outdated dependencies |
+|-----------|-----------------------------|------------|-----------------------|
+| Python | `pytest --cov=<package> --cov-report=json` | `pytest --collect-only -q` | `pip list --outdated` |
+| JavaScript/TypeScript | `jest --coverage --coverageReporters=json-summary` | `jest --listTests` | `npm outdated` |
+| Go | `go test -coverprofile=coverage.out ./...` + `go tool cover -func=coverage.out` | `go test -list . ./...` | `go list -m -u all` |
+| Rust | `cargo llvm-cov --summary-only` | `cargo test -- --list` | `cargo outdated` |
+| Java (Maven) | `mvn test jacoco:report` | Surefire reports | `mvn versions:display-dependency-updates` |
 
-# 1. Test coverage
-pytest --cov=prompticorn --cov-report=json -q
-cat .coverage.json | jq '.totals.percent_covered' >> metrics-log.csv
+Language-neutral: `cloc <src>` or `tokei` for lines of code, `lizard <src>` for
+average and maximum cyclomatic complexity.
 
-# 2. Test count and pass rate
-pytest --collect-only -q | wc -l >> metrics-log.csv
-pytest -q 2>&1 | grep "passed" >> metrics-log.csv
-
-# 3. Code metrics
-wc -l prompticorn/**/*.py >> metrics-log.csv
-radon cc prompticorn/ -a -j >> metrics-log.csv
-
-# 4. Dependency count
-pip list | grep -v "^-" | wc -l >> metrics-log.csv
-```
+1. Record coverage, test count and pass rate.
+2. Record lines of code and average / maximum complexity for the source tree.
+3. Record the number of outdated dependencies.
+4. Append one dated row to `metrics-log.csv` and compare with last week.
