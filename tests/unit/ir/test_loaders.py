@@ -12,7 +12,12 @@ from pathlib import Path
 
 import pytest
 
-from prompticorn.ir.exceptions import MissingFileError, ParseError, ValidationError
+from prompticorn.ir.exceptions import (
+    MissingFileError,
+    ParseError,
+    UnknownIRFieldError,
+    ValidationError,
+)
 from prompticorn.ir.loaders import ComponentLoader, SkillLoader, WorkflowLoader
 from prompticorn.ir.loaders.component_loader import ComponentBundle
 from prompticorn.ir.models import Skill, Workflow
@@ -378,7 +383,7 @@ Look carefully at the code and analyze it.
         assert skill.tools_needed == []
 
     def test_load_skill_with_extra_fields(self, temp_agent_dir):
-        """Test skill with additional metadata fields (should be ignored)."""
+        """Unknown fields are rejected, not silently discarded (PRO-113)."""
         skill_text = """---
 name: advanced
 description: Advanced skill
@@ -392,9 +397,8 @@ deprecated: false
 Complex instructions for this skill.
 """
         loader = SkillLoader()
-        skill = loader.parse(skill_text)
-
-        assert skill.name == "advanced"
+        with pytest.raises(UnknownIRFieldError, match="deprecated"):
+            loader.parse(skill_text)
 
     def test_load_skill_with_markdown_content(self, temp_agent_dir):
         """Test skill with markdown sections after frontmatter."""
@@ -549,7 +553,7 @@ steps:
         assert workflow.steps[0] == "Do the thing"
 
     def test_load_workflow_with_extra_fields(self, temp_agent_dir):
-        """Test workflow with additional metadata fields."""
+        """Unknown fields are rejected, not silently discarded (PRO-113)."""
         workflow_text = """---
 name: advanced
 description: Advanced workflow
@@ -561,9 +565,8 @@ author: test-author
 ---
 """
         loader = WorkflowLoader()
-        workflow = loader.parse(workflow_text)
-
-        assert workflow.name == "advanced"
+        with pytest.raises(UnknownIRFieldError, match="author"):
+            loader.parse(workflow_text)
 
     def test_load_workflow_with_markdown_content(self, temp_agent_dir):
         """Test workflow with markdown sections after frontmatter."""

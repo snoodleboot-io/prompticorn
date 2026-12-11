@@ -6,10 +6,12 @@ configuration that can be used across different AI tools and frameworks.
 
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
+
+from prompticorn.ir.models.versioned_model import VersionedModel
 
 
-class Agent(BaseModel):
+class Agent(VersionedModel):
     """Represents a tool-agnostic agent configuration.
 
     An agent encapsulates a complete AI entity with its configuration,
@@ -27,8 +29,6 @@ class Agent(BaseModel):
         subagents: List of subagent names for hierarchical composition
         permissions: Permission rules for the agent (tool-specific)
     """
-
-    model_config = ConfigDict(frozen=True)
 
     name: str = Field(
         ...,

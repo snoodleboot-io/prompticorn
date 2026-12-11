@@ -4,10 +4,12 @@ This module defines the Workflow model, which represents a sequence of
 steps that an agent can execute in a defined order.
 """
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import Field, field_validator
+
+from prompticorn.ir.models.versioned_model import VersionedModel
 
 
-class Workflow(BaseModel):
+class Workflow(VersionedModel):
     """Represents a workflow as a sequence of steps.
 
     Workflows define a series of steps that an agent can execute
@@ -34,8 +36,3 @@ class Workflow(BaseModel):
         if not v:
             raise ValueError("Workflow must have at least one step")
         return v
-
-    class Config:
-        """Pydantic configuration for the Workflow model."""
-
-        frozen = True

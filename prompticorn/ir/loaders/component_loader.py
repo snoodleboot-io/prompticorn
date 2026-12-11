@@ -6,8 +6,10 @@ This module provides utilities for loading a complete set of component files
 
 from typing import Any, NamedTuple
 
-from prompticorn.ir.exceptions import ParseError
+from prompticorn.ir.exceptions import IRCompatibilityError, ParseError
+from prompticorn.ir.models.agent import Agent
 from prompticorn.ir.parsers import MarkdownParser, YAMLParser
+from prompticorn.ir.versioning.ir_compatibility import IRCompatibility
 
 
 class ComponentBundle(NamedTuple):
@@ -47,6 +49,7 @@ class ComponentLoader:
         """Initialize the ComponentLoader."""
         self._yaml_parser = YAMLParser()
         self._markdown_parser = MarkdownParser()
+        self._compat = IRCompatibility()
 
     def parse(
         self,
@@ -73,14 +76,19 @@ class ComponentLoader:
         Raises:
             ParseError: If parsing any document fails.
         """
+        agent_fields = frozenset(Agent.model_fields)
         try:
             return ComponentBundle(
-                prompt_content=self._parse_text(prompt_text),
-                skills_content=self._parse_text(skills_text) if skills_text is not None else None,
+                prompt_content=self._parse_text(prompt_text, source, agent_fields),
+                skills_content=(
+                    self._parse_text(skills_text, source) if skills_text is not None else None
+                ),
                 workflow_content=(
-                    self._parse_text(workflow_text) if workflow_text is not None else None
+                    self._parse_text(workflow_text, source) if workflow_text is not None else None
                 ),
             )
+        except IRCompatibilityError:
+            raise
         except Exception as e:
             raise ParseError(f"Failed to parse components from {source}: {str(e)}") from e
 
@@ -97,13 +105,21 @@ class ComponentLoader:
             result["workflow"] = bundle.workflow_content
         return result
 
-    def _parse_text(self, content: str) -> dict[str, Any]:
+    def _parse_text(
+        self,
+        content: str,
+        source: str = "<memory>",
+        known_fields: frozenset[str] | None = None,
+    ) -> dict[str, Any]:
         """Parse one component document.
 
         Tries YAML parsing first, then falls back to markdown parsing.
 
         Args:
             content: Document text.
+            source: Label used in error messages.
+            known_fields: Fields the document may carry; ``None`` skips the
+                unknown-field check.
 
         Returns:
             Dictionary containing parsed content.
@@ -115,6 +131,13 @@ class ComponentLoader:
             # Try YAML parsing first (for files with frontmatter)
             yaml_data = self._yaml_parser.parse(content)
             if yaml_data:
+                # Frontmatter is versioned. With known_fields (the agent
+                # document) unknown keys are also policed; the other documents
+                # are passed through whole, so nothing is dropped.
+                if known_fields is None:
+                    self._compat.declared(yaml_data, source)
+                else:
+                    self._compat.admit(yaml_data, known_fields | {"system_prompt"}, source)
                 return yaml_data
 
             # Fall back to markdown section parsing
@@ -125,5 +148,7 @@ class ComponentLoader:
             # Return raw content if neither worked
             return {"content": content}
 
+        except IRCompatibilityError:
+            raise
         except Exception as e:
             raise ParseError(f"Failed to parse component document: {str(e)}") from e
