@@ -4,7 +4,9 @@ from typing import Any
 
 import pytest
 
+from prompticorn.questions.base.item_question import ItemQuestion
 from prompticorn.questions.base.question import Question
+from prompticorn.questions.base.repeat_group_question import RepeatGroupQuestion
 from prompticorn.questions.handlers.handle_single_language_questions import (
     HandleSingleLanguageQuestions,
 )
@@ -253,4 +255,38 @@ def test_depends_on_keys_are_produced_earlier(language):
         for question in questions:
             missing = set(question.depends_on) - produced
             assert not missing, f"{type(question).__name__} depends on {missing} not yet asked"
+            if isinstance(question, RepeatGroupQuestion):
+                _assert_item_dependencies(question, produced)
             produced.add(spec_key_for(question, language))
+
+
+def _assert_item_dependencies(group: RepeatGroupQuestion, produced: set[str]) -> None:
+    """Item questions may depend on spec keys or earlier fields of the same item."""
+    item_fields = {group.item_key, *group.derived_fields}
+    for item_cls in group.item_questions:
+        missing = set(item_cls.depends_on) - produced - item_fields
+        assert not missing, f"{item_cls.__name__} depends on {missing} not yet produced"
+        item_fields.add(item_cls.item_field)
+
+
+def test_item_dependencies_may_use_earlier_item_fields():
+    class First(ItemQuestion):
+        item_field = "first"
+
+    class Second(ItemQuestion):
+        item_field = "second"
+        depends_on = ("first", "language")
+
+    class Bad(ItemQuestion):
+        item_field = "bad"
+        depends_on = ("nope",)
+
+    class Group(RepeatGroupQuestion):
+        config_key = "g"
+        item_key = "k"
+        item_questions = (First, Second)
+
+    _assert_item_dependencies(Group(), {"language"})
+    Group.item_questions = (First, Bad)
+    with pytest.raises(AssertionError):
+        _assert_item_dependencies(Group(), {"language"})
