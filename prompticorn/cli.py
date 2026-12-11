@@ -1638,6 +1638,12 @@ from prompticorn.commands import profile_group  # noqa: E402
 
 cli.add_command(profile_group)
 
+from prompticorn.commands.artifact import artifact_group  # noqa: E402
+from prompticorn.commands.publish import publish_command  # noqa: E402
+
+cli.add_command(artifact_group)
+cli.add_command(publish_command)
+
 
 @cli.command("status")
 def status_command():
