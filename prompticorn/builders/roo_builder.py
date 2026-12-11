@@ -65,6 +65,7 @@ class RooBuilder(Builder):
             Mode-entry dict. ``instructions`` holds the full prompt for the
             mode's ``.roo/rules-{slug}/`` file; the rest populate ``.roomodes``.
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

@@ -8,6 +8,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from prompticorn.builders.capabilities import enforce, resolve_builder, supports
+from prompticorn.builders.capability_usage import agent_features
+from prompticorn.builders.feature import Feature
 from prompticorn.ir.models import Agent
 
 
@@ -89,23 +92,35 @@ class Builder:
     def supports_feature(self, feature_name: str) -> bool:
         """Check if this builder supports a specific feature.
 
-        Features are optional capabilities that a builder may or may not
-        support, such as 'skills', 'workflows', 'rules', 'subagents'.
+        Answers from the declared capability matrix (``builders/capabilities.py``).
+        The legacy names ``tools`` and ``rules`` map to ``tool_restrictions`` and
+        ``rules``; a name outside the matrix is unsupported.
 
         Args:
             feature_name: The name of the feature to check
 
         Returns:
-            True if the feature is supported, False otherwise.
+            True if the builder emits the feature (fully or partially).
         """
-        supported_features = {
-            "skills",
-            "workflows",
-            "rules",
-            "subagents",
-            "tools",
-        }
-        return feature_name.lower() in supported_features
+        name = feature_name.lower()
+        feature = {"tools": Feature.TOOL_RESTRICTIONS}.get(name)
+        if feature is None:
+            try:
+                feature = Feature(name)
+            except ValueError:
+                return False
+        key = resolve_builder(self.get_tool_name())
+        return key is not None and supports(key, feature)
+
+    def enforce_capabilities(self, agent: Agent) -> None:
+        """Apply the degradation policy for features ``agent`` uses but this builder drops.
+
+        Raises:
+            UnsupportedFeatureError: If a dropped feature's policy is ``fail``.
+        """
+        key = resolve_builder(self.get_tool_name())
+        if key is not None:
+            enforce(key, agent_features(agent))
 
     def get_output_format(self) -> str:
         """Get a human-readable description of the output format.

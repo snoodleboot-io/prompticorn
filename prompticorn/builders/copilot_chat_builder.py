@@ -79,6 +79,7 @@ class CopilotChatBuilder(Builder):
             YAML frontmatter (name/description) followed by the agent's system
             prompt as the agent body.
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

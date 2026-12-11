@@ -50,6 +50,7 @@ class ContinueBuilder(Builder):
         The rule is description-scoped (``alwaysApply: false``) so Continue pulls
         it in when the description matches the task.
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

@@ -44,6 +44,7 @@ class OpenCodeBuilder(Builder):
             prompt. OpenCode takes the agent's identity from the filename, so no
             ``name`` field is emitted.
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

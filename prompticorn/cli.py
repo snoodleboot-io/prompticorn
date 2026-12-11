@@ -510,7 +510,12 @@ def cli(ctx: click.Context):
 
 
 @cli.command("list")
-def list_prompts():
+@click.option(
+    "--capabilities",
+    is_flag=True,
+    help="Show what each tool can express (and what it drops) instead of the agent registry.",
+)
+def list_prompts(capabilities: bool):
     """
     List all discovered agents, their subagents, and prompt variants.
 
@@ -520,7 +525,15 @@ def list_prompts():
 
     Usage:
         prompticorn list
+        prompticorn list --capabilities   # per-tool feature matrix
     """
+    if capabilities:
+        from prompticorn.builders.capability_renderer import render_text
+
+        click.echo("\n" + click.style("TOOL CAPABILITIES", bold=True))
+        click.echo(render_text() + "\n")
+        return
+
     from prompticorn.agent_registry import Registry as AgentRegistry
     from prompticorn.agent_registry import RegistryLoadError
 
@@ -811,6 +824,31 @@ def init_prompts(profile_name: str | None):
 # ══ switch ═══════════════════════════════════════════════════════════════════════
 
 
+def _warn_about_lost_features(target_tool: str, config: dict) -> None:
+    """Print the features ``target_tool`` cannot express, before anything is removed (PRO-114).
+
+    Aborts on a ``fail`` policy; ``warn`` and ``omit`` are both shown.
+    """
+    from prompticorn.builders.capability_preflight import lost_on_switch
+    from prompticorn.builders.degradation_policy import DegradationPolicy
+
+    lost = lost_on_switch(target_tool, config)
+    if not lost:
+        return
+    click.echo()
+    click.secho(f"  {target_tool} cannot express these features:", bold=True, fg="yellow")
+    for item in lost:
+        is_omit = item.policy is DegradationPolicy.OMIT
+        click.secho(
+            f"    {'ℹ' if is_omit else '⚠'} {item.message} [{item.policy.value}]",
+            fg=None if is_omit else "yellow",
+        )
+    click.echo("  See 'prompticorn list --capabilities' for the full matrix.")
+    if any(i.policy is DegradationPolicy.FAIL for i in lost):
+        click.secho("  Aborting: a lost feature is configured to fail.", fg="red", err=True)
+        raise click.Abort()
+
+
 @cli.command("switch")
 @click.argument("tool_name", required=False)
 def switch_command(tool_name: str | None):
@@ -890,6 +928,8 @@ def switch_command(tool_name: str | None):
     click.echo("=" * 60)
     click.echo(f"\n  Current tool: {current_tool or 'none'}")
     click.echo(f"  Target tool:   {target_tool}")
+
+    _warn_about_lost_features(target_tool, config)
 
     # Remove old artifacts if switching to a different tool
     if current_tool and current_tool != target_tool:

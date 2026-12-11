@@ -31,6 +31,7 @@ class ZedBuilder(Builder):
         Returns:
             YAML frontmatter (name/description) + the agent's system prompt.
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

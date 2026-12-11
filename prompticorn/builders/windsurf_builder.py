@@ -249,6 +249,7 @@ class WindsurfBuilder(Builder):
 
     def build(self, agent: Agent, options: BuildOptions, config: dict | None = None) -> str:
         """Build one ``.windsurf/skills/<slug>/SKILL.md`` body for an agent."""
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

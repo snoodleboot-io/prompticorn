@@ -37,6 +37,7 @@ class AiderBuilder(Builder):
 
     def build(self, agent: Agent, options: BuildOptions, config: dict | None = None) -> str:
         """Aider has no per-agent config; agents are dropped (output discarded)."""
+        self.enforce_capabilities(agent)
         return ""
 
     def write_rules_files(self, output_dir: Path, config: dict | None = None) -> list[str]:

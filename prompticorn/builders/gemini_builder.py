@@ -33,6 +33,7 @@ class GeminiBuilder(Builder):
             ``tools`` is omitted so the subagent inherits all tools (the
             frontmatter tool contract is version-sensitive).
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(
