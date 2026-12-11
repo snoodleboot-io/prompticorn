@@ -7,7 +7,8 @@ language-specific questions from the configured pipeline.
 
 The handler coordinates:
 1. Language selection from supported languages
-2. Loading of core questions for the selected language
+2. Loading of core questions for the selected language, plus the
+   single-language-only questions (framework, databases, data access; PRO-177)
 3. Presentation of each question to gather user preferences
 4. Compilation of responses into a configuration dictionary
 """
@@ -18,7 +19,15 @@ import click
 
 from prompticorn.config_handler import create_default_config
 from prompticorn.questions.base.question import Question
-from prompticorn.questions.language import LANGUAGE_KEYS, get_language_questions
+from prompticorn.questions.language import (
+    LANGUAGE_KEYS,
+    get_language_questions,
+    get_single_language_questions,
+)
+
+# A question whose answer only means something when another answer is set: the
+# data-access layer is skipped when the user picked no database (PRO-177).
+ASKED_ONLY_WHEN_SET: dict[str, str] = {"data_access": "databases"}
 
 
 def resolve_answer(question: Question, answer: Any) -> Any:
@@ -120,14 +129,21 @@ class HandleSingleLanguageQuestions:
             default_index=LANGUAGE_KEYS.index("python") if "python" in LANGUAGE_KEYS else 0,
         )
 
-        # Get language-specific questions from pipeline
-        lang_questions = get_language_questions(language)
+        # Core questions, then the ones only this flow asks: a single-language
+        # project has no folder type, so the framework and data-system questions
+        # the monorepo asks per folder are asked once here (PRO-177).
+        lang_questions = get_language_questions(language) + get_single_language_questions(language)
         config = create_default_config(language, repo_type=repo_type)
+        spec = config["spec"]
 
         # Ask each question in the pipeline
         for q in lang_questions:
-            value = resolve_answer(q, self._ask_question(q, language))
-            config["spec"][spec_key_for(q, language)] = value
+            spec_key = spec_key_for(q, language)
+            prerequisite = ASKED_ONLY_WHEN_SET.get(spec_key)
+            if prerequisite is not None and not spec.get(prerequisite):
+                spec[spec_key] = []
+                continue
+            spec[spec_key] = resolve_answer(q, self._ask_question(q, language))
 
         return config
 

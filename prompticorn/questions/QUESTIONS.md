@@ -231,36 +231,50 @@ sequenceDiagram
 
 This integration is seamless from the user's perspective. They run `prompt init`, select their language, and then work through a series of questions. Each question appears with its options, explanations, and clear instructions. The answers are collected and used to configure the subsequent file generation.
 
-## Question Scoping: Three Tiers
+## Question Scoping: Four Tiers
 
-Questions are organized into three scopes that determine where their answers are
+Questions are organized into scopes that determine where their answers are
 stored and which folders they apply to:
 
 1. **Core (per-language)** — Asked for every language/folder. Stored on the
    spec. Driven by the `core:` list of each language in `question_pipelines.yaml`.
    Includes language, runtime, package manager, test framework, linter,
-   formatter, coverage, and now `layout_style` and `error_handling` (re-tiered
-   from project-level so each language/folder carries its own value).
+   formatter, mocking library, coverage tool, coverage targets, and
+   `layout_style` / `error_handling` where the language offers a choice. Every
+   value a language's conventions template renders is either asked here or
+   rendered only when set (PRO-176); `tests/unit/test_question_template_wiring.py`
+   walks each template against its pipeline. Tooling questions with a fixed
+   option table subclass `ToolChoiceQuestion` (`base/tool_choice_question.py`),
+   and every language that renders coverage targets asks the shared
+   `CoverageTargetsQuestion` (`testing/coverage_targets_question.py`).
 
-2. **Fungible (per-folder)** — Asked only for monorepo folders, keyed by
+2. **Single (single-language only)** — Asked once, after the core questions,
+   only when the repository is single-language. Driven by the `single:` list.
+   A single-language project has no folder type to key the fungible questions
+   on, so the application framework and **data-system** questions are asked
+   here instead (PRO-177). The data-access question is skipped when no database
+   was chosen.
+
+3. **Fungible (per-folder)** — Asked only for monorepo folders, keyed by
    `{type}/{subtype}` (e.g. `backend/api`, `frontend/ui`) under each language's
    `fungible:` block. This tier carries the application framework question and the
-   **data-system** questions. Single-language repositories stay **core-only** and
-   never see fungible questions.
+   **data-system** questions.
 
-3. **Project (language-agnostic)** — Asked once for the whole repository and
+4. **Project (language-agnostic)** — Asked once for the whole repository and
    stored under `project`. Now limited to `commit_style`, `pr_size`, and
    `deploy_target`.
 
 ### Data-system questions (databases / data_access)
 
-`databases` and `data_access` are **multi-select, backend-only fungible**
-questions. A backend folder may select several of each; frontend folders never
-see them.
+`databases` and `data_access` are **multi-select** questions, asked per backend
+folder (fungible) and once in single-language init (`single`). A backend folder
+may select several of each; frontend folders never see them. SQL asks both in
+`core`, since an SQL project *is* the data layer.
 
 - **`databases`** — A single shared `DatabasesQuestion` (PostgreSQL, MySQL,
   MariaDB, SQLite, MongoDB, Cassandra, DynamoDB, Firestore, Redis, Memcached,
-  Elasticsearch, BigQuery, Snowflake).
+  Elasticsearch, BigQuery, Snowflake, or a mutually exclusive `None`, stored as
+  an empty list so the core conventions omit their Database section).
 - **`data_access`** — The data access / query layer (formerly "ORM"). Sourced
   from **per-language** classes (`PythonDataAccessQuestion`,
   `TypeScriptDataAccessQuestion`, `GoDataAccessQuestion`, ...) so each language

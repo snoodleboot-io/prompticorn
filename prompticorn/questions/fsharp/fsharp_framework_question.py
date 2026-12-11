@@ -1,35 +1,30 @@
 # F# framework question
 
-from prompticorn.questions.base.question import Question
+from prompticorn.questions.base.tool_choice_question import ToolChoiceQuestion
 
 
-class FSharpFrameworkQuestion(Question):
-    """Question handler for F# .NET framework version."""
+class FSharpFrameworkQuestion(ToolChoiceQuestion):
+    """Application framework the F# code is built on (PRO-177).
 
-    @property
-    def key(self) -> str:
-        return "fsharp_framework"
+    Rendered on the ``Framework`` row of conventions-fsharp.md. The question
+    used to ask for a .NET *version* and was wired into no pipeline, so the row
+    could never render. It now asks for the application framework the row
+    names, in the single-language flow and for backend/frontend monorepo
+    folders.
+    """
 
-    @property
-    def question_text(self) -> str:
-        return "What .NET framework version do you want to target?"
-
-    @property
-    def explanation(self) -> str:
-        return """.NET framework version determines available APIs and runtime capabilities.
-
-- .NET 8 is the latest LTS release with significant performance improvements
-- F# runs on .NET with full access to the ecosystem
-- Framework version affects deployment and compatibility"""
-
-    @property
-    def options(self) -> list[str]:
-        """Available options."""
-        return [".NET 8", ".NET 7", "Mono"]
-
-    @property
-    def default(self) -> str:
-        """Default selection."""
-        return ".NET 8"
-
+    question_key = "fsharp_framework"
     config_key = "framework"
+    prompt_text = "Which application framework does the F# code use?"
+    prompt_explanation = (
+        "The framework shapes how handlers, views and hosting are written. "
+        "Documented in the F# conventions."
+    )
+    choices = {
+        "Giraffe": "Functional ASP.NET Core web framework",
+        "Saturn": "MVC-style framework built on Giraffe",
+        "Falco": "Lightweight functional web toolkit on ASP.NET Core",
+        "Fable": "F# compiled to JavaScript for web front ends",
+        "ASP.NET Core": "Plain ASP.NET Core (minimal APIs or controllers)",
+        "None": "Console app or library without an application framework",
+    }
