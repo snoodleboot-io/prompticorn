@@ -282,9 +282,12 @@ class TestOptionValidation:
 
 class TestIndexPaths:
     def test_a_relative_path_in_the_index_is_skipped_with_guidance(self, fleet) -> None:
-        # `prompticorn status` records the path it was run with.
-        os.chdir(fleet["alpha"])
-        run("status")
+        # Indexes written before the recorder resolved paths hold "." for any
+        # repo `prompticorn status` ran in. Seed one such legacy entry.
+        from prompticorn.store import InstallIndex
+
+        with InstallIndex() as index:
+            index.record_repo(_repo_id(fleet["alpha"]), Path("."), "2026-01-01T00:00:00Z")
         os.chdir(fleet["alpha"].parent)
 
         data = report(run("upgrade", "--all", "--dry-run", "--format", "json"))
