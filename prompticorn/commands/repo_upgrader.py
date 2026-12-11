@@ -85,7 +85,7 @@ class RepoUpgrader:
             return outcome
         try:
             with _inside(outcome.path):
-                project = ProjectContext.open(Path("."))
+                project = ProjectContext.load_quietly(Path("."))
                 service = self._service(project)
                 service.apply(outcome.planned, project.builder, resolved_at)
                 record_install(self.index, project.root, resolved_at)
@@ -101,7 +101,7 @@ class RepoUpgrader:
 
     def _plan_here(self, repo_id: str, path: Path, resolved_at: str) -> RepoOutcome:
         try:
-            project = ProjectContext.open(Path("."))
+            project = ProjectContext.load_quietly(Path("."))
         except ProjectUnavailable as error:
             return RepoOutcome(repo_id, path, RepoStatus.SKIPPED, str(error))
         if not LockService.lock_path(project.root).is_file():

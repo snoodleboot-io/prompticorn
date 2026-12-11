@@ -62,7 +62,7 @@ class ProjectContext:
         return cls(root, config, tool, builder, _output_paths_for(tool))
 
     @classmethod
-    def open(cls, root: Path) -> ProjectContext:
+    def load_quietly(cls, root: Path) -> ProjectContext:
         """Load the project at ``root`` without printing or aborting (PRO-129).
 
         For callers that handle many projects and report each one's problem.
