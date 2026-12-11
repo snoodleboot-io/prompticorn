@@ -26,13 +26,13 @@ import shutil
 from pathlib import Path
 from typing import Final
 
-from prompticorn.tools import create_artifacts_by_tool
+from prompticorn.tools import create_outputs_by_tool
 
 # The outputs each tool CREATES, sourced from the central tool registry
 # (prompticorn/tools.py). A tool's `remove` set is derived from these (see
 # _build_output_files), so adding a new tool means adding one ToolSpec entry
 # and never touching another tool's configuration.
-_TOOL_CREATE: Final[dict[str, set[str]]] = create_artifacts_by_tool()
+_TOOL_CREATE: Final[dict[str, set[str]]] = create_outputs_by_tool()
 
 # Legacy / never-valid outputs that must be cleaned up when switching to any
 # tool, even though no current tool creates them (old output formats, and the

@@ -26,14 +26,14 @@ class ToolSpec:
         display_label: Human-facing label shown in the CLI pickers.
         explanation: One-line explanation shown next to the label in pickers.
         builder_name: Internal builder key for dispatch (may be shared).
-        create_artifacts: Files/directories this tool creates.
+        create_outputs: Files/directories this tool creates.
     """
 
     id: str
     display_label: str
     explanation: str
     builder_name: str
-    create_artifacts: frozenset[str] = field(default_factory=frozenset)
+    create_outputs: frozenset[str] = field(default_factory=frozenset)
 
 
 # Registry order intentionally matches the historical ``artifacts`` ordering so
@@ -44,98 +44,98 @@ _TOOL_SPECS: Final[tuple[ToolSpec, ...]] = (
         display_label="Kilo CLI",
         explanation="Kilo Code (CLI) - .opencode/agents/ + root AGENTS.md (OpenCode)",
         builder_name="opencode",
-        create_artifacts=frozenset({".opencode/"}),
+        create_outputs=frozenset({".opencode/"}),
     ),
     ToolSpec(
         id="kilo-ide",
         display_label="Kilo IDE",
         explanation="Kilo Code (IDE) - .kilo/agents/ individual agent files",
         builder_name="kilo",
-        create_artifacts=frozenset({".kilo/"}),
+        create_outputs=frozenset({".kilo/"}),
     ),
     ToolSpec(
         id="cline",
         display_label="Cline",
         explanation="Cline - .clinerules file (concatenated rules)",
         builder_name="cline",
-        create_artifacts=frozenset({".clinerules"}),
+        create_outputs=frozenset({".clinerules"}),
     ),
     ToolSpec(
         id="cursor",
         display_label="Cursor",
         explanation="Cursor - .cursor/rules/ directory + .cursorrules",
         builder_name="cursor",
-        create_artifacts=frozenset({".cursor/", ".cursorrules"}),
+        create_outputs=frozenset({".cursor/", ".cursorrules"}),
     ),
     ToolSpec(
         id="copilot",
         display_label="Copilot",
         explanation="GitHub Copilot - .github/copilot-instructions.md",
         builder_name="copilot",
-        create_artifacts=frozenset({".github/copilot-instructions.md"}),
+        create_outputs=frozenset({".github/copilot-instructions.md"}),
     ),
     ToolSpec(
         id="claude",
         display_label="Claude",
         explanation="Claude - generates .claude/ directory with Markdown agent files and CLAUDE.md",
         builder_name="claude",
-        create_artifacts=frozenset({".claude/", "CLAUDE.md"}),
+        create_outputs=frozenset({".claude/", "CLAUDE.md"}),
     ),
     ToolSpec(
         id="roo",
         display_label="Roo Code",
         explanation="Roo Code - .roomodes custom modes + .roo/ rules, skills, and commands",
         builder_name="roo",
-        create_artifacts=frozenset({".roomodes", ".roo/"}),
+        create_outputs=frozenset({".roomodes", ".roo/"}),
     ),
     ToolSpec(
         id="junie",
         display_label="Junie",
         explanation="JetBrains Junie (CLI) - .junie/ agents, skills, and commands + AGENTS.md",
         builder_name="junie",
-        create_artifacts=frozenset({".junie/"}),
+        create_outputs=frozenset({".junie/"}),
     ),
     ToolSpec(
         id="zed",
         display_label="Zed",
         explanation="Zed - .agents/skills/ (agents-as-skills) + AGENTS.md instructions",
         builder_name="zed",
-        create_artifacts=frozenset({".agents/"}),
+        create_outputs=frozenset({".agents/"}),
     ),
     ToolSpec(
         id="gemini",
         display_label="Gemini CLI",
         explanation="Google Gemini CLI - .gemini/ agents, skills, and TOML commands + AGENTS.md",
         builder_name="gemini",
-        create_artifacts=frozenset({".gemini/"}),
+        create_outputs=frozenset({".gemini/"}),
     ),
     ToolSpec(
         id="amazonq",
         display_label="Amazon Q",
         explanation="Amazon Q Developer CLI - .amazonq/ JSON agents, rules, and prompts",
         builder_name="amazonq",
-        create_artifacts=frozenset({".amazonq/"}),
+        create_outputs=frozenset({".amazonq/"}),
     ),
     ToolSpec(
         id="windsurf",
         display_label="Windsurf",
         explanation="Windsurf / Cascade - .windsurf/ skills, glob-scoped rules, and workflows",
         builder_name="windsurf",
-        create_artifacts=frozenset({".windsurf/"}),
+        create_outputs=frozenset({".windsurf/"}),
     ),
     ToolSpec(
         id="continue",
         display_label="Continue",
         explanation="Continue.dev - .continue/ glob-scoped rules and invokable prompts",
         builder_name="continue",
-        create_artifacts=frozenset({".continue/"}),
+        create_outputs=frozenset({".continue/"}),
     ),
     ToolSpec(
         id="aider",
         display_label="Aider",
         explanation="Aider - CONVENTIONS.md + .aider.conf.yml (conventions only)",
         builder_name="aider",
-        create_artifacts=frozenset({"CONVENTIONS.md", ".aider.conf.yml"}),
+        create_outputs=frozenset({"CONVENTIONS.md", ".aider.conf.yml"}),
     ),
     ToolSpec(
         id="codex",
@@ -144,7 +144,7 @@ _TOOL_SPECS: Final[tuple[ToolSpec, ...]] = (
         builder_name="codex",
         # .codex/ is the unique marker distinguishing a Codex project from a Zed
         # one (both share .agents/); current_tool prefers the most-specific match.
-        create_artifacts=frozenset({".agents/", ".codex/"}),
+        create_outputs=frozenset({".agents/", ".codex/"}),
     ),
     ToolSpec(
         id="copilot-chat",
@@ -153,9 +153,7 @@ _TOOL_SPECS: Final[tuple[ToolSpec, ...]] = (
         builder_name="copilot_chat",
         # Disjoint from the `copilot` target's .github/copilot-instructions.md so
         # the two never collide; each of these is unique to Copilot Chat.
-        create_artifacts=frozenset(
-            {".github/agents/", ".github/prompts/", ".github/instructions/"}
-        ),
+        create_outputs=frozenset({".github/agents/", ".github/prompts/", ".github/instructions/"}),
     ),
     ToolSpec(
         id="bedrock",
@@ -164,7 +162,7 @@ _TOOL_SPECS: Final[tuple[ToolSpec, ...]] = (
         builder_name="bedrock",
         # Bedrock is not a repo-dotfile assistant; it emits a bedrock/ tree
         # carrying each agent's system prompt. The directory is the switch marker.
-        create_artifacts=frozenset({"bedrock/"}),
+        create_outputs=frozenset({"bedrock/"}),
     ),
 )
 
@@ -222,9 +220,9 @@ def builder_dispatch() -> dict[str, str]:
     return {spec.id: spec.builder_name for spec in TOOLS.values()}
 
 
-def create_artifacts_by_tool() -> dict[str, set[str]]:
+def create_outputs_by_tool() -> dict[str, set[str]]:
     """Return canonical-id -> mutable create-artifact set."""
-    return {spec.id: set(spec.create_artifacts) for spec in TOOLS.values()}
+    return {spec.id: set(spec.create_outputs) for spec in TOOLS.values()}
 
 
 def menu_options() -> list[str]:

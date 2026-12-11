@@ -12,7 +12,7 @@ from prompticorn.tools import (
     TOOLS,
     ToolSpec,
     builder_dispatch,
-    create_artifacts_by_tool,
+    create_outputs_by_tool,
     menu_explanations,
     menu_options,
     name_mappings,
@@ -153,8 +153,8 @@ class TestToolRegistry(unittest.TestCase):
             },
         )
 
-    def test_create_artifacts_match_legacy_and_order(self) -> None:
-        create = create_artifacts_by_tool()
+    def test_create_outputs_match_legacy_and_order(self) -> None:
+        create = create_outputs_by_tool()
         self.assertEqual(
             create,
             {
@@ -192,11 +192,11 @@ class TestToolRegistry(unittest.TestCase):
     def test_menu_order_covers_every_tool(self) -> None:
         self.assertEqual(set(MENU_ORDER), set(TOOLS))
 
-    def test_create_artifacts_are_mutable_copies(self) -> None:
+    def test_create_outputs_are_mutable_copies(self) -> None:
         """Callers get independent mutable sets, not the frozen registry data."""
-        a = create_artifacts_by_tool()
+        a = create_outputs_by_tool()
         a["claude"].add("SENTINEL")
-        self.assertNotIn("SENTINEL", create_artifacts_by_tool()["claude"])
+        self.assertNotIn("SENTINEL", create_outputs_by_tool()["claude"])
 
 
 if __name__ == "__main__":
