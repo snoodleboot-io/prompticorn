@@ -18,6 +18,9 @@ normal release line.
 ## [Unreleased]
 
 ### Added
+- **`prompticorn upgrade [--dry-run] [--yes] [--to VERSION]`** — re-resolve, diff,
+  then apply the generated tree and the lock as one atomic step, with rollback on
+  any failure. (PRO-122)
 - **Nine discipline personas** — `sre`, `platform_engineer`, `appsec_engineer`,
   `performance_engineer`, `database_engineer`, `ux_designer`, `ml_engineer`,
   `ai_engineer`, `engineering_manager`. 12 personas become 21. (PRO-155)

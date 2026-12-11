@@ -19,6 +19,7 @@ configuration files for the assistant you choose.
 | `prompticorn lock` | Record what this project resolved to, in `.prompticorn/prompticorn.lock` |
 | `prompticorn verify` | Check that generated output still matches the lock. Writes nothing |
 | `prompticorn regenerate` | Throw the generated tree away and rebuild it from the lock |
+| `prompticorn upgrade` | Re-resolve, show the diff, then apply tree and lock atomically |
 
 The last four are the source/generated wall: generated directories are
 disposable, and these are the commands that make that safe to rely on. See
@@ -493,6 +494,42 @@ a tree the lock does not describe.
 | `4` | The rebuild did not reproduce the lock — a defect; please report it |
 
 See [GENERATED_OUTPUT.md](./GENERATED_OUTPUT.md) for the full recovery story.
+
+---
+
+## `prompticorn upgrade`
+
+Re-resolve the project, show what would change, then apply it.
+
+```bash
+prompticorn upgrade --dry-run          # show the diff, write nothing
+prompticorn upgrade                    # show the diff, ask, apply
+prompticorn upgrade --yes              # apply without asking
+prompticorn upgrade --to 1.2.0         # a specific version inside the declared range
+prompticorn upgrade --to ns/name@1.2.0 # one artifact only
+```
+
+The diff is the one `build` prints: artifacts and their version transitions,
+and a flagged finding for any unit whose content changed under an unchanged
+version. That last kind is shown but never applied; investigate it, then run
+`prompticorn lock`.
+
+**Atomic.** The generated tree and the lock land together or not at all. The
+paths are snapshotted first; if the builder, the verification or a write fails
+or is interrupted, they are restored byte for byte. The tree is also verified
+against the new lock before anything is committed. A hard kill (SIGKILL, power
+loss) mid-commit is not recovered.
+
+`--dry-run` exits 0 even when there is drift, unlike `build --frozen`, which
+exits 1. `--to` is checked against the manifest's declared range and never edits
+the manifest. Local-directory sources need no network.
+
+| Code | Meaning |
+|---|---|
+| `0` | Applied, already up to date, or a dry run |
+| `1` | Suspicious drift refused, confirmation declined, or the upgrade failed and was rolled back |
+| `3` | There is no lock, or it is unusable |
+| `5` | A declared source could not supply an artifact |
 
 ---
 

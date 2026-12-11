@@ -90,6 +90,22 @@ class LockWriter:
             byte-identical. Callers use this to report "already up to date"
             without diffing the file themselves.
         """
+        rendered = cls.prepare(lock, path)
+        if rendered is None:
+            return False
+
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_text(path, rendered)
+        return True
+
+    @classmethod
+    def prepare(cls, lock: LockFile, path: Path) -> str | None:
+        """The text :meth:`write` would put at ``path``, or None if it is unchanged.
+
+        Split out so the bytes can be decided without being written, which is
+        what lets a caller stage the lock and commit it together with the tree
+        it describes (PRO-122).
+        """
         existing = cls._read_existing(path)
         if existing is not None and existing.equals_ignoring_resolved_at(lock):
             # `replace` rather than a field-by-field rebuild: a new field added to
@@ -99,11 +115,8 @@ class LockWriter:
 
         rendered = cls.render(lock)
         if path.exists() and path.read_text(encoding="utf-8") == rendered:
-            return False
-
-        path.parent.mkdir(parents=True, exist_ok=True)
-        write_text(path, rendered)
-        return True
+            return None
+        return rendered
 
     @staticmethod
     def _read_existing(path: Path) -> LockFile | None:

@@ -1634,9 +1634,10 @@ def build_command(frozen: bool):
 # cli.py is long enough that adding to it is no longer free, so new commands
 # live in prompticorn/commands/ and are registered here (PRO-133). Registration
 # only — no behaviour in this file.
-from prompticorn.commands import profile_group  # noqa: E402
+from prompticorn.commands import profile_group, upgrade_command  # noqa: E402
 
 cli.add_command(profile_group)
+cli.add_command(upgrade_command)
 
 from prompticorn.commands.artifact import artifact_group  # noqa: E402
 from prompticorn.commands.publish import publish_command  # noqa: E402

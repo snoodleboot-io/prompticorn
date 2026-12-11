@@ -62,3 +62,31 @@ class LockSchemaVersionError(LockError):
             "Upgrade prompticorn — do not regenerate the lock, or you will "
             "discard what the newer version recorded."
         )
+
+
+class RollbackFailedError(LockError):
+    """Restoring the pre-change state itself failed.
+
+    The one outcome atomicity cannot absorb, so it says where the untouched
+    copy is: the backup is kept rather than deleted, because it is now the only
+    complete record of the tree as it was.
+
+    Attributes:
+        backup: Directory holding the pre-change copy.
+    """
+
+    def __init__(self, backup: str, reason: str) -> None:
+        self.backup = backup
+        super().__init__(
+            f"could not restore the previous state ({reason}). "
+            f"The pre-change copy is kept at {backup!r}."
+        )
+
+
+class UpgradeError(LockError):
+    """An upgrade request that cannot be honoured as asked (PRO-122).
+
+    Raised for a bad ``--to`` and for an upgrade whose result failed
+    verification. The message states the remedy, because the reader is holding a
+    command line rather than a stack trace.
+    """

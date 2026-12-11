@@ -184,3 +184,17 @@ class LockService:
     def write(cls, root: Path, lock: LockFile) -> bool:
         """Persist a resolved lock. Returns whether the file changed."""
         return LockWriter.write(lock, cls.lock_path(root))
+
+    @classmethod
+    def prepare(cls, root: Path, lock: LockFile) -> dict[str, str]:
+        """The files persisting ``lock`` would write, keyed by path relative to ``root``.
+
+        Empty when the lock is already up to date. Nothing is written, so a
+        caller can stage the result with the generated tree and commit both as
+        one step (PRO-122).
+        """
+        path = cls.lock_path(root)
+        rendered = LockWriter.prepare(lock, path)
+        if rendered is None:
+            return {}
+        return {path.relative_to(root).as_posix(): rendered}
