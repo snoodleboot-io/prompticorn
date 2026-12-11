@@ -264,26 +264,29 @@ stored and which folders they apply to:
    stored under `project`. Now limited to `commit_style`, `pr_size`, and
    `deploy_target`.
 
-### Data-system questions (databases / data_access)
+### Data-system questions (`data_stores`)
 
-`databases` and `data_access` are **multi-select** questions, asked per backend
-folder (fungible) and once in single-language init (`single`). A backend folder
-may select several of each; frontend folders never see them. SQL asks both in
-`core`, since an SQL project *is* the data layer.
+The data system is one **repeat group**, `DataStoresQuestion` (PRO-78), asked per
+backend folder (fungible) and once in single-language init (`single`). SQL asks
+it in `core`, since an SQL project *is* the data layer. Frontend folders never
+see it.
 
-- **`databases`** — A single shared `DatabasesQuestion` (PostgreSQL, MySQL,
-  MariaDB, SQLite, MongoDB, Cassandra, DynamoDB, Firestore, Redis, Memcached,
-  Elasticsearch, BigQuery, Snowflake, or a mutually exclusive `None`, stored as
-  an empty list so the core conventions omit their Database section).
-- **`data_access`** — The data access / query layer (formerly "ORM"). Sourced
-  from **per-language** classes (`PythonDataAccessQuestion`,
-  `TypeScriptDataAccessQuestion`, `GoDataAccessQuestion`, ...) so each language
-  offers idiomatic options. Covers ORMs, query builders, ODMs, and raw SQL.
-
-Every `*DataAccessQuestion` declares `depends_on = ("databases",)`: it is asked
-only when `databases` is non-empty. A skipped question is not presented and its
-spec key is removed (even if seeded), so a no-database spec has no `data_access`
-key.
+- **Selector:** `DatabasesQuestion`, multi-select over 13 stores (PostgreSQL,
+  MySQL, MariaDB, SQLite, MongoDB, Cassandra, DynamoDB, Firestore, Redis,
+  Memcached, Elasticsearch, BigQuery, Snowflake) plus an exclusive `None`.
+- **Per store:** `DataStoreAccessLayerQuestion` asks "Which access layer(s) does
+  X use?" with options that depend on the store's category and the language.
+- **Stored as** `data_stores: [{store, category, access_layers}]` on the spec.
+  `[]` means the question was asked and nothing chosen; the key is absent when
+  never asked.
+- **Catalogue:** `questions/data/data_stores.py` holds `STORE_CATEGORY` (seven
+  categories: relational, document, wide_column, key_value, cache, search,
+  warehouse; unknown stores are `other`), the per-language option tables
+  (`ACCESS_LAYERS`, relational tables moved from the former `*DataAccessQuestion`
+  classes), `STORE_ACCESS_OVERRIDES` (only Python Firestore) and the language
+  independent `ANY` fallback. Resolution: override, language+category, `ANY`.
+- A store with no options is not asked. A SQL project with no store is no longer
+  asked an access layer.
 
 ### Conditional questions and the shared runner
 
@@ -303,18 +306,30 @@ language.
 
 A new backend subtype, **`data`**, represents a folder that *is* a data system
 (e.g. a warehouse, ETL, or analytics package). It belongs to the data-system
-group and is asked **only** the `databases` + `data_access` questions — no
+group and is asked **only** the `data_stores` group — no
 application framework question.
 
 ### Migration of legacy configs
 
 Older configs stored a single scalar `project.database` / `project.orm` (plus
-`project.layout_style` / `project.error_handling`). On load, a one-shot,
-idempotent migration (`ConfigHandler._migrate_old_orm_database_to_fungible`)
-normalizes these into the new per-spec shape: `databases` / `data_access` lists
-on each spec (backend/custom folders inherit the old scalars; frontend folders
-get empty lists), and `layout_style` / `error_handling` moved onto the spec.
-Renderers only ever see the new shape.
+`project.layout_style` / `project.error_handling`). On load, two one-shot,
+idempotent migrations run in order:
+
+1. `ConfigHandler._migrate_old_orm_database_to_fungible` (PRO-3) seeds
+   `databases` / `data_access` lists on each spec and moves `layout_style` /
+   `error_handling` onto the spec.
+2. `ConfigHandler._migrate_databases_data_access_to_data_stores` (PRO-78)
+   converts those flat lists to `data_stores`. Each store gets its category
+   (unknown stores are `other`); the legacy `data_access` list is attached to
+   every relational store (or to the first store when none is relational).
+   An orphan `data_access` with no store keeps its legacy key. Frontend folders
+   just lose the legacy keys. A spec that already has `data_stores` is never
+   touched.
+
+Both mutate the config in memory; the file is rewritten on the next save.
+Templates still read the comma-joined `databases` / `data_access` strings, which
+the render context derives from `data_stores` (`legacy_data_system_context` in
+`spec_values.py`) until PRO-79 renders per store.
 
 ## See Also
 

@@ -27,6 +27,7 @@ from jinja2 import meta, nodes
 import prompticorn.questions as questions_package
 from prompticorn.content.content_resolver import read_core_convention, read_language_convention
 from prompticorn.questions.base.question import Question
+from prompticorn.questions.base.repeat_group_question import RepeatGroupQuestion
 from prompticorn.questions.handlers.handle_single_language_questions import spec_key_for
 from prompticorn.questions.language import (
     _load_pipelines,
@@ -45,6 +46,9 @@ CONSUMED_ELSEWHERE: dict[str, str] = {
     # ``coverage_targets`` (a bare ``coverage`` would collide with the macro
     # module alias the templates import).
     "coverage": "rendered as coverage_targets by the convention context",
+    # The context derives the comma-joined ``databases`` / ``data_access`` the
+    # templates read from data_stores (PRO-78); PRO-79 renders it per store.
+    "data_stores": "rendered as databases / data_access by the convention context",
 }
 
 # Template variables the render context derives from a differently named spec
@@ -52,6 +56,8 @@ CONSUMED_ELSEWHERE: dict[str, str] = {
 DERIVED_FROM: dict[str, str] = {
     "coverage_targets": "coverage",  # resolve_coverage_targets(spec.coverage)
     "linters": "linter",  # effective_linters() follows the linter answer
+    "databases": "data_stores",  # legacy_data_system_context() joins the store names
+    "data_access": "data_stores",  # ... and the stores' access layers
 }
 
 # Language-template variables that no pipeline question sets and that are not
@@ -267,7 +273,25 @@ def _pipeline_question_classes() -> set[str]:
         names.update(config.get("single") or [])
         for folder_questions in (config.get("fungible") or {}).values():
             names.update(folder_questions or [])
-    return names
+    return names | _group_member_classes(names)
+
+
+def _group_member_classes(names: set[str]) -> set[str]:
+    """Selector and item question classes reached through listed repeat groups."""
+    members: set[str] = set()
+    for group in _all_subclasses(RepeatGroupQuestion):
+        if group.__name__ in names:
+            members.add(type(group.selector).__name__)
+            members.update(item.__name__ for item in group.item_questions)
+    return members
+
+
+def _all_subclasses(cls: type[RepeatGroupQuestion]) -> list[type[RepeatGroupQuestion]]:
+    found: list[type[RepeatGroupQuestion]] = []
+    for sub in cls.__subclasses__():
+        found.append(sub)
+        found.extend(_all_subclasses(sub))
+    return found
 
 
 def _language_question_classes() -> dict[str, str]:

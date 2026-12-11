@@ -13,6 +13,12 @@
 # Every value a language's conventions template renders must be asked here (or
 # rendered only when set); tests/unit/test_question_template_wiring.py walks the
 # templates against these pipelines (PRO-176).
+#
+# A tier lists classes by name, nothing else. A repeat group (a RepeatGroupQuestion,
+# e.g. DataStoresQuestion) is listed like any question: it asks its selector, then
+# its item questions once per selected item, and stores a list of dicts under its
+# config_key (here `data_stores`). Its selector and item question classes are not
+# listed; they are reached through the group (PRO-76, PRO-78).
 
 python:
   core:
@@ -31,23 +37,18 @@ python:
     - PythonErrorHandlingQuestion
   single:
     - PythonFrameworkQuestion
-    - DatabasesQuestion
-    - PythonDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
       - PythonAPIFrameworkQuestion
-      - DatabasesQuestion
-      - PythonDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
       - PythonWorkerFrameworkQuestion
-      - DatabasesQuestion
-      - PythonDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - PythonDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - PythonDataAccessQuestion
+      - DataStoresQuestion
     frontend/ui:
       - PythonUIFrameworkQuestion
     frontend/e2e: []
@@ -66,21 +67,16 @@ typescript:
     - TypeScriptErrorHandlingQuestion
   single:
     - TypeScriptFrameworkQuestion
-    - DatabasesQuestion
-    - TypeScriptDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - TypeScriptDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - TypeScriptDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - TypeScriptDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - TypeScriptDataAccessQuestion
+      - DataStoresQuestion
     frontend/ui:
       - TypeScriptFrameworkQuestion
     frontend/e2e: []
@@ -99,21 +95,16 @@ javascript:
     - TypeScriptErrorHandlingQuestion
   single:
     - TypeScriptFrameworkQuestion
-    - DatabasesQuestion
-    - TypeScriptDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - TypeScriptDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - TypeScriptDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - TypeScriptDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - TypeScriptDataAccessQuestion
+      - DataStoresQuestion
     frontend/ui:
       - TypeScriptFrameworkQuestion
     frontend/e2e: []
@@ -128,21 +119,16 @@ go:
     - GoLayoutStyleQuestion
     - GoErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - GoDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - GoDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - GoDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - GoDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - GoDataAccessQuestion
+      - DataStoresQuestion
 
 rust:
   core:
@@ -155,21 +141,16 @@ rust:
     - RustLayoutStyleQuestion
     - RustErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - RustDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - RustDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - RustDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - RustDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - RustDataAccessQuestion
+      - DataStoresQuestion
 
 java:
   core:
@@ -182,21 +163,16 @@ java:
     - JavaLayoutStyleQuestion
     - JavaErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - JavaDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - JavaDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - JavaDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - JavaDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - JavaDataAccessQuestion
+      - DataStoresQuestion
 
 csharp:
   core:
@@ -212,23 +188,18 @@ csharp:
     - CSharpErrorHandlingQuestion
   single:
     - CSharpFrameworkQuestion
-    - DatabasesQuestion
-    - CSharpDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
       - CSharpFrameworkQuestion
-      - DatabasesQuestion
-      - CSharpDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
       - CSharpFrameworkQuestion
-      - DatabasesQuestion
-      - CSharpDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - CSharpDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - CSharpDataAccessQuestion
+      - DataStoresQuestion
 
 ruby:
   core:
@@ -241,21 +212,16 @@ ruby:
     - RubyLayoutStyleQuestion
     - RubyErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - RubyDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - RubyDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - RubyDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - RubyDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - RubyDataAccessQuestion
+      - DataStoresQuestion
 
 php:
   core:
@@ -270,21 +236,16 @@ php:
     - PhpLayoutStyleQuestion
     - PhpErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - PhpDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - PhpDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - PhpDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - PhpDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - PhpDataAccessQuestion
+      - DataStoresQuestion
 
 swift:
   core:
@@ -299,21 +260,16 @@ swift:
     - SwiftLayoutStyleQuestion
     - SwiftErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - SwiftDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - SwiftDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - SwiftDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - SwiftDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - SwiftDataAccessQuestion
+      - DataStoresQuestion
 
 kotlin:
   core:
@@ -326,21 +282,16 @@ kotlin:
     - KotlinLayoutStyleQuestion
     - KotlinErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - KotlinDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - KotlinDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - KotlinDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - KotlinDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - KotlinDataAccessQuestion
+      - DataStoresQuestion
 
 scala:
   core:
@@ -353,21 +304,16 @@ scala:
     - ScalaLayoutStyleQuestion
     - ScalaErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - ScalaDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - ScalaDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - ScalaDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - ScalaDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - ScalaDataAccessQuestion
+      - DataStoresQuestion
 
 elixir:
   core:
@@ -380,21 +326,16 @@ elixir:
     - ElixirLayoutStyleQuestion
     - ElixirErrorHandlingQuestion
   single:
-    - DatabasesQuestion
-    - ElixirDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
-      - DatabasesQuestion
-      - ElixirDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
-      - DatabasesQuestion
-      - ElixirDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - ElixirDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - ElixirDataAccessQuestion
+      - DataStoresQuestion
 
 elm:
   core:
@@ -431,23 +372,18 @@ fsharp:
     - FSharpErrorHandlingQuestion
   single:
     - FSharpFrameworkQuestion
-    - DatabasesQuestion
-    - FSharpDataAccessQuestion
+    - DataStoresQuestion
   fungible:
     backend/api:
       - FSharpFrameworkQuestion
-      - DatabasesQuestion
-      - FSharpDataAccessQuestion
+      - DataStoresQuestion
     backend/worker:
       - FSharpFrameworkQuestion
-      - DatabasesQuestion
-      - FSharpDataAccessQuestion
+      - DataStoresQuestion
     backend/cli:
-      - DatabasesQuestion
-      - FSharpDataAccessQuestion
+      - DataStoresQuestion
     backend/data:
-      - DatabasesQuestion
-      - FSharpDataAccessQuestion
+      - DataStoresQuestion
 
 dart:
   core:
@@ -504,13 +440,12 @@ terraform:
     - TerraformLinterQuestion
   fungible: []
 
-# SQL *is* the data layer, so its database and data-access questions are core
+# SQL *is* the data layer, so its data-stores group (stores, then access layer per store) is core
 # (asked in every flow), not per-folder (PRO-177).
 sql:
   core:
     - SqlDialectQuestion
-    - DatabasesQuestion
-    - SqlDataAccessQuestion
+    - DataStoresQuestion
     - SqlTestFrameworkQuestion
     - CoverageTargetsQuestion
   fungible: []

@@ -20,7 +20,6 @@ from prompticorn.questions.language import (
 from prompticorn.questions.runner import ask_question, run_questions, spec_key_for
 
 DB_QUESTION = "Which database(s) does this folder use?"
-ACCESS_QUESTION = "Which data access / query layer(s) does this folder use?"
 SEEDED_KEYS = {"language", "type", "subtype", "folder"}
 
 
@@ -159,16 +158,16 @@ class TestSingleLanguageFlow:
     def test_no_database_omits_data_access_key(self):
         select, asked = _scripted({"What is your primary language?": "go", DB_QUESTION: ["None"]})
         spec = HandleSingleLanguageQuestions(select).handle("single-language")["spec"]
-        assert "data_access" not in spec
-        assert ACCESS_QUESTION not in asked
+        assert spec["data_stores"] == []
+        assert not any("access layer" in question for question in asked)
 
     def test_database_asks_data_access(self):
         select, asked = _scripted(
             {"What is your primary language?": "go", DB_QUESTION: ["PostgreSQL"]}
         )
         spec = HandleSingleLanguageQuestions(select).handle("single-language")["spec"]
-        assert spec["data_access"]
-        assert ACCESS_QUESTION in asked
+        assert spec["data_stores"][0]["access_layers"]
+        assert "Which access layer(s) does PostgreSQL use?" in asked
 
 
 class TestMonorepoFolderFlow:
@@ -197,8 +196,8 @@ class TestMonorepoFolderFlow:
         calls, answers = folder_flow
         answers[DB_QUESTION] = ["None"]
         spec = _ask_language_questions_for_folder(self._backend())
-        assert "data_access" not in spec
-        assert ACCESS_QUESTION not in [c["question"] for c in calls]
+        assert spec["data_stores"] == []
+        assert not any("access layer" in c["question"] for c in calls)
 
     def test_database_asks_data_access(self, folder_flow):
         from prompticorn.cli import _ask_language_questions_for_folder
@@ -206,17 +205,17 @@ class TestMonorepoFolderFlow:
         calls, answers = folder_flow
         answers[DB_QUESTION] = ["PostgreSQL"]
         spec = _ask_language_questions_for_folder(self._backend())
-        assert spec["data_access"]
-        assert ACCESS_QUESTION in [c["question"] for c in calls]
+        assert spec["data_stores"][0]["access_layers"]
+        assert "Which access layer(s) does PostgreSQL use?" in [c["question"] for c in calls]
 
-    def test_seeded_data_access_is_removed_when_skipped(self, folder_flow):
+    def test_stale_data_stores_are_replaced_by_the_answer(self, folder_flow):
         from prompticorn.cli import _ask_language_questions_for_folder
 
         _, answers = folder_flow
         answers[DB_QUESTION] = ["None"]
         folder = self._backend()
-        folder["data_access"] = ["SQLAlchemy"]
-        assert "data_access" not in _ask_language_questions_for_folder(folder)
+        folder["data_stores"] = [{"store": "Redis", "category": "cache", "access_layers": []}]
+        assert _ask_language_questions_for_folder(folder)["data_stores"] == []
 
     def test_monorepo_honours_defaults_and_none_index(self, folder_flow):
         from prompticorn.cli import _ask_language_questions_for_folder

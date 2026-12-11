@@ -109,9 +109,10 @@ class TestSingleLanguageOnlyQuestions:
         spec = HandleSingleLanguageQuestions(select).handle("single-language")["spec"]
 
         assert spec["framework"] == "Blazor"
-        assert spec["databases"] == ["PostgreSQL", "Redis"]
-        assert spec["data_access"]
-        assert "Which data access / query layer(s) does this folder use?" in asked
+        assert [item["store"] for item in spec["data_stores"]] == ["PostgreSQL", "Redis"]
+        assert spec["data_stores"][0]["access_layers"]
+        assert "databases" not in spec
+        assert "Which access layer(s) does PostgreSQL use?" in asked
 
     def test_no_database_skips_data_access(self):
         select, asked = _scripted_selector(
@@ -119,9 +120,9 @@ class TestSingleLanguageOnlyQuestions:
         )
         spec = HandleSingleLanguageQuestions(select).handle("single-language")["spec"]
 
-        assert spec["databases"] == []
+        assert spec["data_stores"] == []
         assert "data_access" not in spec
-        assert not any("data access" in question for question in asked)
+        assert not any("access layer" in question for question in asked)
 
     def test_new_tooling_answers_land_under_template_keys(self):
         select, _asked = _scripted_selector(
