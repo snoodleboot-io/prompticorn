@@ -114,6 +114,10 @@ class KiloLayout(ToolLayout):
 class ClineLayout(ToolLayout):
     """.clinerules: single concatenated file."""
 
+    # The builder's write_rules_files starts the file with the core
+    # conventions once; agent blocks are appended after it (PRO-172).
+    writes_rules = True
+
     def write_agent(
         self, output: Path, agent_name: str, content: str | dict[str, Any]
     ) -> list[str]:
@@ -127,6 +131,10 @@ class ClineLayout(ToolLayout):
 class CursorLayout(ToolLayout):
     """.cursorrules: single concatenated file."""
 
+    # The builder's write_rules_files starts the file with the core
+    # conventions once; agent blocks are appended after it (PRO-172).
+    writes_rules = True
+
     def write_agent(
         self, output: Path, agent_name: str, content: str | dict[str, Any]
     ) -> list[str]:
@@ -139,6 +147,10 @@ class CursorLayout(ToolLayout):
 
 class CopilotLayout(ToolLayout):
     """.github/copilot-instructions.md: concatenated; flat skill files."""
+
+    # The builder's write_rules_files starts the file with the core
+    # conventions once; agent blocks are appended after it (PRO-172).
+    writes_rules = True
 
     def write_agent(
         self, output: Path, agent_name: str, content: str | dict[str, Any]

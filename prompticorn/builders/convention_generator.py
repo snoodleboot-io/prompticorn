@@ -139,16 +139,29 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     return context
 
 
-def generate_core_convention(
+#: The core convention sources, in emission order: (heading, unit name).
+CORE_CONVENTION_SECTIONS: tuple[tuple[str, str], ...] = (
+    ("# System Instructions", "system"),
+    ("# General Conventions", "conventions"),
+    ("# Session Management", "session"),
+)
+
+#: Separator between core sections in the combined general.md.
+CORE_SECTION_SEPARATOR = "\n\n---\n\n"
+
+
+def generate_core_sections(
     repository_type: str = "",
     project: dict[str, Any] | None = None,
     primary_language: str = "",
     primary_spec: dict[str, Any] | None = None,
     specs: list[dict[str, Any]] | None = None,
-) -> str:
-    """Generate core general.md convention file.
+) -> list[tuple[str, str]]:
+    """Render each core convention source on its own.
 
-    Combines system.md, conventions.md, and session.md into one file.
+    Same rendering as :func:`generate_core_convention`, but kept apart so a
+    builder with a per-file size budget (Windsurf's ~12k rule cap) can place
+    the sections in separate files instead of one oversize file (PRO-183).
 
     Args:
         repository_type: Repository type from config (e.g. 'single-language',
@@ -167,7 +180,8 @@ def generate_core_convention(
             ``[primary_spec]`` for callers that only know the primary spec.
 
     Returns:
-        Content for .claude/conventions/core/general.md
+        ``(unit_name, text)`` per present source, where ``text`` starts with
+        the section's ``# Heading``.
     """
     environment = _get_convention_environment()
     project = project or {}
@@ -196,18 +210,49 @@ def generate_core_convention(
         source = strip_source_header_comments(text)
         return environment.from_string(source).render(**context)
 
-    sections = []
-
-    for heading, unit_name in (
-        ("# System Instructions", "system"),
-        ("# General Conventions", "conventions"),
-        ("# Session Management", "session"),
-    ):
+    sections: list[tuple[str, str]] = []
+    for heading, unit_name in CORE_CONVENTION_SECTIONS:
         text = read_core_convention(unit_name)
         if text is not None:
-            sections.append(f"{heading}\n\n" + _render_section(text))
+            sections.append((unit_name, f"{heading}\n\n" + _render_section(text)))
+    return sections
 
-    return "\n\n---\n\n".join(sections)
+
+def generate_core_convention(
+    repository_type: str = "",
+    project: dict[str, Any] | None = None,
+    primary_language: str = "",
+    primary_spec: dict[str, Any] | None = None,
+    specs: list[dict[str, Any]] | None = None,
+) -> str:
+    """Generate core general.md convention file.
+
+    Combines system.md, conventions.md, and session.md into one file.
+
+    Args:
+        repository_type: Repository type from config (e.g. 'single-language',
+            'multi-language-monorepo') used to populate the core conventions.
+        project: Project-level settings (commit_style, pr_size, deploy_target)
+            used to populate the core conventions.
+        primary_language: Primary project language, used to render the standard
+            source-tree layout for that language.
+        primary_spec: Primary folder/language spec. The database/orm,
+            error_handling and layout_style template vars are derived from this
+            spec's per-folder values (databases / data_access lists are
+            comma-joined into the scalar template vars).
+        specs: See :func:`generate_core_sections`.
+
+    Returns:
+        Content for .claude/conventions/core/general.md
+    """
+    sections = generate_core_sections(
+        repository_type=repository_type,
+        project=project,
+        primary_language=primary_language,
+        primary_spec=primary_spec,
+        specs=specs,
+    )
+    return CORE_SECTION_SEPARATOR.join(text for _, text in sections)
 
 
 def generate_language_convention(language: str, spec: dict[str, Any] | None = None) -> str | None:

@@ -2,18 +2,21 @@
 
 import unittest
 import warnings
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
 
 from prompticorn.builders.base import BuildOptions
+from prompticorn.builders.convention_generator import generate_core_sections
 from prompticorn.builders.layouts import get_layout
 from prompticorn.builders.windsurf_builder import (
     _RULE_CHAR_LIMIT,
     WindsurfBuilder,
     WindsurfRuleBudgetWarning,
     _rule,
+    _split_markdown,
     _warn_if_over_budget,
     workflow_to_windsurf,
 )
@@ -110,27 +113,14 @@ class TestWindsurfLayout(unittest.TestCase):
 class TestWindsurfCharCap(unittest.TestCase):
     """PRO-61: keep the always-on budget safe and warn on the ~12k per-file cap."""
 
-    def test_oversize_core_is_model_decision_not_always_on(self) -> None:
-        # The real core conventions exceed 12k, so it must not sit always-on
-        # (which would blow the 12k always-on budget) — it becomes description-triggered.
-        with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                WindsurfBuilder().write_rules_files(root, {"spec": {"language": "python"}})
-            core = (root / ".windsurf/rules/conventions-core.md").read_text()
-            self.assertEqual(_frontmatter(core)["trigger"], "model_decision")
-
     def test_oversize_rule_raises_budget_warning(self) -> None:
-        with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            with warnings.catch_warnings(record=True) as caught:
-                warnings.simplefilter("always")
-                WindsurfBuilder().write_rules_files(root, {"spec": {"language": "python"}})
-            self.assertTrue(
-                any(issubclass(w.category, WindsurfRuleBudgetWarning) for w in caught),
-                "expected a WindsurfRuleBudgetWarning for the oversize core rule",
-            )
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            _warn_if_over_budget(".windsurf/rules/x.md", "x" * (_RULE_CHAR_LIMIT + 1))
+        self.assertTrue(
+            any(issubclass(w.category, WindsurfRuleBudgetWarning) for w in caught),
+            "expected a WindsurfRuleBudgetWarning for an oversize rule",
+        )
 
     def test_within_budget_content_is_always_on_and_silent(self) -> None:
         # A small rule fits: always-on, no warning.
@@ -140,6 +130,105 @@ class TestWindsurfCharCap(unittest.TestCase):
             warnings.simplefilter("always")
             _warn_if_over_budget(".windsurf/rules/x.md", rule)
         self.assertEqual([w for w in caught if issubclass(w.category, WindsurfRuleBudgetWarning)], [])
+
+
+
+class TestWindsurfCoreRuleBudget(unittest.TestCase):
+    """PRO-183: the always-on core rule fits the cap, and no content is dropped."""
+
+    def _build(self, variant: str, root: Path) -> list:
+        from prompticorn.prompt_builder import get_prompt_builder
+
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            get_prompt_builder("windsurf").build(
+                root,
+                {
+                    "variant": variant,
+                    "repository": {"type": "single-language"},
+                    "spec": {"language": "python"},
+                    "active_personas": ["backend_software_engineer"],
+                },
+                dry_run=False,
+            )
+        return [w for w in caught if issubclass(w.category, WindsurfRuleBudgetWarning)]
+
+    def test_core_rule_within_cap_for_both_variants(self) -> None:
+        for variant in ("minimal", "verbose"):
+            with self.subTest(variant=variant), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                budget_warnings = self._build(variant, root)
+                core = (root / ".windsurf/rules/conventions-core.md").read_text()
+                self.assertLessEqual(len(core), _RULE_CHAR_LIMIT)
+                self.assertEqual(_frontmatter(core)["trigger"], "always_on")
+                # Only the core rule is always-on, so it is the whole
+                # always-on aggregate.
+                always_on = [
+                    rule
+                    for rule in root.glob(".windsurf/rules/*.md")
+                    if _frontmatter(rule.read_text())["trigger"] == "always_on"
+                ]
+                self.assertEqual([r.name for r in always_on], ["conventions-core.md"])
+                for rule in root.glob(".windsurf/rules/*.md"):
+                    self.assertLessEqual(len(rule.read_text()), _RULE_CHAR_LIMIT, rule.name)
+                self.assertEqual(budget_warnings, [])
+
+    def test_split_core_keeps_every_line(self) -> None:
+        config = {"repository": {"type": "single-language"}, "spec": {"language": "python"}}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            written = WindsurfBuilder().write_rules_files(root, config)
+            core_rules = [w for w in written if "/conventions-core" in w]
+            self.assertGreater(len(core_rules), 1)
+            emitted = Counter()
+            for rel in core_rules:
+                emitted.update((root / rel).read_text().split("---\n", 2)[2].splitlines())
+        # Every line of every section (the "---" between sections becomes a
+        # file boundary, so it is not compared).
+        source = Counter()
+        for _, text in generate_core_sections(
+            repository_type="single-language",
+            primary_language="python",
+            primary_spec={"language": "python"},
+        ):
+            source.update(text.splitlines())
+        missing = source - emitted
+        self.assertEqual(missing, Counter())
+
+    def test_core_rule_indexes_on_demand_rules(self) -> None:
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            written = WindsurfBuilder().write_rules_files(root, {"spec": {"language": "python"}})
+            core = (root / ".windsurf/rules/conventions-core.md").read_text()
+            for rel in written:
+                name = Path(rel).name
+                if name.startswith("conventions-core-"):
+                    self.assertIn(f"`{name}`", core)
+                    self.assertEqual(
+                        _frontmatter((root / rel).read_text())["trigger"], "model_decision"
+                    )
+
+
+class TestSplitMarkdown(unittest.TestCase):
+    def test_round_trips_and_respects_limit(self) -> None:
+        text = "\n".join(f"## Section {i}\n\n" + "word " * 60 for i in range(20))
+        chunks = _split_markdown(text, 1000)
+        self.assertGreater(len(chunks), 1)
+        self.assertEqual("\n".join(chunks), text)
+        self.assertTrue(all(len(c) <= 1000 for c in chunks))
+        self.assertTrue(all(c.startswith("## Section") for c in chunks))
+
+    def test_does_not_cut_at_headings_inside_code_fences(self) -> None:
+        fenced = "```markdown\n## Not a heading\n" + "x\n" * 50 + "```"
+        text = f"## Real\n\n{fenced}\n## Next\n\nbody"
+        chunks = _split_markdown(text, len(f"## Real\n\n{fenced}"))
+        self.assertEqual(chunks, [f"## Real\n\n{fenced}", "## Next\n\nbody"])
+
+    def test_oversize_block_is_split_by_lines(self) -> None:
+        text = "## Big\n" + "\n".join("line " * 10 for _ in range(100))
+        chunks = _split_markdown(text, 500)
+        self.assertEqual("\n".join(chunks), text)
+        self.assertTrue(all(len(c) <= 500 for c in chunks))
 
 
 if __name__ == "__main__":

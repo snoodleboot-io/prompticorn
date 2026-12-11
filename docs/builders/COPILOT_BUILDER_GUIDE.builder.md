@@ -34,9 +34,7 @@ CopilotBuilder generates files with YAML metadata and markdown content:
 
 ```yaml
 ---
-applyTo:
-  - model: "code"
-  - parentAgents: []
+applyTo: '**'
 ---
 
 # Copilot Code Agent Instructions
@@ -108,9 +106,7 @@ print(output)
 
 ```yaml
 ---
-applyTo:
-  - model: code
-  - parentAgents: []
+applyTo: '**'
 ---
 
 # Copilot Code Agent Instructions
@@ -435,12 +431,14 @@ class BuildOptions:
 
 ### ApplyTo Metadata
 
-Copilot instructions use the `applyTo` field to specify where they apply:
+Copilot instructions use the `applyTo` field — a comma-separated glob
+string — to name the files they apply to. Agent blocks take their glob from
+`Registry.copilot_apply` (`'**'` when the agent is not mapped); the core
+conventions block at the top of `.github/copilot-instructions.md` uses
+`'**'`, and each configured language's conventions use `'**/*.<ext>'`:
 
 ```yaml
-applyTo:
-  - model: "code"              # Apply to code mode
-  - parentAgents: []           # Root agent (no parent)
+applyTo: '**/*.test.*,**/*.spec.*,**/tests/**'   # the test agent
 ```
 
 ### When to Use Variants
@@ -580,8 +578,8 @@ path = Path(".github/instructions/code.md")
 # Verify YAML frontmatter
 instructions = builder.build(agent, options)
 # Should start with: ---
-#                   applyTo:
-#                   ...
+#                   applyTo: '**'
+#                   ---
 ```
 
 ### Issue: Subagents not available to Copilot
@@ -647,8 +645,8 @@ def build(self, agent: Agent, options: BuildOptions) -> str:
 def _build_frontmatter(self, agent: Agent) -> dict[str, Any]:
     """Build YAML frontmatter with applyTo metadata."""
 
-def _build_apply_to_list(self, agent: Agent) -> list[dict[str, Any]]:
-    """Build the applyTo list for Copilot context."""
+def _build_apply_to(self, agent: Agent) -> str:
+    """The applyTo glob for the agent (Registry.copilot_apply, else '**')."""
 
 def _format_header(self, agent: Agent) -> str:
     """Format header for Copilot instructions."""

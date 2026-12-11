@@ -660,9 +660,7 @@ Process is in: `docs/skills/code-review-audit.md`
 
 ```markdown
 ---
-applyTo:
-  - model: "code"
-  - parentAgents: []
+applyTo: '**'
 ---
 
 # Copilot Code Agent Instructions
@@ -773,9 +771,7 @@ Restrictions:
 
 ```markdown
 ---
-applyTo:
-  - model: "code-test"
-  - parentAgents: ["code"]
+applyTo: '**'
 ---
 
 # Copilot Code-Test Subagent Instructions

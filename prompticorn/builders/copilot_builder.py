@@ -7,25 +7,40 @@ into GitHub Copilot instructions files with YAML frontmatter and markdown sectio
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from prompticorn.builders.base import Builder, BuildOptions
 from prompticorn.builders.builder import Builder as LegacyBuilder
 from prompticorn.builders.errors import BuilderValidationError
+from prompticorn.builders.single_file_preamble import (
+    core_sections,
+    language_sections,
+    render_section,
+    write_preamble,
+)
+from prompticorn.builders.windsurf_builder import _LANG_EXT
 from prompticorn.ir.loaders import CoreFilesLoader
 from prompticorn.ir.models import Agent
+from prompticorn.registry import registry
+
+#: The single file every agent block is appended to.
+COPILOT_INSTRUCTIONS_PATH = ".github/copilot-instructions.md"
 
 
 class CopilotBuilder(Builder):
     """Builder for GitHub Copilot instructions files.
 
-    Generates `.github/instructions/{mode}.md` files with YAML frontmatter
-    containing applyTo metadata and markdown sections for system prompts,
-    tools, skills, workflows, and subagents.
+    Generates agent blocks for the single ``.github/copilot-instructions.md``
+    file: a YAML frontmatter whose ``applyTo`` is a glob string (from
+    ``Registry.copilot_apply``, ``'**'`` for unmapped agents) followed by
+    markdown sections for system prompts, tools, skills, workflows, and
+    subagents. The core conventions are written once at the top of the file by
+    ``write_rules_files`` (``applyTo: '**'``), with each configured language's
+    conventions scoped to ``'**/*.<ext>'``.
 
     Output Format:
         ---
-        applyTo:
-          - model: "code"
-          - parentAgents: []
+        applyTo: '**'
         ---
 
         # Copilot Code Agent Instructions
@@ -68,8 +83,9 @@ class CopilotBuilder(Builder):
     def build(self, agent: Agent, options: BuildOptions, config: dict | None = None) -> str:
         """Build a GitHub Copilot instructions file.
 
-        Includes core system, conventions, and language-specific conventions files
-        if language is specified in config.
+        Core system, conventions, session and language conventions are not part
+        of an agent block: ``write_rules_files`` writes them once at the top of
+        the shared output file (PRO-172).
 
         Args:
             agent: The Agent IR model to build from
@@ -102,31 +118,8 @@ class CopilotBuilder(Builder):
         # Compose markdown output
         markdown_sections = []
 
-        # Load and include core files if language is available
-        if config:
-            # Extract language (handles both single-language dict and multi-language-monorepo list)
-            spec = config.get("spec")
-            if isinstance(spec, dict):
-                language = spec.get("language")
-            elif isinstance(spec, list) and len(spec) > 0:
-                language = spec[0].get("language")
-            else:
-                language = None
-            if language:
-                core_files = self.core_loader.get_core_files(language, config)
-                # Order: system, conventions, session, language-specific
-                for key in ["system", "conventions", "session"]:
-                    if key in core_files:
-                        markdown_sections.append(f"## {key.capitalize()}\n")
-                        markdown_sections.append(core_files[key])
-                        markdown_sections.append("")
-
-                # Add language conventions if available
-                lang_key = f"conventions_{language}"
-                if lang_key in core_files:
-                    markdown_sections.append(f"## {language.capitalize()} Conventions\n")
-                    markdown_sections.append(core_files[lang_key])
-                    markdown_sections.append("")
+        # Core files are not inlined here: they go into the single output
+        # file once, ahead of every agent, via write_rules_files (PRO-172).
 
         # 1. Header with agent name
         markdown_sections.append(self._format_header(agent))
@@ -162,6 +155,38 @@ class CopilotBuilder(Builder):
 
         # Compose YAML frontmatter + markdown
         return self._compose_yaml_markdown(frontmatter, markdown_content)
+
+    def write_rules_files(self, output_dir: Path, config: dict | None = None) -> list[str]:
+        """Start ``.github/copilot-instructions.md`` with the core conventions, once.
+
+        The build calls this before appending any agent block, so the core
+        files (and conventions for every configured language) appear exactly
+        once in the file instead of once per agent (PRO-172).
+
+        Args:
+            output_dir: Root output directory.
+            config: Build configuration (``spec`` selects the languages).
+
+        Returns:
+            ``[".github/copilot-instructions.md"]`` when a preamble was written,
+            else ``[]``.
+        """
+        blocks: list[str] = []
+        core = [
+            render_section(heading, body)
+            for heading, body in core_sections(self.core_loader, config)
+        ]
+        if core:
+            # Core applies everywhere; each language only to its own files,
+            # mirroring copilot-chat's .instructions.md globs (PRO-182).
+            blocks.append(_frontmatter_block({"applyTo": "**"}) + "\n\n" + "\n\n".join(core))
+        for language, heading, body in language_sections(self.core_loader, config):
+            blocks.append(
+                _frontmatter_block({"applyTo": _language_apply_to(language)})
+                + "\n\n"
+                + render_section(heading, body)
+            )
+        return write_preamble(output_dir, COPILOT_INSTRUCTIONS_PATH, "\n\n".join(blocks))
 
     def validate(self, agent: Agent) -> list[str]:
         """Validate an Agent IR model for Copilot.
@@ -204,45 +229,33 @@ class CopilotBuilder(Builder):
         return "copilot"
 
     def _build_frontmatter(self, agent: Agent) -> dict[str, Any]:
-        """Build YAML frontmatter with applyTo metadata.
+        """Build the agent block's YAML frontmatter.
 
         Args:
             agent: The Agent IR model
 
         Returns:
-            Dictionary of frontmatter fields with applyTo context list
+            ``{"applyTo": <glob string>}``
         """
-        apply_to_list = self._build_apply_to_list(agent)
+        return {"applyTo": self._build_apply_to(agent)}
 
-        return {
-            "applyTo": apply_to_list,
-        }
+    def _build_apply_to(self, agent: Agent) -> str:
+        """The ``applyTo`` glob for an agent's block (PRO-182).
 
-    def _build_apply_to_list(self, agent: Agent) -> list[dict[str, Any]]:
-        """Build the applyTo list for Copilot instructions.
-
-        The applyTo field specifies contexts where the instructions apply.
-        For Copilot, this typically includes:
-        - model: The agent/mode name
-        - parentAgents: List of parent agents (empty for root agents)
+        Copilot reads ``applyTo`` as a comma-separated glob string naming the
+        files an instruction applies to. Agents mapped in
+        ``Registry.copilot_apply`` get that glob (e.g. ``test`` ->
+        ``**/*.test.*,**/*.spec.*,**/tests/**``); every other agent applies to
+        ``'**'``. Agent identity is carried by the block's ``# Copilot <Name>
+        Agent Instructions`` heading, not by frontmatter.
 
         Args:
             agent: The Agent IR model
 
         Returns:
-            List of context dictionaries for applyTo field
+            A glob string.
         """
-        # Build base context with model name
-        contexts = [
-            {
-                "model": agent.name,
-            },
-            {
-                "parentAgents": [],
-            },
-        ]
-
-        return contexts
+        return registry.copilot_apply.get(agent.name, "**")
 
     def _format_header(self, agent: Agent) -> str:
         """Format the header for Copilot instructions.
@@ -344,34 +357,29 @@ class CopilotBuilder(Builder):
     def _compose_yaml_markdown(self, frontmatter: dict[str, Any], markdown_content: str) -> str:
         """Compose YAML frontmatter and markdown content.
 
-        The instructions field in the YAML frontmatter contains the full
-        instructions text. The markdown sections follow after the frontmatter.
-
         Args:
-            frontmatter: Dictionary of YAML frontmatter fields
+            frontmatter: Dictionary of YAML frontmatter fields (``applyTo`` glob)
             markdown_content: Markdown content string
 
         Returns:
-            Complete file content with YAML frontmatter and markdown
+            Complete block with YAML frontmatter and markdown
         """
-        yaml_lines = ["---"]
+        return f"{_frontmatter_block(frontmatter)}\n\n{markdown_content}"
 
-        # Add applyTo field
-        if "applyTo" in frontmatter:
-            yaml_lines.append("applyTo:")
-            for apply_to_item in frontmatter["applyTo"]:
-                for key, value in apply_to_item.items():
-                    if isinstance(value, list):
-                        if not value:  # Empty list
-                            yaml_lines.append(f"  - {key}: []")
-                        else:
-                            yaml_lines.append(f"  - {key}:")
-                            for item in value:
-                                yaml_lines.append(f"      - {item}")
-                    else:
-                        yaml_lines.append(f"  - {key}: {value}")
 
-        yaml_lines.append("---")
-        yaml_frontmatter = "\n".join(yaml_lines)
+def _frontmatter_block(frontmatter: dict[str, Any]) -> str:
+    """Serialize frontmatter as a ``---`` block.
 
-        return f"{yaml_frontmatter}\n\n{markdown_content}"
+    ``yaml.safe_dump`` quotes globs (``'**'``) so a leading ``*`` is not read
+    as a YAML alias.
+    """
+    if not frontmatter:
+        return "---\n---"
+    body = yaml.safe_dump(frontmatter, sort_keys=False, default_flow_style=False).strip()
+    return f"---\n{body}\n---"
+
+
+def _language_apply_to(language: str) -> str:
+    """``'**/*.<ext>'`` for a language with a known extension, else ``'**'``."""
+    ext = _LANG_EXT.get(language)
+    return f"**/*.{ext}" if ext else "**"

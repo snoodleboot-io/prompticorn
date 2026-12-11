@@ -9,6 +9,12 @@ from pathlib import Path
 from prompticorn.builders.base import Builder, BuildOptions
 from prompticorn.builders.builder import Builder as LegacyBuilder
 from prompticorn.builders.errors import BuilderValidationError
+from prompticorn.builders.single_file_preamble import (
+    core_sections,
+    language_sections,
+    render_section,
+    write_preamble,
+)
 from prompticorn.ir.loaders import CoreFilesLoader
 from prompticorn.ir.models import Agent
 
@@ -62,8 +68,9 @@ class ClineBuilder(Builder):
     def build(self, agent: Agent, options: BuildOptions, config: dict | None = None) -> str:
         """Build a Cline AI configuration file.
 
-        Includes core system, conventions, and language-specific conventions files
-        if language is specified in config.
+        Core system, conventions, session and language conventions are not part
+        of an agent block: ``write_rules_files`` writes them once at the top of
+        the shared output file (PRO-172).
 
         Args:
             agent: The Agent IR model to build from
@@ -93,31 +100,8 @@ class ClineBuilder(Builder):
         # Compose markdown output as prose (no YAML frontmatter)
         sections = []
 
-        # Load and include core files if language is available
-        if config:
-            # Extract language (handles both single-language dict and multi-language-monorepo list)
-            spec = config.get("spec")
-            if isinstance(spec, dict):
-                language = spec.get("language")
-            elif isinstance(spec, list) and len(spec) > 0:
-                language = spec[0].get("language")
-            else:
-                language = None
-            if language:
-                core_files = self.core_loader.get_core_files(language, config)
-                # Order: system, conventions, session, language-specific
-                for key in ["system", "conventions", "session"]:
-                    if key in core_files:
-                        sections.append(f"## {key.capitalize()}\n")
-                        sections.append(core_files[key])
-                        sections.append("")
-
-                # Add language conventions if available
-                lang_key = f"conventions_{language}"
-                if lang_key in core_files:
-                    sections.append(f"## {language.capitalize()} Conventions\n")
-                    sections.append(core_files[lang_key])
-                    sections.append("")
+        # Core files are not inlined here: they go into the single output
+        # file once, ahead of every agent, via write_rules_files (PRO-172).
 
         # 1. Header with agent name
         sections.append(self._format_header(agent))
@@ -150,6 +134,30 @@ class ClineBuilder(Builder):
         # Concatenate all sections
         markdown_content = "\n".join(sections).strip()
         return markdown_content
+
+    def write_rules_files(self, output_dir: Path, config: dict | None = None) -> list[str]:
+        """Start ``.clinerules`` with the core conventions, once.
+
+        The build calls this before appending any agent block, so the core
+        files (and conventions for every configured language) appear exactly
+        once in the file instead of once per agent (PRO-172).
+
+        Args:
+            output_dir: Root output directory.
+            config: Build configuration (``spec`` selects the languages).
+
+        Returns:
+            ``[".clinerules"]`` when a preamble was written, else ``[]``.
+        """
+        blocks = [
+            render_section(heading, body)
+            for heading, body in core_sections(self.core_loader, config)
+        ]
+        blocks += [
+            render_section(heading, body)
+            for _, heading, body in language_sections(self.core_loader, config)
+        ]
+        return write_preamble(output_dir, ".clinerules", "\n\n".join(blocks))
 
     def validate(self, agent: Agent) -> list[str]:
         """Validate an Agent IR model for Cline.

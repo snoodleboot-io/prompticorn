@@ -2,7 +2,7 @@
 
 Tests cover:
 - Initialization
-- YAML frontmatter generation with applyTo
+- YAML frontmatter generation with applyTo globs (PRO-182)
 - Markdown section composition
 - Agent validation
 - Component loading with variants
@@ -12,8 +12,12 @@ Tests cover:
 
 from pathlib import Path
 
+import yaml
+
+from prompticorn.builders.base import BuildOptions
 from prompticorn.builders.copilot_builder import CopilotBuilder
 from prompticorn.ir.models import Agent
+from prompticorn.registry import registry
 
 
 class TestCopilotBuilderInitialization:
@@ -109,48 +113,30 @@ class TestCopilotBuilderFrontmatter:
         frontmatter = builder._build_frontmatter(agent)
         assert "applyTo" in frontmatter
 
-    def test_apply_to_list_structure(self) -> None:
-        """Test applyTo list has correct structure."""
+    def test_apply_to_is_a_glob_string(self) -> None:
+        """applyTo holds a glob string, not agent metadata (PRO-182)."""
         agent = Agent(
             name="code",
             description="Code agent",
             system_prompt="You are a code assistant",
         )
+        apply_to = CopilotBuilder()._build_apply_to(agent)
+        assert apply_to == "**"
+
+    def test_apply_to_uses_registry_copilot_apply(self) -> None:
+        """Mapped agents take their glob from Registry.copilot_apply."""
         builder = CopilotBuilder()
-        apply_to_list = builder._build_apply_to_list(agent)
-        assert isinstance(apply_to_list, list)
-        assert len(apply_to_list) > 0
+        for name, glob in registry.copilot_apply.items():
+            agent = Agent(name=name, description=name, system_prompt=f"{name} agent")
+            assert builder._build_apply_to(agent) == glob
 
-    def test_apply_to_contains_model_name(self) -> None:
-        """Test applyTo contains model field with agent name."""
-        agent = Agent(
-            name="code",
-            description="Code agent",
-            system_prompt="You are a code assistant",
-        )
-        builder = CopilotBuilder()
-        apply_to_list = builder._build_apply_to_list(agent)
+    def test_unmapped_agent_applies_everywhere(self) -> None:
+        """An agent absent from copilot_apply falls back to '**'."""
+        agent = Agent(name="qa-tester", description="QA", system_prompt="QA agent")
+        assert CopilotBuilder()._build_apply_to(agent) == "**"
 
-        # Check that one of the items has "model" with "code"
-        has_model = any(item.get("model") == "code" for item in apply_to_list)
-        assert has_model
-
-    def test_apply_to_contains_parent_agents(self) -> None:
-        """Test applyTo contains parentAgents field."""
-        agent = Agent(
-            name="code",
-            description="Code agent",
-            system_prompt="You are a code assistant",
-        )
-        builder = CopilotBuilder()
-        apply_to_list = builder._build_apply_to_list(agent)
-
-        # Check that one of the items has "parentAgents"
-        has_parent_agents = any("parentAgents" in item for item in apply_to_list)
-        assert has_parent_agents
-
-    def test_frontmatter_structure_for_different_agents(self) -> None:
-        """Test frontmatter structure is consistent across different agents."""
+    def test_frontmatter_holds_no_agent_metadata(self) -> None:
+        """The old applyTo list of model/parentAgents dicts is gone."""
         agents = [
             Agent(name="code", description="Code", system_prompt="Code agent"),
             Agent(name="test", description="Test", system_prompt="Test agent"),
@@ -160,9 +146,17 @@ class TestCopilotBuilderFrontmatter:
         builder = CopilotBuilder()
         for agent in agents:
             frontmatter = builder._build_frontmatter(agent)
-            assert "applyTo" in frontmatter
-            assert isinstance(frontmatter["applyTo"], list)
-            assert len(frontmatter["applyTo"]) > 0
+            assert set(frontmatter) == {"applyTo"}
+            assert isinstance(frontmatter["applyTo"], str)
+
+    def test_built_block_frontmatter_parses_to_glob(self) -> None:
+        """The emitted YAML round-trips to a glob string."""
+        agent = Agent(name="test", description="Test", system_prompt="Test agent")
+        out = CopilotBuilder().build(agent, BuildOptions(variant="minimal"))
+        frontmatter = yaml.safe_load(out.split("---\n")[1])
+        assert frontmatter == {"applyTo": registry.copilot_apply["test"]}
+        assert "model:" not in out
+        assert "parentAgents" not in out
 
 
 class TestCopilotBuilderFormatting:
@@ -283,7 +277,7 @@ class TestCopilotBuilderComposition:
     def test_compose_yaml_markdown_structure(self) -> None:
         """Test composed output has correct structure."""
         builder = CopilotBuilder()
-        frontmatter = {"applyTo": [{"model": "code"}]}
+        frontmatter = {"applyTo": "**"}
         markdown = "# Header\n\nContent"
 
         result = builder._compose_yaml_markdown(frontmatter, markdown)
@@ -295,7 +289,7 @@ class TestCopilotBuilderComposition:
     def test_compose_includes_frontmatter_and_markdown(self) -> None:
         """Test composed output includes both frontmatter and markdown."""
         builder = CopilotBuilder()
-        frontmatter = {"applyTo": [{"model": "code"}]}
+        frontmatter = {"applyTo": "**"}
         markdown = "# Header\n\nContent"
 
         result = builder._compose_yaml_markdown(frontmatter, markdown)
@@ -307,7 +301,7 @@ class TestCopilotBuilderComposition:
     def test_compose_separates_yaml_from_markdown(self) -> None:
         """Test composed output properly separates YAML from markdown."""
         builder = CopilotBuilder()
-        frontmatter = {"applyTo": [{"model": "code"}]}
+        frontmatter = {"applyTo": "**"}
         markdown = "# Header"
 
         result = builder._compose_yaml_markdown(frontmatter, markdown)
@@ -319,34 +313,23 @@ class TestCopilotBuilderComposition:
         remainder = result[yaml_end + 4 :]
         assert "# Header" in remainder
 
-    def test_compose_with_empty_apply_to_list(self) -> None:
-        """Test composition with empty applyTo list."""
+    def test_compose_with_empty_frontmatter(self) -> None:
+        """Test composition with no frontmatter fields."""
         builder = CopilotBuilder()
-        frontmatter = {"applyTo": []}
-        markdown = "# Header"
-
-        result = builder._compose_yaml_markdown(frontmatter, markdown)
+        result = builder._compose_yaml_markdown({}, "# Header")
 
         # Should still produce valid output
-        assert "---" in result
+        assert result.startswith("---")
         assert "# Header" in result
 
-    def test_compose_with_multiple_apply_to_items(self) -> None:
-        """Test composition with multiple applyTo items."""
+    def test_compose_quotes_glob(self) -> None:
+        """A leading '*' must be quoted or YAML reads it as an alias."""
         builder = CopilotBuilder()
-        frontmatter = {
-            "applyTo": [
-                {"model": "code"},
-                {"parentAgents": []},
-            ]
-        }
-        markdown = "# Header"
-
-        result = builder._compose_yaml_markdown(frontmatter, markdown)
-
-        # Both items should be in output
-        assert "model:" in result
-        assert "parentAgents:" in result
+        result = builder._compose_yaml_markdown(
+            {"applyTo": "**/*.test.*,**/*.spec.*,**/tests/**"}, "# Header"
+        )
+        frontmatter = yaml.safe_load(result.split("---\n")[1])
+        assert frontmatter == {"applyTo": "**/*.test.*,**/*.spec.*,**/tests/**"}
 
 
 class TestCopilotBuilderMetadata:
@@ -418,7 +401,7 @@ class TestCopilotBuilderYAMLStructure:
     def test_yaml_composition_includes_frontmatter_delimiters(self) -> None:
         """Test composed YAML has proper delimiters."""
         builder = CopilotBuilder()
-        frontmatter = {"applyTo": [{"model": "code"}]}
+        frontmatter = {"applyTo": "**"}
         markdown = "# Header"
 
         result = builder._compose_yaml_markdown(frontmatter, markdown)
@@ -437,10 +420,8 @@ class TestCopilotBuilderYAMLStructure:
         )
         frontmatter = builder._build_frontmatter(agent)
 
-        # Verify applyTo is present and is a list
-        assert "applyTo" in frontmatter
-        assert isinstance(frontmatter["applyTo"], list)
-        assert len(frontmatter["applyTo"]) > 0
+        # Verify applyTo is present and is a glob string
+        assert frontmatter == {"applyTo": "**"}
 
 
 class TestCopilotBuilderIntegration:
@@ -481,15 +462,8 @@ class TestCopilotBuilderIntegration:
 
         for agent in agents:
             frontmatter = builder._build_frontmatter(agent)
-            assert "applyTo" in frontmatter
-            assert isinstance(frontmatter["applyTo"], list)
-
-            apply_to = frontmatter["applyTo"]
-            # Should have items with model and parentAgents
-            has_model = any("model" in item for item in apply_to)
-            has_parents = any("parentAgents" in item for item in apply_to)
-            assert has_model
-            assert has_parents
+            assert isinstance(frontmatter["applyTo"], str)
+            assert frontmatter["applyTo"].startswith("**")
 
     def test_section_formatting_coverage(self) -> None:
         """Test all section formatting methods work correctly."""
