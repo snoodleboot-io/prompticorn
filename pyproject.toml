@@ -48,6 +48,11 @@ Issues = "https://github.com/snoodleboot-io/prompticorn/issues"
 [project.scripts]
 prompticorn = "prompticorn.cli:cli"
 
+# Entry-point group for artifact providers (PRO-126). Packages register Python
+# classes here; they run on `prompticorn artifact generate <name>` and carry the
+# trust of any installed dependency. Intentionally empty in this package.
+[project.entry-points."prompticorn.artifact_providers"]
+
 [tool.hatch.version]
 path = "prompticorn/__about__.py"
 
