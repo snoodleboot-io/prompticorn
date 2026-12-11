@@ -2,11 +2,13 @@
   "go-single::aider::minimal": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CONVENTIONS.md": "91c534d4d1538761d43317cef96a426ff9536d05a32222f126f1d4ca74f75b4e"
   },
   "go-single::aider::verbose": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CONVENTIONS.md": "91c534d4d1538761d43317cef96a426ff9536d05a32222f126f1d4ca74f75b4e"
   },
   "go-single::amazonq::minimal": {
@@ -79,7 +81,8 @@
     ".amazonq/prompts/workflow-testing-patterns.md": "f68e2623b882d807ddf6aa3c2b8d9c18770f064dbf7125cdff83d8ae5d70204f",
     ".amazonq/rules/conventions-go.md": "f8d0da76748f55a7a324a4f9b11818384c07c89613e887815eb5320a9d8c90af",
     ".amazonq/rules/conventions.md": "a21efaee20ee8dcb4d8e387a95e671faf5d90c5657aadbf0d7f138c616c4c7c3",
-    ".prompticorn/provenance.json": "40ef9ba820b3689f3718d3888285be1160d2c8a5c630d161da3502dfc8a43fa6"
+    ".prompticorn/provenance.json": "40ef9ba820b3689f3718d3888285be1160d2c8a5c630d161da3502dfc8a43fa6",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "go-single::amazonq::verbose": {
     ".amazonq/cli-agents/ask.json": "33fb4c5463b3b11beb6c8465b8abb1d3f717e311faae4773ebe46dd8307225a5",
@@ -151,10 +154,12 @@
     ".amazonq/prompts/workflow-testing-patterns.md": "67fca7faceac906c8f70cee38ebc21cb42059941a9195dcf3408c7367c097af2",
     ".amazonq/rules/conventions-go.md": "f8d0da76748f55a7a324a4f9b11818384c07c89613e887815eb5320a9d8c90af",
     ".amazonq/rules/conventions.md": "a21efaee20ee8dcb4d8e387a95e671faf5d90c5657aadbf0d7f138c616c4c7c3",
-    ".prompticorn/provenance.json": "82daf1fe89fc0a99ac853ba40dd943a51c54ef00f6ab4373fbb3088a09d65962"
+    ".prompticorn/provenance.json": "82daf1fe89fc0a99ac853ba40dd943a51c54ef00f6ab4373fbb3088a09d65962",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "go-single::bedrock::minimal": {
     ".prompticorn/provenance.json": "130cf24ef5adf95b855bc9486e887f4044e9bd70db80ab6f132852ea90bb4461",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "381c4903d77c9c73112f0a0374b62106a61e8db9a456eadf713335b31416da16",
     "bedrock/cloudformation/agents.yaml": "0c998d712c39833e6ab6d7e26eb2a40614488deacdb5a8f1c03ed57c54c2e166",
@@ -178,6 +183,7 @@
   },
   "go-single::bedrock::verbose": {
     ".prompticorn/provenance.json": "130cf24ef5adf95b855bc9486e887f4044e9bd70db80ab6f132852ea90bb4461",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "381c4903d77c9c73112f0a0374b62106a61e8db9a456eadf713335b31416da16",
     "bedrock/cloudformation/agents.yaml": "0c998d712c39833e6ab6d7e26eb2a40614488deacdb5a8f1c03ed57c54c2e166",
@@ -356,6 +362,7 @@
     ".claude/workflows/workflow-scaling-patterns.md": "b0a257a3b58a98758f3082a70ca46f72b5fbba0fc8145bcd676ff36b5b9a12f9",
     ".claude/workflows/workflow-testing-patterns.md": "fc56fa1dfb9a1813db734b773a6695fc4da0a53439e4e1e14f9efb2ddfd47ef1",
     ".prompticorn/provenance.json": "5fa621f298e73bdd5504dd2c505188067e3a69184faad4744dec39bf38836531",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CLAUDE.md": "ae32329f1255cfeacf5875263765fe20034e6f8db385babf350dfbe1603edfc0"
   },
   "go-single::claude::verbose": {
@@ -515,6 +522,7 @@
     ".claude/workflows/workflow-scaling-patterns.md": "fd30d48467273083e17fa064f3203b27086d16473e25368f3b0d2715138f6a6a",
     ".claude/workflows/workflow-testing-patterns.md": "93f1d353cf1cba2db2326a81078cd91d351299c350326cdf6e68dab954efc505",
     ".prompticorn/provenance.json": "e87a68428c69894add34e00370b099cf975644887dc41b69bf2d5476c8a80a34",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CLAUDE.md": "ae32329f1255cfeacf5875263765fe20034e6f8db385babf350dfbe1603edfc0"
   },
   "go-single::cline::minimal": {
@@ -574,6 +582,7 @@
     ".cline/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".clinerules": "a0f242ccc134b3e40de351404cae38155911fff519866fd32c66372672161c25",
     ".prompticorn/provenance.json": "e9300afdd3e04f94e8cdf666ddcb94d7112c16bff2872bce71cc00a3575909f4",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::cline::verbose": {
@@ -633,6 +642,7 @@
     ".cline/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".clinerules": "abc6dbf675ea8e93d0cafeedd75c8067e10572eea6603eabe95794e1e88ef656",
     ".prompticorn/provenance.json": "9981a7811696499e50d32ed13002951741162c9dbf7a79f268e2d8702131e44b",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::codex::minimal": {
@@ -707,6 +717,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "f4c7609d74b5e7774efb093c210aeface28ef28234525bfd4edad9709ad59dbc",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::codex::verbose": {
@@ -781,6 +792,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "db1906c0566c9a36d787eb0bf1868726b4f47fa4f46a5346e3ad6875bb02d981",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::continue::minimal": {
@@ -853,7 +865,8 @@
     ".continue/rules/refactor.md": "2583e7306de435c85bb5cfff99beb5b9adfc3bc86aeca8fd2ffdce402b490ff9",
     ".continue/rules/review.md": "b8bff1b28968f4c620c88fd88c231f5de50aa41b45486b3f7e3a340145d19adf",
     ".continue/rules/test.md": "f372345589c16a4944a26a796680ee9ae6d6a8d49cb64fc4dde236ee9acd677f",
-    ".prompticorn/provenance.json": "95f72b204070871b7de23b6f5cd208b1d6c8199fc887d9e65fc2d4b0ffd1378c"
+    ".prompticorn/provenance.json": "95f72b204070871b7de23b6f5cd208b1d6c8199fc887d9e65fc2d4b0ffd1378c",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "go-single::continue::verbose": {
     ".continue/prompts/accessibility.md": "4e18704018ee1cdac9a106ea65a4217d0dab309277ed020a0274f739c5f2a5cf",
@@ -925,7 +938,8 @@
     ".continue/rules/refactor.md": "2583e7306de435c85bb5cfff99beb5b9adfc3bc86aeca8fd2ffdce402b490ff9",
     ".continue/rules/review.md": "b8bff1b28968f4c620c88fd88c231f5de50aa41b45486b3f7e3a340145d19adf",
     ".continue/rules/test.md": "f372345589c16a4944a26a796680ee9ae6d6a8d49cb64fc4dde236ee9acd677f",
-    ".prompticorn/provenance.json": "565f899d52c5a9b362b3c81bf674ea9ea511b2922e1fb3786f8cae2c7cba3b1c"
+    ".prompticorn/provenance.json": "565f899d52c5a9b362b3c81bf674ea9ea511b2922e1fb3786f8cae2c7cba3b1c",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "go-single::copilot-chat::minimal": {
     ".github/agents/ask.agent.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -997,7 +1011,8 @@
     ".github/prompts/workflow-performance-optimization.prompt.md": "724cdc0efd018c826262c38eacbed960e9f7373e6800cfd2b7586201586dd43b",
     ".github/prompts/workflow-scaling-patterns.prompt.md": "f5f8a0a185941bf1afd4f7e00938c4bdac8cb544f8309979a37dd8d515260f5f",
     ".github/prompts/workflow-testing-patterns.prompt.md": "2f5c77fb03e22584357098f0eb7544f039bede038739e87b0010982ea23a4bf5",
-    ".prompticorn/provenance.json": "fca9c7c87a7a9e34425bc4e68b41eb87de38e1259aaa492fd2c85f2aec010bf3"
+    ".prompticorn/provenance.json": "fca9c7c87a7a9e34425bc4e68b41eb87de38e1259aaa492fd2c85f2aec010bf3",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "go-single::copilot-chat::verbose": {
     ".github/agents/ask.agent.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -1069,7 +1084,8 @@
     ".github/prompts/workflow-performance-optimization.prompt.md": "9c1a749b2ab527f60a1684b5e09331de24999f257db2aec82fa948547d47652e",
     ".github/prompts/workflow-scaling-patterns.prompt.md": "15090974e97bf2658883ab6260e92d2494b6e24511164b4422636bd0475f0683",
     ".github/prompts/workflow-testing-patterns.prompt.md": "ff9549783203943931c8235f3edcd42c463dda6314ba57e73b499d27a29a6c38",
-    ".prompticorn/provenance.json": "c28669672357c3ce271db6d7ee0436667501cc1b25c325228f9345f703ca9ed4"
+    ".prompticorn/provenance.json": "c28669672357c3ce271db6d7ee0436667501cc1b25c325228f9345f703ca9ed4",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "go-single::copilot::minimal": {
     ".github/copilot-instructions.md": "a77313898c64d35f44cf72e51e9a57b57e7963bd10e7e25766fd005e55ab45cc",
@@ -1128,6 +1144,7 @@
     ".github/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".github/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "64f4067dcd06e7203faffc1772ce4efa0751806f155ef21c8d96ec273b6000d0",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::copilot::verbose": {
@@ -1187,6 +1204,7 @@
     ".github/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".github/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "b51b660d534faf255e9f98b27d764ba936aec5ddeb14fffceb520d7e00db9184",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::cursor::minimal": {
@@ -1246,6 +1264,7 @@
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".cursorrules": "0db24b684442c4365d580f45c1cc2ad35e6bc7d8a9ffa8f891b0ef06ae6b0a04",
     ".prompticorn/provenance.json": "59eeaed09e533c00a62e480a02969c8163c754f549f65f55af628a467d3bc4cd",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::cursor::verbose": {
@@ -1305,6 +1324,7 @@
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".cursorrules": "a711dfbaf5a4f504e6082f060df6b6add9d1d52782140502cf01f0ffc3b82c83",
     ".prompticorn/provenance.json": "75daf167053c8137992437ddfdab8274bb729286b53927e0e2520ff0703ab54c",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::gemini::minimal": {
@@ -1431,6 +1451,7 @@
     ".gemini/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "00dd5d3c29a4d02ed6d1772c41011695f4c34d70d28b1e202773cb672831ae46",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::gemini::verbose": {
@@ -1557,6 +1578,7 @@
     ".gemini/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "834f498dd44f656a2d0d0ad46ebff15b6bca0ad4906dc9540f9693917144004e",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::junie::minimal": {
@@ -1682,6 +1704,7 @@
     ".junie/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".junie/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "1c374346f310af06a078de967d58b87148d326dd0b16064281b4710db77bf3ca",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::junie::verbose": {
@@ -1807,6 +1830,7 @@
     ".junie/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".junie/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "3f70fdb41ae617a262f2bc0eb7a37415519d28bcd431c193205f720f6d8f1c33",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::kilo-cli::minimal": {
@@ -1826,6 +1850,7 @@
     ".opencode/agents/review.md": "07324d0958404d0e815ffe70d9435adbc648bf782edfa8f16d1096e4aa1d73de",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "d9c9c8b6d2110c03d8b4c9728b7da6281efaadb84950bbe8daa6131273345096",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::kilo-cli::verbose": {
@@ -1845,6 +1870,7 @@
     ".opencode/agents/review.md": "07324d0958404d0e815ffe70d9435adbc648bf782edfa8f16d1096e4aa1d73de",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "d9c9c8b6d2110c03d8b4c9728b7da6281efaadb84950bbe8daa6131273345096",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::kilo-ide::minimal": {
@@ -2012,6 +2038,7 @@
     ".kilo/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "280bb5b8c818c38eec6acfcfbc5bfae07d29fe73313e02ff4d10ea5f8697fe87",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::kilo-ide::verbose": {
@@ -2179,10 +2206,12 @@
     ".kilo/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "420547d4703eae003a0fd5081fd5a453f1588cdfb5db353c8ae888c8c164b8ad",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::roo::minimal": {
     ".prompticorn/provenance.json": "7ab1ae5c261a2779982493c97ae595856a0d1fb34949083f2920c3069d8c9a8d",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".roo/commands/accessibility.md": "e2747c5792ea7cc655b2ebea1a954fd53c243d91ee89730b10322149d64a2831",
     ".roo/commands/api-design.md": "0be08f948e5335f17b160d03b9a03e8b9262337562a20eaa83a4b269129b8bdb",
     ".roo/commands/async-workflow-execution.md": "817f9b3bd73f17d5cdc4b6ffc4baa84a9f8c145373df1cba5c3a1066adeadcde",
@@ -2309,6 +2338,7 @@
   },
   "go-single::roo::verbose": {
     ".prompticorn/provenance.json": "8954b4534bec14063027434ba9787478aa99a1df48f1f285a05beb32c2d6b94e",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".roo/commands/accessibility.md": "cbed2d09922b3b60034fefa0a3dc53e2b8a209593f59bea62c270d35d7fdd962",
     ".roo/commands/api-design.md": "3aee90e73d064ccacc0ff0c815c39a929561767407342a347db2c50156b6bc55",
     ".roo/commands/async-workflow-execution.md": "6246e5cc3abe5e5dbdbbc274f933b172e41cf00b9e15dce7d599409612bccc3c",
@@ -2435,6 +2465,7 @@
   },
   "go-single::windsurf::minimal": {
     ".prompticorn/provenance.json": "0d1d0f9f3a8cfbe0f1f148dddd31d6c2aee17cf5070165bfb77d1edcc9d9a1fa",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".windsurf/rules/conventions-core-general.md": "01892f5983f9637c48662194d48bae52ed111eaab41cbe7adfd9e0a187729511",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
@@ -2564,6 +2595,7 @@
   },
   "go-single::windsurf::verbose": {
     ".prompticorn/provenance.json": "b94ea69b0b3386b211f890febcda2ed0f8d9847779be8a48efc619505646134a",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".windsurf/rules/conventions-core-general.md": "01892f5983f9637c48662194d48bae52ed111eaab41cbe7adfd9e0a187729511",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
@@ -2762,6 +2794,7 @@
     ".agents/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "115dafd4c50fca0ee91de1110a294a8fec033cf78c18401974f10bb6d38ff5cd",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "go-single::zed::verbose": {
@@ -2835,16 +2868,19 @@
     ".agents/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".agents/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "8a24507bbd848769fc29a924120f9d423ed2cd27dc4936e78402080f68869b8a",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "1e3459134938c53ca22e78d993eeabe98a22224c60a6a4545b59a1819a8e97d2"
   },
   "monorepo::aider::minimal": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CONVENTIONS.md": "8ba8fcee4116142aad0af4ecc8b465fdf4325ec3ba811d17deb4231a02d35970"
   },
   "monorepo::aider::verbose": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CONVENTIONS.md": "8ba8fcee4116142aad0af4ecc8b465fdf4325ec3ba811d17deb4231a02d35970"
   },
   "monorepo::amazonq::minimal": {
@@ -2949,7 +2985,8 @@
     ".amazonq/rules/conventions-python.md": "0c340c38bfea2ab2ef9799a81f71bb49ffecf54509e3785daa7a27c0ae8479f0",
     ".amazonq/rules/conventions-typescript.md": "9030ae23b2c628e6ff63db19d69695730914f435b2e1eeec2fcfb815ac80f9c0",
     ".amazonq/rules/conventions.md": "e33f62ac8266febe2605b99ce6323ec78b379fc1097a3ffbb119bc68ec2b1b7a",
-    ".prompticorn/provenance.json": "900f6ea31d742e393089f3c7cb3535a55ab8352a9ae8862559bd780905b0360b"
+    ".prompticorn/provenance.json": "900f6ea31d742e393089f3c7cb3535a55ab8352a9ae8862559bd780905b0360b",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "monorepo::amazonq::verbose": {
     ".amazonq/cli-agents/ask.json": "33fb4c5463b3b11beb6c8465b8abb1d3f717e311faae4773ebe46dd8307225a5",
@@ -3053,10 +3090,12 @@
     ".amazonq/rules/conventions-python.md": "0c340c38bfea2ab2ef9799a81f71bb49ffecf54509e3785daa7a27c0ae8479f0",
     ".amazonq/rules/conventions-typescript.md": "9030ae23b2c628e6ff63db19d69695730914f435b2e1eeec2fcfb815ac80f9c0",
     ".amazonq/rules/conventions.md": "e33f62ac8266febe2605b99ce6323ec78b379fc1097a3ffbb119bc68ec2b1b7a",
-    ".prompticorn/provenance.json": "8ed4bd2640d4d41324398f75d51f4dc30bb2226c8caffd45c2bfeaf063f0e0c9"
+    ".prompticorn/provenance.json": "8ed4bd2640d4d41324398f75d51f4dc30bb2226c8caffd45c2bfeaf063f0e0c9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "monorepo::bedrock::minimal": {
     ".prompticorn/provenance.json": "868b96c76b6a2ed35c3785e3044b57a508026395923db5fdbd012f7acbb5aa0b",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "5931a6c13c229a42d3976a508b1f3e02d53559e57a52706398158bcae5d15b83",
     "bedrock/cloudformation/agents.yaml": "97429264dce97df780dfc8085fd77fb90f1ad334deb7bf8eda635dea0e415e85",
@@ -3085,6 +3124,7 @@
   },
   "monorepo::bedrock::verbose": {
     ".prompticorn/provenance.json": "868b96c76b6a2ed35c3785e3044b57a508026395923db5fdbd012f7acbb5aa0b",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "5931a6c13c229a42d3976a508b1f3e02d53559e57a52706398158bcae5d15b83",
     "bedrock/cloudformation/agents.yaml": "97429264dce97df780dfc8085fd77fb90f1ad334deb7bf8eda635dea0e415e85",
@@ -3353,6 +3393,7 @@
     ".claude/workflows/workflow-security-in-workflows.md": "3b15ab5d755fd44bf60b80242a760fec64ed9da407af2dc29452712c027b8cfa",
     ".claude/workflows/workflow-testing-patterns.md": "fc56fa1dfb9a1813db734b773a6695fc4da0a53439e4e1e14f9efb2ddfd47ef1",
     ".prompticorn/provenance.json": "ee8865238d76b43afa06fecd5c441fed9f5ba7978ba528fabba20ac36f112144",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CLAUDE.md": "87799af2831f546f6ddcc73b63087c8e63e7ef4cfb61743e069c23e0eef81d83"
   },
   "monorepo::claude::verbose": {
@@ -3597,6 +3638,7 @@
     ".claude/workflows/workflow-security-in-workflows.md": "2e8a87791fb635b5b91106888131345fb1b359e2e3df1a3a38e1bcbd3d6da5aa",
     ".claude/workflows/workflow-testing-patterns.md": "93f1d353cf1cba2db2326a81078cd91d351299c350326cdf6e68dab954efc505",
     ".prompticorn/provenance.json": "dff2845e25f711e812811c3434deaa23f25d190cb952d8dff5733034f4d5a964",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CLAUDE.md": "87799af2831f546f6ddcc73b63087c8e63e7ef4cfb61743e069c23e0eef81d83"
   },
   "monorepo::cline::minimal": {
@@ -3685,6 +3727,7 @@
     ".cline/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".clinerules": "96c693a615b54b815cbad031817fa0dd651570a5e9939005ad0cbabd00bc8775",
     ".prompticorn/provenance.json": "d94e93f6367364c35daa8e45098dffce244658bade72d2bc683d98835af7cfce",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::cline::verbose": {
@@ -3773,6 +3816,7 @@
     ".cline/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
     ".clinerules": "bfc1a2d34afba26b8ad914898ea90d136662048a30c307857941b715d16bde4e",
     ".prompticorn/provenance.json": "b4d3aef6d37c251a9e1f8db9a4815b58ed4fad504458469aaf83d0526ff1673a",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::codex::minimal": {
@@ -3881,6 +3925,7 @@
     ".agents/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "c45c9ec7bdf265827e4dfed703211e93f6f97ee2e0aa5f8fd82d2d946eb521d7",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::codex::verbose": {
@@ -3989,6 +4034,7 @@
     ".agents/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "d1c865e0606cf058975a95fc6878d2587376dd33c8b1ded9dbf32162496a613a",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::continue::minimal": {
@@ -4093,7 +4139,8 @@
     ".continue/rules/review.md": "b8bff1b28968f4c620c88fd88c231f5de50aa41b45486b3f7e3a340145d19adf",
     ".continue/rules/security.md": "6c8e25d9d6b89a31b0d2cde6f08d3a684ace08a189833f1303c6af9c26819d7b",
     ".continue/rules/test.md": "f372345589c16a4944a26a796680ee9ae6d6a8d49cb64fc4dde236ee9acd677f",
-    ".prompticorn/provenance.json": "a86ef979083c62a382e85a30195e530ec5d4bfa7203ae7f31f5fea7a4565d13b"
+    ".prompticorn/provenance.json": "a86ef979083c62a382e85a30195e530ec5d4bfa7203ae7f31f5fea7a4565d13b",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "monorepo::continue::verbose": {
     ".continue/prompts/accessibility.md": "4e18704018ee1cdac9a106ea65a4217d0dab309277ed020a0274f739c5f2a5cf",
@@ -4197,7 +4244,8 @@
     ".continue/rules/review.md": "b8bff1b28968f4c620c88fd88c231f5de50aa41b45486b3f7e3a340145d19adf",
     ".continue/rules/security.md": "6c8e25d9d6b89a31b0d2cde6f08d3a684ace08a189833f1303c6af9c26819d7b",
     ".continue/rules/test.md": "f372345589c16a4944a26a796680ee9ae6d6a8d49cb64fc4dde236ee9acd677f",
-    ".prompticorn/provenance.json": "6d198107ca1c05c9cfed87a0396f05c77b547c17fa64bd68abfae5d9fc7522ca"
+    ".prompticorn/provenance.json": "6d198107ca1c05c9cfed87a0396f05c77b547c17fa64bd68abfae5d9fc7522ca",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "monorepo::copilot-chat::minimal": {
     ".github/agents/ask.agent.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -4301,7 +4349,8 @@
     ".github/prompts/workflow-scaling-patterns.prompt.md": "f5f8a0a185941bf1afd4f7e00938c4bdac8cb544f8309979a37dd8d515260f5f",
     ".github/prompts/workflow-security-in-workflows.prompt.md": "e8ab5014bd0914e9efed274fc592fb8b36d944b2a60d618f338dd6df0727df74",
     ".github/prompts/workflow-testing-patterns.prompt.md": "2f5c77fb03e22584357098f0eb7544f039bede038739e87b0010982ea23a4bf5",
-    ".prompticorn/provenance.json": "a9ec96b7cf2aebd7c9f45390f9e339d93c135c0347c1106224b66d2a25413f28"
+    ".prompticorn/provenance.json": "a9ec96b7cf2aebd7c9f45390f9e339d93c135c0347c1106224b66d2a25413f28",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "monorepo::copilot-chat::verbose": {
     ".github/agents/ask.agent.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -4405,7 +4454,8 @@
     ".github/prompts/workflow-scaling-patterns.prompt.md": "15090974e97bf2658883ab6260e92d2494b6e24511164b4422636bd0475f0683",
     ".github/prompts/workflow-security-in-workflows.prompt.md": "0c450a9aafd0ac748f4fa1b0dcfa1057ad476eaf0fd1779488f4febaacd0fae4",
     ".github/prompts/workflow-testing-patterns.prompt.md": "ff9549783203943931c8235f3edcd42c463dda6314ba57e73b499d27a29a6c38",
-    ".prompticorn/provenance.json": "914c33b739da552eb74887de4c76f884b4013f53ffa232313e2d40b18acb7b48"
+    ".prompticorn/provenance.json": "914c33b739da552eb74887de4c76f884b4013f53ffa232313e2d40b18acb7b48",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "monorepo::copilot::minimal": {
     ".github/copilot-instructions.md": "83389b9d0fd7bd741a63c929b65cafac0cdc254eeeff6e3e6b8021184a515dc8",
@@ -4493,6 +4543,7 @@
     ".github/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".github/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "e833a516e6f813f68858732018ba3b112b598273ead023c1bac32b6b937f146b",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::copilot::verbose": {
@@ -4581,6 +4632,7 @@
     ".github/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".github/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
     ".prompticorn/provenance.json": "0b7be0f79903cd129e5e98b605079ea6919819b79245bf55c6292f1a7a50d8e6",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::cursor::minimal": {
@@ -4669,6 +4721,7 @@
     ".cursor/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".cursorrules": "08925604da75a73ef7425a19514c3333cff3ae564f3500daab78850dff0666db",
     ".prompticorn/provenance.json": "3b5709da8918303bde676e9d6beb6b33a132d15210e8e0a82e822d2886779ce0",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::cursor::verbose": {
@@ -4757,6 +4810,7 @@
     ".cursor/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
     ".cursorrules": "6cbc54641f847116e59a3614a6b058bcdbb8dba1292b0b592a5037f78a2e914d",
     ".prompticorn/provenance.json": "6c1bb832b3c23bd139550dca78230bb7aa7608461541d1fe0647bd681323fc82",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::gemini::minimal": {
@@ -4943,6 +4997,7 @@
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".gemini/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "209e105da37951241a5dcefbe6b50e9282d9723cd526fd0f6d45795ad131ae7f",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::gemini::verbose": {
@@ -5129,6 +5184,7 @@
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".gemini/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
     ".prompticorn/provenance.json": "cf4a8f1d6615985c742b8931c3edc932d73afd708715428a1c6310cae81466f1",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::junie::minimal": {
@@ -5314,6 +5370,7 @@
     ".junie/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".junie/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "ca0e0a6fe8955325eb802c44cf1954a0bea34baee741abfc66d09528e678f810",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::junie::verbose": {
@@ -5499,6 +5556,7 @@
     ".junie/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".junie/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
     ".prompticorn/provenance.json": "9a80a5731923e176066c5120ad6417dccea687350efd903c02e4ad86cb972c32",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::kilo-cli::minimal": {
@@ -5523,6 +5581,7 @@
     ".opencode/agents/security.md": "b17bba9b5d0a22f62fab0288c9f33baccf463fc5d50560443ad3dff979ecabbb",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "e7b40ec64afcc94c0124f2307f6f4c5b87818a9bf4869baefbce6ee48bdf29fa",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::kilo-cli::verbose": {
@@ -5547,6 +5606,7 @@
     ".opencode/agents/security.md": "b17bba9b5d0a22f62fab0288c9f33baccf463fc5d50560443ad3dff979ecabbb",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "e7b40ec64afcc94c0124f2307f6f4c5b87818a9bf4869baefbce6ee48bdf29fa",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::kilo-ide::minimal": {
@@ -5798,6 +5858,7 @@
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".kilo/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "18c143fd678cff60d19befe743f3506a93af8170f18619084448bbe27f4ef0b1",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::kilo-ide::verbose": {
@@ -6049,10 +6110,12 @@
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".kilo/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
     ".prompticorn/provenance.json": "c04cda9ed72bf97a067eecdbfd1674e8bbd690129382544b57113bb0a026a026",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::roo::minimal": {
     ".prompticorn/provenance.json": "1ca97329a62d1b68d88358501e958e9b5226d4407272ebbda17926664fc5c70e",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".roo/commands/accessibility.md": "e2747c5792ea7cc655b2ebea1a954fd53c243d91ee89730b10322149d64a2831",
     ".roo/commands/analytics-setup.md": "8f0d65b582a20e5536bd38f23ff532a6966d69237e9fddcada078e4d692125c7",
     ".roo/commands/api-design.md": "0be08f948e5335f17b160d03b9a03e8b9262337562a20eaa83a4b269129b8bdb",
@@ -6239,6 +6302,7 @@
   },
   "monorepo::roo::verbose": {
     ".prompticorn/provenance.json": "743d5200503a9ef9ffe6a4c551311d3a5785d2a08aa3f46aec2b4652b8d17aa4",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".roo/commands/accessibility.md": "cbed2d09922b3b60034fefa0a3dc53e2b8a209593f59bea62c270d35d7fdd962",
     ".roo/commands/analytics-setup.md": "3b96d69ba64e7262744a8dbe5954d069dc1a144a7526993664acdfdef1f730ff",
     ".roo/commands/api-design.md": "3aee90e73d064ccacc0ff0c815c39a929561767407342a347db2c50156b6bc55",
@@ -6425,6 +6489,7 @@
   },
   "monorepo::windsurf::minimal": {
     ".prompticorn/provenance.json": "ac029d5f455a454f80355b78d810e827942cce947b7522a25d511134e17210e1",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".windsurf/rules/conventions-core-general.md": "f00f1927c6bff0fa5d1f6265131643d02dce385781dfb1aed4ab065e429ce84a",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
@@ -6616,6 +6681,7 @@
   },
   "monorepo::windsurf::verbose": {
     ".prompticorn/provenance.json": "e9c63560ddefc1806a9c002d4c5f17a5b8ca1f20b262cc3fea3b01348eed8369",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".windsurf/rules/conventions-core-general.md": "f00f1927c6bff0fa5d1f6265131643d02dce385781dfb1aed4ab065e429ce84a",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
@@ -6910,6 +6976,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".agents/skills/vulnerability-assessment/SKILL.md": "a2fc66fbdfb1e8a69a4a389be08cfb6de4c04302628e44e1190351e1572cf325",
     ".prompticorn/provenance.json": "9d5c1f40537ad5d69d06a29daf9949c8d30f14a9bdab9990a0a5fb86dd396ad9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "monorepo::zed::verbose": {
@@ -7017,16 +7084,19 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".agents/skills/vulnerability-assessment/SKILL.md": "b01e4d9ae4c90f808909caefb05f06204ec7d873fe88ccddef0775c46f11c5de",
     ".prompticorn/provenance.json": "2af935b68e0670294afe03d2ce21587502716c4e9c6c975ef6ad7435ed759f91",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "4771a2ef4b66547a72795ee284aa2d69db202bf1e430d62cfd0a7d495b2cb74c"
   },
   "python-single::aider::minimal": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CONVENTIONS.md": "faa1fd970cc7477b5665277eab99cacf591701c2dfd0a43b85ea32dc659ccbee"
   },
   "python-single::aider::verbose": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CONVENTIONS.md": "faa1fd970cc7477b5665277eab99cacf591701c2dfd0a43b85ea32dc659ccbee"
   },
   "python-single::amazonq::minimal": {
@@ -7098,7 +7168,8 @@
     ".amazonq/prompts/workflow-testing-patterns.md": "f68e2623b882d807ddf6aa3c2b8d9c18770f064dbf7125cdff83d8ae5d70204f",
     ".amazonq/rules/conventions-python.md": "4d1bd1f75e082e80c7f6ea01a7561d178c7c9b51743286b8d00a6adbbb5573d8",
     ".amazonq/rules/conventions.md": "024da3f162f29c41c8a5e87ea5194613fbd7ac2a87851cc47d36eefa61dd330f",
-    ".prompticorn/provenance.json": "eaa15501cfd2071df6e20fefff13ebf32bfb7233b05cd3548ad1b76cea93d0c6"
+    ".prompticorn/provenance.json": "eaa15501cfd2071df6e20fefff13ebf32bfb7233b05cd3548ad1b76cea93d0c6",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "python-single::amazonq::verbose": {
     ".amazonq/cli-agents/ask.json": "33fb4c5463b3b11beb6c8465b8abb1d3f717e311faae4773ebe46dd8307225a5",
@@ -7169,10 +7240,12 @@
     ".amazonq/prompts/workflow-testing-patterns.md": "67fca7faceac906c8f70cee38ebc21cb42059941a9195dcf3408c7367c097af2",
     ".amazonq/rules/conventions-python.md": "4d1bd1f75e082e80c7f6ea01a7561d178c7c9b51743286b8d00a6adbbb5573d8",
     ".amazonq/rules/conventions.md": "024da3f162f29c41c8a5e87ea5194613fbd7ac2a87851cc47d36eefa61dd330f",
-    ".prompticorn/provenance.json": "ea80522c8a546e6fa961d646f98706bafc65f71669d0a6be2ab2f8335b5267a9"
+    ".prompticorn/provenance.json": "ea80522c8a546e6fa961d646f98706bafc65f71669d0a6be2ab2f8335b5267a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "python-single::bedrock::minimal": {
     ".prompticorn/provenance.json": "130cf24ef5adf95b855bc9486e887f4044e9bd70db80ab6f132852ea90bb4461",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "381c4903d77c9c73112f0a0374b62106a61e8db9a456eadf713335b31416da16",
     "bedrock/cloudformation/agents.yaml": "0c998d712c39833e6ab6d7e26eb2a40614488deacdb5a8f1c03ed57c54c2e166",
@@ -7196,6 +7269,7 @@
   },
   "python-single::bedrock::verbose": {
     ".prompticorn/provenance.json": "130cf24ef5adf95b855bc9486e887f4044e9bd70db80ab6f132852ea90bb4461",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "381c4903d77c9c73112f0a0374b62106a61e8db9a456eadf713335b31416da16",
     "bedrock/cloudformation/agents.yaml": "0c998d712c39833e6ab6d7e26eb2a40614488deacdb5a8f1c03ed57c54c2e166",
@@ -7372,6 +7446,7 @@
     ".claude/workflows/workflow-scaling-patterns.md": "b0a257a3b58a98758f3082a70ca46f72b5fbba0fc8145bcd676ff36b5b9a12f9",
     ".claude/workflows/workflow-testing-patterns.md": "fc56fa1dfb9a1813db734b773a6695fc4da0a53439e4e1e14f9efb2ddfd47ef1",
     ".prompticorn/provenance.json": "3c9c4f52bd4b5d1bca234dd932352247bc4461ac9927df963801be489c07ff61",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CLAUDE.md": "ae32329f1255cfeacf5875263765fe20034e6f8db385babf350dfbe1603edfc0"
   },
   "python-single::claude::verbose": {
@@ -7529,6 +7604,7 @@
     ".claude/workflows/workflow-scaling-patterns.md": "fd30d48467273083e17fa064f3203b27086d16473e25368f3b0d2715138f6a6a",
     ".claude/workflows/workflow-testing-patterns.md": "93f1d353cf1cba2db2326a81078cd91d351299c350326cdf6e68dab954efc505",
     ".prompticorn/provenance.json": "f40375785767d84ad139c1f701afdb1eed9df3da936a29fef9b2920d445d5544",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CLAUDE.md": "ae32329f1255cfeacf5875263765fe20034e6f8db385babf350dfbe1603edfc0"
   },
   "python-single::cline::minimal": {
@@ -7587,6 +7663,7 @@
     ".cline/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".clinerules": "fdb227bca86991ecdf72fcd63e7a0e77189eaf713f6f84f40ed201c35e8af3f0",
     ".prompticorn/provenance.json": "473767916c56ae9070371c6ccf81b05c31a139f13b57b5b7c9e8fe8ffedf28d6",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::cline::verbose": {
@@ -7645,6 +7722,7 @@
     ".cline/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".clinerules": "dbaf02a0fd09376f182b4d26f112e3d6b8657df7fc79934c244704e440caedb2",
     ".prompticorn/provenance.json": "49675046b946df917836f94272a00235f7df467a1953371628662de94b98895c",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::codex::minimal": {
@@ -7718,6 +7796,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "46586f0aeb23a43476049d16c72a6ac28dbee94119a5ffdbd8d77a13b63a2a89",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::codex::verbose": {
@@ -7791,6 +7870,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "c42cc4235e2dafa146c2491b67de2f492a2b5b8b6cef3bf3ace8ed7a843d0fa9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::continue::minimal": {
@@ -7862,7 +7942,8 @@
     ".continue/rules/refactor.md": "2583e7306de435c85bb5cfff99beb5b9adfc3bc86aeca8fd2ffdce402b490ff9",
     ".continue/rules/review.md": "b8bff1b28968f4c620c88fd88c231f5de50aa41b45486b3f7e3a340145d19adf",
     ".continue/rules/test.md": "f372345589c16a4944a26a796680ee9ae6d6a8d49cb64fc4dde236ee9acd677f",
-    ".prompticorn/provenance.json": "7d66ce31476562425e84a9a094407d7ed99980ae1a45732079e8fe8be6832294"
+    ".prompticorn/provenance.json": "7d66ce31476562425e84a9a094407d7ed99980ae1a45732079e8fe8be6832294",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "python-single::continue::verbose": {
     ".continue/prompts/accessibility.md": "4e18704018ee1cdac9a106ea65a4217d0dab309277ed020a0274f739c5f2a5cf",
@@ -7933,7 +8014,8 @@
     ".continue/rules/refactor.md": "2583e7306de435c85bb5cfff99beb5b9adfc3bc86aeca8fd2ffdce402b490ff9",
     ".continue/rules/review.md": "b8bff1b28968f4c620c88fd88c231f5de50aa41b45486b3f7e3a340145d19adf",
     ".continue/rules/test.md": "f372345589c16a4944a26a796680ee9ae6d6a8d49cb64fc4dde236ee9acd677f",
-    ".prompticorn/provenance.json": "b77818e4f694cb5e2219da0aeec6f1162542a8be910f137d9c7d113312c42ac3"
+    ".prompticorn/provenance.json": "b77818e4f694cb5e2219da0aeec6f1162542a8be910f137d9c7d113312c42ac3",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "python-single::copilot-chat::minimal": {
     ".github/agents/ask.agent.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -8004,7 +8086,8 @@
     ".github/prompts/workflow-performance-optimization.prompt.md": "724cdc0efd018c826262c38eacbed960e9f7373e6800cfd2b7586201586dd43b",
     ".github/prompts/workflow-scaling-patterns.prompt.md": "f5f8a0a185941bf1afd4f7e00938c4bdac8cb544f8309979a37dd8d515260f5f",
     ".github/prompts/workflow-testing-patterns.prompt.md": "2f5c77fb03e22584357098f0eb7544f039bede038739e87b0010982ea23a4bf5",
-    ".prompticorn/provenance.json": "14f92f92a17f0a1d5bf8e1c76bb6c6e6f4b642d760b9bdfb92e0b8218d94d482"
+    ".prompticorn/provenance.json": "14f92f92a17f0a1d5bf8e1c76bb6c6e6f4b642d760b9bdfb92e0b8218d94d482",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "python-single::copilot-chat::verbose": {
     ".github/agents/ask.agent.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -8075,7 +8158,8 @@
     ".github/prompts/workflow-performance-optimization.prompt.md": "9c1a749b2ab527f60a1684b5e09331de24999f257db2aec82fa948547d47652e",
     ".github/prompts/workflow-scaling-patterns.prompt.md": "15090974e97bf2658883ab6260e92d2494b6e24511164b4422636bd0475f0683",
     ".github/prompts/workflow-testing-patterns.prompt.md": "ff9549783203943931c8235f3edcd42c463dda6314ba57e73b499d27a29a6c38",
-    ".prompticorn/provenance.json": "ed15e6903e3aa679b1148c8d9d099aaf838e41e5bd7fce03d858ef96d7253a68"
+    ".prompticorn/provenance.json": "ed15e6903e3aa679b1148c8d9d099aaf838e41e5bd7fce03d858ef96d7253a68",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "python-single::copilot::minimal": {
     ".github/copilot-instructions.md": "a8f562fd8b325eb2d3a85f484ae046f6dba587fb98651b9adf43dcdb34adde49",
@@ -8133,6 +8217,7 @@
     ".github/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".github/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "f04a49648af0b448d2de7b9032561c04bb61827f240eb5f3f1c897cc00be47a2",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::copilot::verbose": {
@@ -8191,6 +8276,7 @@
     ".github/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".github/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "e263740acc772976e18c9c474d6baa799ef2d6d659382107f1827e3b6ed6d0a0",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::cursor::minimal": {
@@ -8249,6 +8335,7 @@
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".cursorrules": "db65591ea1c5189e30cdceb37dc796df38a3011b11b7c5d6c9967ea892d70c52",
     ".prompticorn/provenance.json": "2177822b4ef71e8b253951490ba731daa36c27dc442d9e95515cbd60dbe7f649",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::cursor::verbose": {
@@ -8307,6 +8394,7 @@
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".cursorrules": "fb5e4cd5abd30577b3f3750997d77d9c25d0d829314e28143cdb334a62c6f1ed",
     ".prompticorn/provenance.json": "332e969fa7789b655215cd82a341016e45951bcae7bf0ab7489a55b1ca187d57",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::gemini::minimal": {
@@ -8431,6 +8519,7 @@
     ".gemini/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "7f7183e228782c04efe43952570b65b136438f73d5816bcda70a8fdc3e6d4fc4",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::gemini::verbose": {
@@ -8555,6 +8644,7 @@
     ".gemini/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "b57b767df58f26fa8a9ad38f52dbe97a079d12b572c04831cd530a60749cad7e",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::junie::minimal": {
@@ -8678,6 +8768,7 @@
     ".junie/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".junie/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "46bd631c893cfea9cd5fe45a21d692a4d8e64199084d0eb4a83a286f551bbb9a",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::junie::verbose": {
@@ -8801,6 +8892,7 @@
     ".junie/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".junie/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "104bf27427d4eea57bd75eab5a400b1443acfc1f19a8b0a9fd23a250ee673d29",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::kilo-cli::minimal": {
@@ -8820,6 +8912,7 @@
     ".opencode/agents/review.md": "07324d0958404d0e815ffe70d9435adbc648bf782edfa8f16d1096e4aa1d73de",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "d9c9c8b6d2110c03d8b4c9728b7da6281efaadb84950bbe8daa6131273345096",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::kilo-cli::verbose": {
@@ -8839,6 +8932,7 @@
     ".opencode/agents/review.md": "07324d0958404d0e815ffe70d9435adbc648bf782edfa8f16d1096e4aa1d73de",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "d9c9c8b6d2110c03d8b4c9728b7da6281efaadb84950bbe8daa6131273345096",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::kilo-ide::minimal": {
@@ -9004,6 +9098,7 @@
     ".kilo/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "6073b2c46d2d51c42f82c70b17ff134ddc284e935391d17440198eca60cf7cfd",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::kilo-ide::verbose": {
@@ -9169,10 +9264,12 @@
     ".kilo/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "154112917585517d2bee0f82216855b4304ff7d26c797f87956ffef5951e3957",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::roo::minimal": {
     ".prompticorn/provenance.json": "368c8d5ec29c5770a5d6e1e0bef148597a44b76986bdbaa13b08f9fd03a4d85a",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".roo/commands/accessibility.md": "e2747c5792ea7cc655b2ebea1a954fd53c243d91ee89730b10322149d64a2831",
     ".roo/commands/api-design.md": "0be08f948e5335f17b160d03b9a03e8b9262337562a20eaa83a4b269129b8bdb",
     ".roo/commands/async-workflow-execution.md": "817f9b3bd73f17d5cdc4b6ffc4baa84a9f8c145373df1cba5c3a1066adeadcde",
@@ -9297,6 +9394,7 @@
   },
   "python-single::roo::verbose": {
     ".prompticorn/provenance.json": "f6bb7354339f9a1f3f140efdb7302724986b3cb1f1a6dbea73a6e4caf30d01ef",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".roo/commands/accessibility.md": "cbed2d09922b3b60034fefa0a3dc53e2b8a209593f59bea62c270d35d7fdd962",
     ".roo/commands/api-design.md": "3aee90e73d064ccacc0ff0c815c39a929561767407342a347db2c50156b6bc55",
     ".roo/commands/async-workflow-execution.md": "6246e5cc3abe5e5dbdbbc274f933b172e41cf00b9e15dce7d599409612bccc3c",
@@ -9421,6 +9519,7 @@
   },
   "python-single::windsurf::minimal": {
     ".prompticorn/provenance.json": "af1cd2a5a5fd193f92c7859ae921e1384f59e74420df5846afed6dc9e2b88660",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".windsurf/rules/conventions-core-general.md": "9a88945ebe12f58337290096230168fc1408c5136a0ae1ca7e99e29bf1ed4c5b",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
@@ -9549,6 +9648,7 @@
   },
   "python-single::windsurf::verbose": {
     ".prompticorn/provenance.json": "77270a1c1898f20a2dda2d6dd3bcab6542c135d29ff6f6cb6ea9d08caf51cff8",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".windsurf/rules/conventions-core-general.md": "9a88945ebe12f58337290096230168fc1408c5136a0ae1ca7e99e29bf1ed4c5b",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
@@ -9745,6 +9845,7 @@
     ".agents/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "f85d30ab1a2f7739b6490e6473dbd80df8555f6ecbec6b4a1fb7df102b051f16",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "python-single::zed::verbose": {
@@ -9817,16 +9918,19 @@
     ".agents/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".agents/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "0c7b32e01cacbb2bc307b8f198d9c9cd36d67e2aab46148c17cdec1c05fa25f7",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "ee73bff5259837ba47893ecc00589c4cb06403f3c00869075f001a39ca290152"
   },
   "typescript-single::aider::minimal": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CONVENTIONS.md": "fba8d59864fe5a1564e96986d5c513d38a177e4f79013901b71b8a92167b96aa"
   },
   "typescript-single::aider::verbose": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CONVENTIONS.md": "fba8d59864fe5a1564e96986d5c513d38a177e4f79013901b71b8a92167b96aa"
   },
   "typescript-single::amazonq::minimal": {
@@ -9899,7 +10003,8 @@
     ".amazonq/prompts/workflow-testing-patterns.md": "f68e2623b882d807ddf6aa3c2b8d9c18770f064dbf7125cdff83d8ae5d70204f",
     ".amazonq/rules/conventions-typescript.md": "9030ae23b2c628e6ff63db19d69695730914f435b2e1eeec2fcfb815ac80f9c0",
     ".amazonq/rules/conventions.md": "c6a79ea3657604028cf50ed22bc1aed313de7576a3485f5070a654ef49d06e05",
-    ".prompticorn/provenance.json": "6aac7db1e09f95a1e5043a06fbf189261bef2714c2cab2ebe8f720a3935b1484"
+    ".prompticorn/provenance.json": "6aac7db1e09f95a1e5043a06fbf189261bef2714c2cab2ebe8f720a3935b1484",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "typescript-single::amazonq::verbose": {
     ".amazonq/cli-agents/ask.json": "33fb4c5463b3b11beb6c8465b8abb1d3f717e311faae4773ebe46dd8307225a5",
@@ -9971,10 +10076,12 @@
     ".amazonq/prompts/workflow-testing-patterns.md": "67fca7faceac906c8f70cee38ebc21cb42059941a9195dcf3408c7367c097af2",
     ".amazonq/rules/conventions-typescript.md": "9030ae23b2c628e6ff63db19d69695730914f435b2e1eeec2fcfb815ac80f9c0",
     ".amazonq/rules/conventions.md": "c6a79ea3657604028cf50ed22bc1aed313de7576a3485f5070a654ef49d06e05",
-    ".prompticorn/provenance.json": "99b944aa2dd53a2f6c80e1d8ed139f76a49d65279e16195cdf1ca7c540901553"
+    ".prompticorn/provenance.json": "99b944aa2dd53a2f6c80e1d8ed139f76a49d65279e16195cdf1ca7c540901553",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "typescript-single::bedrock::minimal": {
     ".prompticorn/provenance.json": "130cf24ef5adf95b855bc9486e887f4044e9bd70db80ab6f132852ea90bb4461",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "381c4903d77c9c73112f0a0374b62106a61e8db9a456eadf713335b31416da16",
     "bedrock/cloudformation/agents.yaml": "0c998d712c39833e6ab6d7e26eb2a40614488deacdb5a8f1c03ed57c54c2e166",
@@ -9998,6 +10105,7 @@
   },
   "typescript-single::bedrock::verbose": {
     ".prompticorn/provenance.json": "130cf24ef5adf95b855bc9486e887f4044e9bd70db80ab6f132852ea90bb4461",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "381c4903d77c9c73112f0a0374b62106a61e8db9a456eadf713335b31416da16",
     "bedrock/cloudformation/agents.yaml": "0c998d712c39833e6ab6d7e26eb2a40614488deacdb5a8f1c03ed57c54c2e166",
@@ -10175,6 +10283,7 @@
     ".claude/workflows/workflow-scaling-patterns.md": "b0a257a3b58a98758f3082a70ca46f72b5fbba0fc8145bcd676ff36b5b9a12f9",
     ".claude/workflows/workflow-testing-patterns.md": "fc56fa1dfb9a1813db734b773a6695fc4da0a53439e4e1e14f9efb2ddfd47ef1",
     ".prompticorn/provenance.json": "697a8984c6f28680a1168f1b773b4558f854835e921934de69f3e1260c9daedd",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CLAUDE.md": "ae32329f1255cfeacf5875263765fe20034e6f8db385babf350dfbe1603edfc0"
   },
   "typescript-single::claude::verbose": {
@@ -10333,6 +10442,7 @@
     ".claude/workflows/workflow-scaling-patterns.md": "fd30d48467273083e17fa064f3203b27086d16473e25368f3b0d2715138f6a6a",
     ".claude/workflows/workflow-testing-patterns.md": "93f1d353cf1cba2db2326a81078cd91d351299c350326cdf6e68dab954efc505",
     ".prompticorn/provenance.json": "d3f2d162bd73595bccff07bae46be6e4eaad3f375623399b49248e50f4bcf67a",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "CLAUDE.md": "ae32329f1255cfeacf5875263765fe20034e6f8db385babf350dfbe1603edfc0"
   },
   "typescript-single::cline::minimal": {
@@ -10391,6 +10501,7 @@
     ".cline/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".clinerules": "370bff0d0ac308526d935e41f9d8a077a9fe92bddbe755c77948590d7aa4a8f3",
     ".prompticorn/provenance.json": "8f37f67d00b24d48175ec02070a455369d50406d9531ebc7c5a064dae4c042e8",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::cline::verbose": {
@@ -10449,6 +10560,7 @@
     ".cline/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".clinerules": "548087137c4ddd7a1f09e41715abf53015d5c25a28e320829b8451bc629265b5",
     ".prompticorn/provenance.json": "7cd7eeedb5875d6b5365aa2e543c66b6089c8da2024a8a9b03758c1c590a8673",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::codex::minimal": {
@@ -10522,6 +10634,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "1c90e3526dc0c613bfc7a0208780124b87a6e5062eb0eb3af1df1a008e10fcc6",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::codex::verbose": {
@@ -10595,6 +10708,7 @@
     ".agents/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".codex/config.toml": "04aaafba5826fd49c8436a89e227eed7e6ebdcc5ea3a18990ba5ff5539979de7",
     ".prompticorn/provenance.json": "ed4e9e813ba39186750b60d4cd65d5b6efbe34d096bbd688b9857fce032283df",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::continue::minimal": {
@@ -10667,7 +10781,8 @@
     ".continue/rules/refactor.md": "2583e7306de435c85bb5cfff99beb5b9adfc3bc86aeca8fd2ffdce402b490ff9",
     ".continue/rules/review.md": "b8bff1b28968f4c620c88fd88c231f5de50aa41b45486b3f7e3a340145d19adf",
     ".continue/rules/test.md": "f372345589c16a4944a26a796680ee9ae6d6a8d49cb64fc4dde236ee9acd677f",
-    ".prompticorn/provenance.json": "cd20d5782b389efd11d892b0f3dfc1ec5fca736b80923454c85f8f3298d7ae90"
+    ".prompticorn/provenance.json": "cd20d5782b389efd11d892b0f3dfc1ec5fca736b80923454c85f8f3298d7ae90",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "typescript-single::continue::verbose": {
     ".continue/prompts/accessibility.md": "4e18704018ee1cdac9a106ea65a4217d0dab309277ed020a0274f739c5f2a5cf",
@@ -10739,7 +10854,8 @@
     ".continue/rules/refactor.md": "2583e7306de435c85bb5cfff99beb5b9adfc3bc86aeca8fd2ffdce402b490ff9",
     ".continue/rules/review.md": "b8bff1b28968f4c620c88fd88c231f5de50aa41b45486b3f7e3a340145d19adf",
     ".continue/rules/test.md": "f372345589c16a4944a26a796680ee9ae6d6a8d49cb64fc4dde236ee9acd677f",
-    ".prompticorn/provenance.json": "0be17b6668d0a55dcd3649359c2d12747fe338777d844c08b33c7dd941ad4f92"
+    ".prompticorn/provenance.json": "0be17b6668d0a55dcd3649359c2d12747fe338777d844c08b33c7dd941ad4f92",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "typescript-single::copilot-chat::minimal": {
     ".github/agents/ask.agent.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -10811,7 +10927,8 @@
     ".github/prompts/workflow-performance-optimization.prompt.md": "724cdc0efd018c826262c38eacbed960e9f7373e6800cfd2b7586201586dd43b",
     ".github/prompts/workflow-scaling-patterns.prompt.md": "f5f8a0a185941bf1afd4f7e00938c4bdac8cb544f8309979a37dd8d515260f5f",
     ".github/prompts/workflow-testing-patterns.prompt.md": "2f5c77fb03e22584357098f0eb7544f039bede038739e87b0010982ea23a4bf5",
-    ".prompticorn/provenance.json": "c53203f83bfd7f6f51678b8293dcd98778ae949d061103967e6222d15f66d019"
+    ".prompticorn/provenance.json": "c53203f83bfd7f6f51678b8293dcd98778ae949d061103967e6222d15f66d019",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "typescript-single::copilot-chat::verbose": {
     ".github/agents/ask.agent.md": "97519379dbc61b402ecfbf7960d4cbaeb8eb2bc5a38c19e8254c67f1364e1640",
@@ -10883,7 +11000,8 @@
     ".github/prompts/workflow-performance-optimization.prompt.md": "9c1a749b2ab527f60a1684b5e09331de24999f257db2aec82fa948547d47652e",
     ".github/prompts/workflow-scaling-patterns.prompt.md": "15090974e97bf2658883ab6260e92d2494b6e24511164b4422636bd0475f0683",
     ".github/prompts/workflow-testing-patterns.prompt.md": "ff9549783203943931c8235f3edcd42c463dda6314ba57e73b499d27a29a6c38",
-    ".prompticorn/provenance.json": "1bbd39a15c37462dce1ba74b19526ccbfeffa1ff4dff157d3e309bfa2ec24fcd"
+    ".prompticorn/provenance.json": "1bbd39a15c37462dce1ba74b19526ccbfeffa1ff4dff157d3e309bfa2ec24fcd",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e"
   },
   "typescript-single::copilot::minimal": {
     ".github/copilot-instructions.md": "a02d0bd969f54aa27fe10efc1bb839740a83abb48a3dc717f75644ea015d1350",
@@ -10941,6 +11059,7 @@
     ".github/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".github/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "cee962f07d82e0a2edba36788c9890fcf596c3011a8b641cec5b370eee868c1d",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::copilot::verbose": {
@@ -10999,6 +11118,7 @@
     ".github/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".github/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "d27ba35b21febedd7f7146834dcab367bd7a57c36a93b0d21f016fc83a83f5b3",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::cursor::minimal": {
@@ -11057,6 +11177,7 @@
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".cursorrules": "81c96ccebb5b8f467186194d9ff1b2f8fb7a06df2bad62bdf1bf08d4386c1277",
     ".prompticorn/provenance.json": "a660c5686a05119e209e596c128fc304b5df552514e36f4993ab78335926eee4",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::cursor::verbose": {
@@ -11115,6 +11236,7 @@
     ".cursor/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".cursorrules": "dfead6177c1fd26c47cf2cae97bfdb457159450deccac15c6123790dac45f21b",
     ".prompticorn/provenance.json": "b5de79b8e2fca75a90b46e0c661009b5f5029ba9813899b3ec4752b36e756545",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::gemini::minimal": {
@@ -11240,6 +11362,7 @@
     ".gemini/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "09a731bee234da796800e65a592d5bcd37b8fe4b5ac9df9c2b27e9cec983dad8",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::gemini::verbose": {
@@ -11365,6 +11488,7 @@
     ".gemini/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".gemini/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "9567dfa3baecfb1be3ec4f5ed555eb76caa9cb78559a8ac67be7cf12940c8453",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::junie::minimal": {
@@ -11489,6 +11613,7 @@
     ".junie/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".junie/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "00bb55eff1bab1670757d1f12d427215850338d167c443c692a5345ae8e7c2ad",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::junie::verbose": {
@@ -11613,6 +11738,7 @@
     ".junie/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".junie/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "2e103c45676a00e3582a9f7979e999992d1583146183efd31ce63d002aebc569",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::kilo-cli::minimal": {
@@ -11632,6 +11758,7 @@
     ".opencode/agents/review.md": "07324d0958404d0e815ffe70d9435adbc648bf782edfa8f16d1096e4aa1d73de",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "d9c9c8b6d2110c03d8b4c9728b7da6281efaadb84950bbe8daa6131273345096",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::kilo-cli::verbose": {
@@ -11651,6 +11778,7 @@
     ".opencode/agents/review.md": "07324d0958404d0e815ffe70d9435adbc648bf782edfa8f16d1096e4aa1d73de",
     ".opencode/agents/test.md": "13fc2885f7fa74b7c1af6d635116adb672d14a514c5898e320d7de0a93a84e18",
     ".prompticorn/provenance.json": "d9c9c8b6d2110c03d8b4c9728b7da6281efaadb84950bbe8daa6131273345096",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::kilo-ide::minimal": {
@@ -11817,6 +11945,7 @@
     ".kilo/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "da9ab4fdda9b2c107d5d25253ea54c560a5585dbe8e96e2e74856b60bc1423ea",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::kilo-ide::verbose": {
@@ -11983,10 +12112,12 @@
     ".kilo/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".kilo/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "c533d92d72965da431869d25c34551324eea886ecfcabe7b60dc81ddcca4b85b",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::roo::minimal": {
     ".prompticorn/provenance.json": "518a97ec5c7c125a5ad92cc397f021d897edffbd5ee12436e304e510f356fc43",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".roo/commands/accessibility.md": "e2747c5792ea7cc655b2ebea1a954fd53c243d91ee89730b10322149d64a2831",
     ".roo/commands/api-design.md": "0be08f948e5335f17b160d03b9a03e8b9262337562a20eaa83a4b269129b8bdb",
     ".roo/commands/async-workflow-execution.md": "817f9b3bd73f17d5cdc4b6ffc4baa84a9f8c145373df1cba5c3a1066adeadcde",
@@ -12112,6 +12243,7 @@
   },
   "typescript-single::roo::verbose": {
     ".prompticorn/provenance.json": "ed8951c1edb0b400ee743269e642f6ec571ba2aa3f39536f2dec735449110d5a",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".roo/commands/accessibility.md": "cbed2d09922b3b60034fefa0a3dc53e2b8a209593f59bea62c270d35d7fdd962",
     ".roo/commands/api-design.md": "3aee90e73d064ccacc0ff0c815c39a929561767407342a347db2c50156b6bc55",
     ".roo/commands/async-workflow-execution.md": "6246e5cc3abe5e5dbdbbc274f933b172e41cf00b9e15dce7d599409612bccc3c",
@@ -12237,6 +12369,7 @@
   },
   "typescript-single::windsurf::minimal": {
     ".prompticorn/provenance.json": "a0d56bb1fc586ac071a413f30a6d9c16de64f18a1cb4c51dce32501e70b853af",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".windsurf/rules/conventions-core-general.md": "4fb1eb87bd4e2d48e364d3c0fd77267dcede2d7b302680fe6588eda52186a381",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
@@ -12365,6 +12498,7 @@
   },
   "typescript-single::windsurf::verbose": {
     ".prompticorn/provenance.json": "e257981c976989927bec3eec8b70a77e0595424516c8fab4edee778bb170bc32",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     ".windsurf/rules/conventions-core-general.md": "4fb1eb87bd4e2d48e364d3c0fd77267dcede2d7b302680fe6588eda52186a381",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
@@ -12561,6 +12695,7 @@
     ".agents/skills/user-testing-methods/SKILL.md": "ddfed61a0e6ce979ea31d8676f8e76d5ec56bb1343eaa7d4be6af0067c324851",
     ".agents/skills/ux-writing-guidelines/SKILL.md": "771d23ed7a3233175c6fa9be18a11846e5a119e50559e1abc8bc11b639b2facc",
     ".prompticorn/provenance.json": "365f8d7a3c038dc07cf8decc199253da51691219219698ac12741302c4d73c8b",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   },
   "typescript-single::zed::verbose": {
@@ -12633,6 +12768,7 @@
     ".agents/skills/user-testing-methods/SKILL.md": "23892ce3c93ab6f03f31d4e93dc499ee704cd5c7aa2d2866fa08a8f837a27184",
     ".agents/skills/ux-writing-guidelines/SKILL.md": "2972458a749dd2feb3b15cd9742154a330506e9f5067704607ff86883e46972c",
     ".prompticorn/provenance.json": "66f5e5382aa22366754ce9c02b02e40596fa7779f2112b802049f40d419f1421",
+    ".prompticorn/resolution.json": "a0cca8390eef2c272d613714ea47839196f18936efb5cd3ccf5c03f2f9bf562e",
     "AGENTS.md": "af72149b71fb6b4616dea91c19e08cbc7a1a57ffc63d84e5b7b55be53b92f078"
   }
 }
