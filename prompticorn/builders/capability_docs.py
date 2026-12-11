@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from prompticorn.builders.capability_renderer import render_markdown
+from prompticorn.text_writer import write_text
 
 DOC_PATH = (
     Path(__file__).resolve().parents[2] / "docs" / "reference" / "CAPABILITY_MATRIX.reference.md"
@@ -31,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         print(f"{DOC_PATH} is stale; run: uv run python -m prompticorn.builders.capability_docs")
         return 1
-    DOC_PATH.write_text(render_markdown(), encoding="utf-8")
+    write_text(DOC_PATH, render_markdown())
     print(f"wrote {DOC_PATH}")
     return 0
 
