@@ -10,6 +10,7 @@ Files use the `.reference.md` suffix to indicate intent.
 - **GETTING_STARTED.reference.md** - Quick start guide
 - **DIRECTORY_STRUCTURE.reference.md** - Repository structure
 - **MIGRATION_GUIDE.reference.md** - Migration instructions
+- **RESOLUTION_TRACE.reference.md** - The `.prompticorn/resolution.json` format
 - **TOOL_CONFIGURATION_EXAMPLES.reference.md** - Configuration examples
 
 These documents are for users who need to understand or use the system.

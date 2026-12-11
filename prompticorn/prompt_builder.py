@@ -42,6 +42,7 @@ from prompticorn.provenance.provenance_emitter import GENERATED_UNIT_PREFIX, Pro
 from prompticorn.provenance.unit_origins import UnitOrigins
 from prompticorn.text_writer import write_text
 from prompticorn.tools import builder_dispatch
+from prompticorn.trace import TRACE_DIRECTORY, TRACE_FILENAME, TraceBuilder
 
 
 class MissingSkillWarning(UserWarning):
@@ -622,6 +623,13 @@ class PromptBuilder:
             except OSError as e:
                 actions.append(f"⚠ Failed to write provenance: {e}")
 
+            # The trace describes resolution, not output bytes, so it has no
+            # ordering constraint with the passes above. (PRO-120)
+            try:
+                self._emit_resolution_trace(output)
+            except OSError as e:
+                actions.append(f"⚠ Failed to write resolution trace: {e}")
+
         # Only knowable once every unit has been resolved: a patch is not
         # unused until there is nothing left for it to be used on. Raised, not
         # logged — a glob that silently matches nothing is how a patch rots
@@ -632,6 +640,11 @@ class PromptBuilder:
         default_resolver().patches.verify_all_matched()
 
         return actions
+
+    def _emit_resolution_trace(self, output: Path) -> None:
+        """Write ``.prompticorn/resolution.json`` for the stack this build read."""
+        trace = TraceBuilder(default_resolver(), bundled_version().render()).build()
+        trace.write(output / TRACE_DIRECTORY / TRACE_FILENAME)
 
     def _emit_provenance(self, output: Path, attribution: dict[str, str]) -> list[str]:
         """Header the emitted files and write ``.prompticorn/provenance.json``.

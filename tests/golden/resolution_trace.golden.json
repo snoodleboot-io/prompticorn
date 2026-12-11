@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "kind": "configuration",
+      "patches": [],
+      "shadowed": [
+        {
+          "digest": "2d8fcd4a585a2aa3c151b3f6c6230b7b332b4a441f0745d32596efe0f7cf5ab0",
+          "layer": "org"
+        }
+      ],
+      "slots": [],
+      "unit": "configuration/patches",
+      "version": "unversioned",
+      "winner": {
+        "digest": "83f71a475c542df168e42154102ac7523b90d6fe9dfc18793cb067e69c8d217b",
+        "layer": "project"
+      }
+    },
+    {
+      "kind": "skill",
+      "patches": [
+        {
+          "content": "## ACME requirements",
+          "heading": null,
+          "index": 0,
+          "layer": "org",
+          "operation": "append",
+          "order": 1,
+          "units": "skill/*/minimal"
+        },
+        {
+          "content": "Handle errors.",
+          "heading": "## Error Handling",
+          "index": 0,
+          "layer": "project",
+          "operation": "replace_section",
+          "order": 2,
+          "units": "skill/review/minimal"
+        }
+      ],
+      "shadowed": [
+        {
+          "digest": "afc3f032de45d10e5e9d288ea83c4f85734de7b8fefd6a7d8346b53a5d46c2db",
+          "layer": "org"
+        }
+      ],
+      "slots": [
+        {
+          "name": "branch",
+          "source": "default",
+          "value": "main"
+        },
+        {
+          "name": "lint_command",
+          "source": "project",
+          "value": "ruff check ."
+        },
+        {
+          "name": "owner",
+          "source": "unfilled",
+          "value": null
+        }
+      ],
+      "unit": "skill/review/minimal",
+      "version": "unversioned",
+      "winner": {
+        "digest": "c586e53cf388d99a172facf25e53e1b64a3c096f85e286229d11bfe7dfdf6957",
+        "layer": "project"
+      }
+    }
+  ]
+}

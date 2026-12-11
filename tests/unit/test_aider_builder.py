@@ -59,11 +59,17 @@ class TestAiderLayout(unittest.TestCase):
                 dry_run=False,
             )
             files = sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
-            # The provenance sidecar is emitted by every build, not by this
-            # layout; what this test pins is that aider writes no agent or
-            # skill files. (PRO-112)
+            # The provenance sidecar (PRO-112) and the resolution trace
+            # (PRO-120) are emitted by every build, not by this layout; what
+            # this test pins is that aider writes no agent or skill files.
             self.assertEqual(
-                files, [".aider.conf.yml", ".prompticorn/provenance.json", "CONVENTIONS.md"]
+                files,
+                [
+                    ".aider.conf.yml",
+                    ".prompticorn/provenance.json",
+                    ".prompticorn/resolution.json",
+                    "CONVENTIONS.md",
+                ],
             )
 
 
