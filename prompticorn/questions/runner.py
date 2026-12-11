@@ -60,7 +60,7 @@ def ask_question(
     Raises:
         UserCancelledError: If the user cancels the question.
     """
-    presentation = question.present(answers)
+    presentation = question.present(answers).normalized()
     answer = select_option(
         question=presentation.question_text,
         options=presentation.options,
