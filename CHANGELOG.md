@@ -21,6 +21,9 @@ normal release line.
 - **`prompticorn upgrade [--dry-run] [--yes] [--to VERSION]`** — re-resolve, diff,
   then apply the generated tree and the lock as one atomic step, with rollback on
   any failure. (PRO-122)
+- **`prompticorn rollback`** — return to the previous lock and regenerate its tree.
+  The previous lock is kept at `.prompticorn/prompticorn.lock.prev` whenever the
+  lock is replaced. (PRO-123)
 - **Nine discipline personas** — `sre`, `platform_engineer`, `appsec_engineer`,
   `performance_engineer`, `database_engineer`, `ux_designer`, `ml_engineer`,
   `ai_engineer`, `engineering_manager`. 12 personas become 21. (PRO-155)

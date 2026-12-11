@@ -105,3 +105,26 @@ def test_the_backup_is_removed_afterwards(root: Path) -> None:
         assert backup is not None and backup.exists()
 
     assert not backup.exists()
+
+
+def test_a_staged_delete_lands_with_the_writes(root: Path) -> None:
+    with AtomicApply(root, ["meta"]) as tx:
+        tx.stage("meta/lock", "new")
+        tx.stage_delete("meta/gone")
+        tx.commit()
+
+    assert not (root / "meta" / "gone").exists()
+    assert (root / "meta" / "lock").read_text() == "new"
+
+
+def test_a_staged_delete_is_undone_by_a_later_failure(root: Path) -> None:
+    (root / "meta" / "gone").write_text("keep me")
+    before = tree(root)
+
+    with pytest.raises(RuntimeError):
+        with AtomicApply(root, ["meta"]) as tx:
+            tx.stage_delete("meta/gone")
+            tx.commit()
+            raise RuntimeError
+
+    assert tree(root) == before

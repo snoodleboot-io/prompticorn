@@ -20,6 +20,7 @@ configuration files for the assistant you choose.
 | `prompticorn verify` | Check that generated output still matches the lock. Writes nothing |
 | `prompticorn regenerate` | Throw the generated tree away and rebuild it from the lock |
 | `prompticorn upgrade` | Re-resolve, show the diff, then apply tree and lock atomically |
+| `prompticorn rollback` | Return to the previous lock and the tree it describes |
 
 The last four are the source/generated wall: generated directories are
 disposable, and these are the commands that make that safe to rely on. See
@@ -530,6 +531,39 @@ the manifest. Local-directory sources need no network.
 | `1` | Suspicious drift refused, confirmation declined, or the upgrade failed and was rolled back |
 | `3` | There is no lock, or it is unusable |
 | `5` | A declared source could not supply an artifact |
+
+---
+
+## `prompticorn rollback`
+
+Return to the previous lock and regenerate the tree it describes.
+
+```bash
+prompticorn rollback
+```
+
+Whenever the lock is replaced (by `upgrade`, `lock` or `build`), the one before
+it is kept at `.prompticorn/prompticorn.lock.prev`. That is one generation, not a
+history. `rollback` runs `regenerate` from it and then makes it the current lock;
+there is no second build path.
+
+- **Refuses like `regenerate`.** If the sources no longer match the previous lock
+  it fails with the drift explanation and changes nothing.
+- **Atomic**, using the same mechanism as `upgrade`.
+- **One step.** The previous lock is consumed, so a second `rollback` says there
+  is nothing further to roll back to rather than undoing the first.
+- **Offline.** Nothing is re-resolved.
+
+Add `.prompticorn/prompticorn.lock.prev` to your project's `.gitignore`: it is
+local state, unlike the lock itself. `verify` ignores it.
+
+| Code | Meaning |
+|---|---|
+| `0` | Rolled back; the tree matches the previous lock |
+| `1` | Nothing to roll back to, or the sources moved so it was refused |
+| `3` | The previous lock is unusable |
+| `4` | The rebuild did not reproduce the previous lock (a defect) |
+| `5` | An artifact the previous lock pins could not be obtained |
 
 ---
 
