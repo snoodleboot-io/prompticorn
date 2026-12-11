@@ -55,7 +55,9 @@ class InstallRecorder:
             return None
 
         identity = repo_id(root)
-        self.index.record_repo(identity, root, seen_at)
+        # Store an absolute path: `status` passes Path("."), and a relative
+        # path means nothing to `upgrade --all`, which runs from elsewhere.
+        self.index.record_repo(identity, root.resolve(), seen_at)
         self.index.record_installs(identity, _records_from(lock, seen_at))
         return identity
 
