@@ -3,8 +3,16 @@
 #
 # STRUCTURE:
 # - core: Questions asked ONCE per language (same across all folders)
+# - single: Questions asked only in the single-language flow, after core. A
+#   single-language project has no folder type to key `fungible` on, so the
+#   framework and data-system questions a monorepo asks per folder are asked
+#   here once instead (PRO-177). Omit it when there is nothing to add.
 # - fungible: Questions asked for EACH folder with context-aware options
 #   Keyed by folder type (backend/api, backend/worker, frontend/ui, etc.)
+#
+# Every value a language's conventions template renders must be asked here (or
+# rendered only when set); tests/unit/test_question_template_wiring.py walks the
+# templates against these pipelines (PRO-176).
 
 python:
   core:
@@ -21,6 +29,10 @@ python:
     - PythonMutationToolQuestion
     - PythonLayoutStyleQuestion
     - PythonErrorHandlingQuestion
+  single:
+    - PythonFrameworkQuestion
+    - DatabasesQuestion
+    - PythonDataAccessQuestion
   fungible:
     backend/api:
       - PythonAPIFrameworkQuestion
@@ -44,9 +56,18 @@ typescript:
   core:
     - TypeScriptVersionQuestion
     - TypeScriptPackageManagerQuestion
+    - TypeScriptLinterQuestion
+    - TypeScriptFormatterQuestion
     - TypeScriptTestFrameworkQuestion
+    - TypeScriptMockingLibraryQuestion
+    - TypeScriptCoverageToolQuestion
+    - CoverageTargetsQuestion
     - TypeScriptLayoutStyleQuestion
     - TypeScriptErrorHandlingQuestion
+  single:
+    - TypeScriptFrameworkQuestion
+    - DatabasesQuestion
+    - TypeScriptDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -68,9 +89,18 @@ javascript:
   core:
     - JavaScriptVersionQuestion
     - TypeScriptPackageManagerQuestion
+    - TypeScriptLinterQuestion
+    - TypeScriptFormatterQuestion
     - TypeScriptTestFrameworkQuestion
+    - TypeScriptMockingLibraryQuestion
+    - TypeScriptCoverageToolQuestion
+    - CoverageTargetsQuestion
     - TypeScriptLayoutStyleQuestion
     - TypeScriptErrorHandlingQuestion
+  single:
+    - TypeScriptFrameworkQuestion
+    - DatabasesQuestion
+    - TypeScriptDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -94,8 +124,12 @@ go:
     - GoLinterQuestion
     - GoFormatterQuestion
     - GoTestFrameworkQuestion
+    - CoverageTargetsQuestion
     - GoLayoutStyleQuestion
     - GoErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - GoDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -117,8 +151,12 @@ rust:
     - RustLinterQuestion
     - RustFormatterQuestion
     - RustTestFrameworkQuestion
+    - CoverageTargetsQuestion
     - RustLayoutStyleQuestion
     - RustErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - RustDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -138,9 +176,14 @@ java:
     - JavaVersionQuestion
     - JavaBuildToolQuestion
     - JavaLinterQuestion
+    - JavaFormatterQuestion
     - JavaTestFrameworkQuestion
+    - CoverageTargetsQuestion
     - JavaLayoutStyleQuestion
     - JavaErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - JavaDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -158,14 +201,26 @@ java:
 csharp:
   core:
     - CSharpVersionQuestion
+    - CSharpPackageManagerQuestion
+    - CSharpLinterQuestion
+    - CSharpFormatterQuestion
     - CSharpTestFrameworkQuestion
+    - CSharpMockingLibraryQuestion
+    - CSharpCoverageToolQuestion
+    - CoverageTargetsQuestion
     - CSharpLayoutStyleQuestion
     - CSharpErrorHandlingQuestion
+  single:
+    - CSharpFrameworkQuestion
+    - DatabasesQuestion
+    - CSharpDataAccessQuestion
   fungible:
     backend/api:
+      - CSharpFrameworkQuestion
       - DatabasesQuestion
       - CSharpDataAccessQuestion
     backend/worker:
+      - CSharpFrameworkQuestion
       - DatabasesQuestion
       - CSharpDataAccessQuestion
     backend/cli:
@@ -180,9 +235,14 @@ ruby:
     - RubyVersionQuestion
     - RubyPackageManagerQuestion
     - RubyLinterQuestion
+    - RubyFormatterQuestion
     - RubyTestFrameworkQuestion
+    - CoverageTargetsQuestion
     - RubyLayoutStyleQuestion
     - RubyErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - RubyDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -201,9 +261,17 @@ php:
   core:
     - PhpVersionQuestion
     - PhpPackageManagerQuestion
+    - PhpLinterQuestion
+    - PhpFormatterQuestion
     - PhpTestFrameworkQuestion
+    - PhpMockingLibraryQuestion
+    - PhpCoverageToolQuestion
+    - CoverageTargetsQuestion
     - PhpLayoutStyleQuestion
     - PhpErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - PhpDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -222,9 +290,17 @@ swift:
   core:
     - SwiftVersionQuestion
     - SwiftPackageManagerQuestion
+    - SwiftLinterQuestion
+    - SwiftFormatterQuestion
     - SwiftTestFrameworkQuestion
+    - SwiftMockingLibraryQuestion
+    - SwiftCoverageToolQuestion
+    - CoverageTargetsQuestion
     - SwiftLayoutStyleQuestion
     - SwiftErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - SwiftDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -243,9 +319,15 @@ kotlin:
   core:
     - KotlinVersionQuestion
     - KotlinBuildToolQuestion
+    - KotlinLinterQuestion
+    - KotlinFormatterQuestion
     - KotlinTestFrameworkQuestion
+    - CoverageTargetsQuestion
     - KotlinLayoutStyleQuestion
     - KotlinErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - KotlinDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -264,9 +346,15 @@ scala:
   core:
     - ScalaVersionQuestion
     - ScalaBuildToolQuestion
+    - ScalaLinterQuestion
     - ScalaTestFrameworkQuestion
+    - ScalaMockingLibraryQuestion
+    - CoverageTargetsQuestion
     - ScalaLayoutStyleQuestion
     - ScalaErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - ScalaDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -284,9 +372,16 @@ scala:
 elixir:
   core:
     - ElixirVersionQuestion
+    - ElixirLinterQuestion
     - ElixirTestFrameworkQuestion
+    - ElixirMockingLibraryQuestion
+    - ElixirCoverageToolQuestion
+    - CoverageTargetsQuestion
     - ElixirLayoutStyleQuestion
     - ElixirErrorHandlingQuestion
+  single:
+    - DatabasesQuestion
+    - ElixirDataAccessQuestion
   fungible:
     backend/api:
       - DatabasesQuestion
@@ -305,30 +400,46 @@ elm:
   core:
     - ElmVersionQuestion
     - ElmTestFrameworkQuestion
+    - CoverageTargetsQuestion
   fungible: []
 
 haskell:
   core:
     - HaskellCompilerQuestion
     - HaskellBuildToolQuestion
+    - HaskellLinterQuestion
+    - HaskellFormatterQuestion
+    - HaskellTestFrameworkQuestion
   fungible: []
 
 clojure:
   core:
     - ClojureVersionQuestion
     - ClojureBuildToolQuestion
+    - ClojureLinterQuestion
+    - ClojureFormatterQuestion
+    - ClojureTestFrameworkQuestion
   fungible: []
 
 fsharp:
   core:
     - FSharpVersionQuestion
+    - FSharpPackageManagerQuestion
+    - FSharpTestFrameworkQuestion
+    - FSharpCoverageToolQuestion
     - FSharpLayoutStyleQuestion
     - FSharpErrorHandlingQuestion
+  single:
+    - FSharpFrameworkQuestion
+    - DatabasesQuestion
+    - FSharpDataAccessQuestion
   fungible:
     backend/api:
+      - FSharpFrameworkQuestion
       - DatabasesQuestion
       - FSharpDataAccessQuestion
     backend/worker:
+      - FSharpFrameworkQuestion
       - DatabasesQuestion
       - FSharpDataAccessQuestion
     backend/cli:
@@ -341,7 +452,10 @@ fsharp:
 dart:
   core:
     - DartVersionQuestion
+    - DartLinterQuestion
     - DartTestFrameworkQuestion
+    - DartMockingLibraryQuestion
+    - CoverageTargetsQuestion
   fungible: []
 
 julia:
@@ -353,6 +467,8 @@ julia:
 lua:
   core:
     - LuaVersionQuestion
+    - LuaLinterQuestion
+    - LuaFormatterQuestion
     - LuaTestFrameworkQuestion
   fungible: []
 
@@ -360,27 +476,43 @@ r:
   core:
     - RVersionQuestion
     - RPackageManagerQuestion
+    - RFormatterQuestion
+    - RTestFrameworkQuestion
+    - RMockingLibraryQuestion
+    - CoverageTargetsQuestion
   fungible: []
 
 shell:
   core:
     - ShellTypeQuestion
     - ShellLinterQuestion
+    - ShellTestFrameworkQuestion
+    - ShellCoverageToolQuestion
+    - CoverageTargetsQuestion
   fungible: []
 
 groovy:
   core:
     - GroovyVersionQuestion
+    - GroovyBuildToolQuestion
+    - GroovyTestFrameworkQuestion
   fungible: []
 
 terraform:
   core:
     - TerraformVersionQuestion
+    - TerraformLinterQuestion
   fungible: []
 
+# SQL *is* the data layer, so its database and data-access questions are core
+# (asked in every flow), not per-folder (PRO-177).
 sql:
   core:
     - SqlDialectQuestion
+    - DatabasesQuestion
+    - SqlDataAccessQuestion
+    - SqlTestFrameworkQuestion
+    - CoverageTargetsQuestion
   fungible: []
 
 html:
@@ -393,14 +525,36 @@ html:
 c:
   core:
     - CVersionQuestion
+    - CCompilerQuestion
+    - CPackageManagerQuestion
+    - CLinterQuestion
+    - CFormatterQuestion
+    - CTestFrameworkQuestion
+    - CCoverageToolQuestion
+    - CoverageTargetsQuestion
   fungible: []
 
 cpp:
   core:
     - CppVersionQuestion
+    - CppCompilerQuestion
+    - CppPackageManagerQuestion
+    - CppLinterQuestion
+    - CppFormatterQuestion
+    - CppTestFrameworkQuestion
+    - CppMockingLibraryQuestion
+    - CppCoverageToolQuestion
+    - CoverageTargetsQuestion
   fungible: []
 
 objc:
   core:
     - ObjcVersionQuestion
+    - ObjcPackageManagerQuestion
+    - ObjcLinterQuestion
+    - ObjcFormatterQuestion
+    - ObjcTestFrameworkQuestion
+    - ObjcMockingLibraryQuestion
+    - ObjcCoverageToolQuestion
+    - CoverageTargetsQuestion
   fungible: []

@@ -32,8 +32,8 @@ Environment vars:   UPPER_SNAKE_CASE always
 
 ### Code Style
 - Follow Swift API Design Guidelines
-- Use SwiftLint for linting
-- Use SwiftFormat for formatting
+- Use {{ linter | join_values or "SwiftLint" }} for linting
+- Use {{ formatter | join_values or "SwiftFormat" }} for formatting
 
 ### Testing
 
@@ -58,8 +58,8 @@ Statement:      {{ coverage_targets.get('statement', '') or "e.g., 85%" }}
 
 #### Framework & Tools
 Framework:       {{ test_framework | join_values or "e.g., XCTest" }}
-Mocking:        {{ mocking_library | join_values or "e.g., Mockingbird" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., Xcode coverage" }}
+Mocking:        {{ mocking_library | join_values or "e.g., protocol fakes, Mockingbird" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., Xcode coverage, Slather" }}
 
 #### Scaffolding
 

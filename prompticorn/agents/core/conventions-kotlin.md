@@ -6,7 +6,7 @@ Language:             {{ language or "e.g., Kotlin 1.9" }}
 Runtime:              {{ runtime or "e.g., JVM 21, Kotlin/JS, Kotlin/Native" }}
 Build tool:           {{ build_tool | join_values or "e.g., Gradle, Maven" }}
 Linter:               {{ linter | join_values or "e.g., ktlint, detekt" }}
-Formatter:           {{ formatter | join_values or "e.g., ktlint" }}
+Formatter:           {{ formatter | join_values or "e.g., ktlint, ktfmt" }}
 
 ### Naming Conventions
 

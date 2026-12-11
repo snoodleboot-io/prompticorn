@@ -3,12 +3,11 @@
 
 Language:             {{ language or "e.g., C# 14" }}{{ (" " + runtime) if runtime else "" }}
 {% if engine %}Runtime:              {{ engine }}
-{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., NuGet, dotnet" }}
-Linter:               {{ linter | join_values or "e.g., StyleCop, SonarLint" }}
-Formatter:           {{ formatter | join_values or "e.g., dotnet format, ReSharper" }}
-{% if framework %}Framework:            {{ framework | join_values or "e.g., ASP.NET Core, Blazor" }}
-{% endif %}
-
+{% endif %}Package Manager:      {{ package_manager | join_values or "e.g., NuGet, Paket" }}
+Linter:               {{ linter | join_values or "e.g., Roslyn analyzers, StyleCop.Analyzers" }}
+Formatter:           {{ formatter | join_values or "e.g., dotnet format, CSharpier" }}
+{% if framework %}Framework:            {{ framework | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:               PascalCase

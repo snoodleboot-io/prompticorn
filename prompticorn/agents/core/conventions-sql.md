@@ -3,7 +3,7 @@
 
 Dialect:             {{ sql_dialect or "e.g., PostgreSQL, T-SQL, PL/SQL, MySQL" }}
 Database:            {{ databases or "e.g., PostgreSQL, MySQL, SQLite" }}
-Data access:         {{ data_access or "e.g., Prisma, SQLAlchemy, GORM, Drizzle, raw SQL" }}
+Data access:         {{ data_access or "e.g., raw SQL, stored procedures, dbt" }}
 
 ### Naming Conventions
 
@@ -59,29 +59,90 @@ Framework:       {{ test_framework | join_values or "e.g., pgTAP, tSQLt, utPLSQL
 {% endif +%}
 #### Scaffolding
 
-```python
-# Python example with pytest
-import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+{# The example follows the configured test framework, and is always SQL: it used
+   to be a Python/pytest project regardless of the configuration (PRO-196). -#}
+{% set sql_test_framework = test_framework | join_values -%}
+{% if "tSQLt" in sql_test_framework -%}
+```sql
+-- tSQLt (SQL Server): a test class is a schema, a test is a procedure
+EXEC tSQLt.NewTestClass 'UserTests';
+GO
+CREATE PROCEDURE UserTests.[test active users exclude deleted rows]
+AS
+BEGIN
+    EXEC tSQLt.FakeTable 'dbo.Users';
+    INSERT INTO dbo.Users (Id, DeletedAt) VALUES (1, NULL), (2, GETDATE());
 
-@pytest.fixture
-def db_session():
-    engine = create_engine("postgresql://test:test@localhost/testdb")
-    Session = sessionmaker(bind=engine)
-    session = Session()
-    yield session
-    session.rollback()
-    session.close()
+    DECLARE @count INT = (SELECT COUNT(*) FROM dbo.ActiveUsers);
 
-def test_user_query(db_session):
-    result = db_session.execute("SELECT * FROM users WHERE id = 1")
-    assert result.fetchone() is not None
+    EXEC tSQLt.AssertEquals 1, @count;
+END;
+GO
 ```
 
 ```bash
-# Run with coverage
-pytest --cov --cov-report=html
+# Run all test classes
+sqlcmd -Q "EXEC tSQLt.RunAll"
+```
+
+##### CI Integration
+```yaml
+# GitHub Actions example
+- name: Run SQL tests
+  run: sqlcmd -S localhost -U sa -P "$SA_PASSWORD" -Q "EXEC tSQLt.RunAll"
+```
+{% elif "utPLSQL" in sql_test_framework -%}
+```sql
+-- utPLSQL (Oracle): annotated package specification and body
+CREATE OR REPLACE PACKAGE test_users AS
+  --%suite(Users)
+
+  --%test(Active users exclude deleted rows)
+  PROCEDURE active_users_exclude_deleted;
+END;
+/
+CREATE OR REPLACE PACKAGE BODY test_users AS
+  PROCEDURE active_users_exclude_deleted IS
+    l_count INTEGER;
+  BEGIN
+    SELECT COUNT(*) INTO l_count FROM active_users;
+    ut.expect(l_count).to_equal(1);
+  END;
+END;
+/
+```
+
+```bash
+# Run all suites with coverage
+utplsql run user/password@db -f=ut_documentation_reporter -f=ut_coverage_html_reporter -o=coverage.html
+```
+
+##### CI Integration
+```yaml
+# GitHub Actions example
+- name: Run SQL tests
+  run: utplsql run "$DB_USER/$DB_PASSWORD@$DB_URL" -f=ut_junit_reporter -o=junit.xml
+```
+{% else -%}
+```sql
+-- pgTAP (PostgreSQL): each test file runs in a transaction that is rolled back
+BEGIN;
+SELECT plan(2);
+
+SELECT has_table('users');
+SELECT results_eq(
+    'SELECT count(*)::int FROM active_users',
+    ARRAY[1],
+    'active_users excludes deleted rows'
+);
+
+SELECT * FROM finish();
+ROLLBACK;
+```
+
+```bash
+# Run all test files
+pg_prove -d testdb tests/sql/*.sql
 ```
 
 ##### CI Integration
@@ -89,11 +150,11 @@ pytest --cov --cov-report=html
 # GitHub Actions example
 - name: Run SQL tests
   run: |
-    docker-compose up -d test-db
-    pytest tests/sql/ --cov
-    docker-compose down
+    docker compose up -d test-db
+    pg_prove -h localhost -U test -d testdb tests/sql/*.sql
+    docker compose down
 ```
-
+{% endif +%}
 ## SQL-Specific Rules
 
 ### Query Safety

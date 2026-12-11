@@ -3,10 +3,10 @@
 
 Language:             {{ language or "e.g., Groovy 4.0" }}
 Runtime:              {{ runtime or "e.g., JVM" }}
-Package Manager:      {{ package_manager | join_values or "e.g., Gradle" }}
-Linter:               {{ linter | join_values or "e.g., CodeNarc" }}
-Formatter:           {{ formatter | join_values or "e.g., groovyfmt" }}
-
+Build tool:           {{ build_tool | join_values or "e.g., Gradle, Maven" }}
+{% if linter %}Linter:               {{ linter | join_values }}
+{% endif %}{% if formatter %}Formatter:           {{ formatter | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:              snake_case
@@ -31,4 +31,5 @@ Environment vars:   UPPER_SNAKE_CASE always
 
 ### Testing
 Framework:       {{ test_framework | join_values or "e.g., Spock" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., JaCoCo" }}
+{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif %}

@@ -4,9 +4,9 @@
 Language:             {{ language or "e.g., Julia" }}
 Version:              {{ runtime or "e.g., 1.12, 1.10" }}
 Package Manager:      {{ package_manager | join_values or "e.g., Pkg" }}
-Linter:               {{ linter | join_values or "e.g., Jet.jl, Lint.jl" }}
-Formatter:           {{ formatter | join_values or "e.g., JuliaFormatter" }}
-
+{% if linter %}Linter:               {{ linter | join_values }}
+{% endif %}{% if formatter %}Formatter:           {{ formatter | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:              snake_case
@@ -33,5 +33,6 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Use descriptive function names
 
 ### Testing
-Framework:       {{ test_framework | join_values or "e.g., Test.jl" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., Coverage.jl" }}
+{% if test_framework %}Framework:       {{ test_framework | join_values }}
+{% endif %}{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif %}

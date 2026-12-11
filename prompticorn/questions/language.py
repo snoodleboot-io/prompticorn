@@ -8,6 +8,8 @@ Functions:
     get_language_questions: Get all questions for a specific language.
     get_core_questions: Get core questions for a language (shared across folders).
     get_fungible_questions: Get fungible questions for a language + folder type.
+    get_single_language_questions: Get the questions only the single-language
+        flow asks (framework and data-system questions, PRO-177).
     _load_pipelines: Load question pipelines from YAML file.
 
 Classes:
@@ -233,6 +235,45 @@ def get_fungible_questions(language: str, folder_type: str) -> list[Question]:
             # Skip if question class not found (e.g., not implemented yet)
             pass
 
+    return questions
+
+
+def get_single_language_questions(language: str) -> list[Question]:
+    """Get the questions asked only in the single-language flow.
+
+    A single-language project has no folder type to key the ``fungible``
+    questions on, so the framework and data-system questions a monorepo asks per
+    folder would never be asked at all (PRO-177). The pipeline's ``single`` list
+    names them; the single-language handler asks them after the core questions.
+
+    Args:
+        language: The language key (e.g., 'python', 'typescript').
+
+    Returns:
+        The ``single`` Question instances, empty when the language has none.
+
+    Raises:
+        QuestionPipelineError: If a question class cannot be loaded.
+        ValueError: If the language is not supported.
+    """
+    lang = language.lower()
+    if lang not in LANGUAGE_KEYS:
+        raise ValueError(f"Unsupported language: {lang}. Available: {LANGUAGE_KEYS}")
+
+    lang_config = _load_pipelines().get(lang, {})
+    question_classes = lang_config.get("single", []) if isinstance(lang_config, dict) else []
+
+    questions: list[Question] = []
+    factory = AbstractFactory[Question]
+    for class_name in question_classes:
+        try:
+            questions.append(factory.create(class_name))
+        except SweetTeaError as e:
+            raise QuestionPipelineError(
+                class_name=class_name,
+                language=lang,
+                reason=f"Class not registered or not a subclass of BaseQuestion: {e}",
+            ) from e
     return questions
 
 

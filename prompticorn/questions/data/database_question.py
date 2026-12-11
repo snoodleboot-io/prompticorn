@@ -1,10 +1,16 @@
-"""Database selection question for backend folders.
+"""Database selection question for backend folders and single-language projects.
 
-This is a FUNGIBLE, BACKEND-ONLY question. A backend folder may persist data in
-several datastores, so it is multi-select. Frontend folders never see it.
+Asked per backend folder in a monorepo and, since PRO-177, once in the
+single-language flow. A project may persist data in several datastores, so it
+is multi-select. Frontend folders never see it.
 """
 
 from prompticorn.questions.base.question import Question
+
+# A project may use no datastore at all (a CLI, a library). Selecting this
+# clears the others and is stored as an empty list, so the core conventions
+# omit their Database rows rather than rendering "None" (PRO-177).
+NO_DATABASE = "None"
 
 
 class DatabasesQuestion(Question):
@@ -47,6 +53,7 @@ class DatabasesQuestion(Question):
             "Elasticsearch",
             "BigQuery",
             "Snowflake",
+            NO_DATABASE,
         ]
 
     @property
@@ -65,6 +72,7 @@ class DatabasesQuestion(Question):
             "Elasticsearch": "Distributed search and analytics engine over JSON documents",
             "BigQuery": "Serverless GCP data warehouse for large-scale analytics",
             "Snowflake": "Cloud data warehouse with separated storage and compute",
+            NO_DATABASE: "No datastore - the conventions omit the Database section",
         }
 
     @property
@@ -80,3 +88,20 @@ class DatabasesQuestion(Question):
     def allow_multiple(self) -> bool:
         """A folder may use several datastores."""
         return True
+
+    @property
+    def none_index(self) -> int:
+        """``None`` is mutually exclusive with every datastore."""
+        return self.options.index(NO_DATABASE)
+
+    def get_value(self, answer: object) -> list[str]:
+        """Store the selection without the ``None`` marker.
+
+        Args:
+            answer: The selected option(s).
+
+        Returns:
+            The selected datastores; empty when ``None`` was chosen.
+        """
+        selected = answer if isinstance(answer, list) else [answer]
+        return [str(item) for item in selected if item and item != NO_DATABASE]

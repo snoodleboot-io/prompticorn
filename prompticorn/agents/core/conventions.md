@@ -92,9 +92,11 @@ All OOP components must follow SOLID principles:
 
 ## Error Handling
 
-Pattern: {{ error_handling or "_(not specified)_" }}
+{# Only the languages with an error-handling question can set this, so the line
+   is omitted when unset rather than rendering a placeholder (PRO-176). -#}
+{% if error_handling and error_handling != "Not specified" %}Pattern: {{ error_handling }}
 
-- Never swallow errors silently
+{% endif %}- Never swallow errors silently
 - Always include context: Error("failed to fetch user: " + userId)
 - Log at the boundary where the error is handled, not where it is thrown
 - Use typed errors, not generic Error or Exception
@@ -114,12 +116,15 @@ Testing conventions are language-specific. See your language's conventions file 
 - Test style patterns
 - Mocking approaches
 
-## Database
+{# Asked per backend folder, and once in single-language init for the languages
+   with a data-access question (PRO-177). Languages without one cannot set it, and
+   a project may use no database, so the section renders only what is set. -#}
+{% if databases or data_access %}## Database
 
-Database:            {{ databases if databases else "_(not specified)_  e.g., PostgreSQL, DynamoDB" }}
-Data access:         {{ data_access if data_access else "_(not specified)_  e.g., Prisma, SQLAlchemy, GORM, raw SQL" }}
-
-## Git & PR Conventions
+{% if databases %}Database:            {{ databases }}
+{% endif %}{% if data_access %}Data access:         {{ data_access }}
+{% endif +%}
+{% endif %}## Git & PR Conventions
 
 Branch naming:       feat|fix|chore|docs / ticket-id - short-description
 MANDATORY WITHOUT EXCEPTION: Ticket IDs MUST be real and obtained from user-provided files, actual project tickets, or the feature request. 

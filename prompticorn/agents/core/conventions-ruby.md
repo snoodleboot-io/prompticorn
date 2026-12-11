@@ -6,7 +6,7 @@ Language:             {{ language or "e.g., Ruby 3.3" }}
 Runtime:              {{ runtime or "e.g., MRI, JRuby" }}
 Package Manager:      {{ package_manager | join_values or "e.g., Bundler" }}
 Linter:               {{ linter | join_values or "e.g., RuboCop" }}
-Formatter:           {{ formatter | join_values or "e.g., Rufo, RuboCop" }}
+Formatter:           {{ formatter | join_values or "e.g., RuboCop, Standard" }}
 
 ### Naming Conventions
 
@@ -30,8 +30,8 @@ Environment vars:   UPPER_SNAKE_CASE always
 - Use begin/rescue/ensure blocks
 
 ### Code Style
-- Follow Ruby style guide (RuboCop)
-- Use RuboCop for linting
+- Follow the Ruby style guide
+- Use {{ linter | join_values or "RuboCop" }} for linting
 - Use meaningful method names
 
 {{ testing.render_testing_section(language, test_framework | join_values, coverage_targets) }}

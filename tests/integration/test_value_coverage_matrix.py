@@ -89,6 +89,8 @@ _SENTINELS = {
     "mocking_library": "SENTINEL_MOCKING_X",
     "coverage_tool": "SENTINEL_COVTOOL_X",
     "mutation_tool": "SENTINEL_MUTATION_X",
+    # PRO-177: asked in python single-language init, rendered on the Framework row.
+    "framework": "SENTINEL_FRAMEWORK_X",
 }
 
 # Core single-select questions whose chosen answer must land under the expected
@@ -114,8 +116,11 @@ _KNOWN_NOT_RENDERED = {
     "error_handling": "may render '(not specified)'; covered by convention tests",
     "linters": "PRO-69: rendered when present, but a list; not sentinel-asserted",
     "abstract_class_style": "renders as a conditional block, not a literal value",
-    "framework": "PRO-69: rendered for csharp/ts/fsharp core + python fungible; "
-    "not collected in python single-language, so not sentinel-asserted here",
+    # PRO-177: single-language init now asks these too. They are lists rendered
+    # by the core conventions' Database section (omitted when empty); covered by
+    # test_core_conventions_project_settings rather than a string sentinel.
+    "databases": "PRO-177: list rendered in the core conventions' Database section",
+    "data_access": "PRO-177: list rendered in the core conventions' Database section",
     "engine": "PRO-134: execution engine, rendered on the Runtime line of the "
     "typescript/javascript/csharp conventions only (where it differs from the "
     "language version); python's convention does not render it, so not asserted here",

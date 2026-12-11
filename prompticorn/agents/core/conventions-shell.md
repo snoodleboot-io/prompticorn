@@ -3,8 +3,8 @@
 
 Language:             {{ language or "e.g., Bash 5.2, Zsh" }}
 Shell:              {{ shell_type or "e.g., Bash, Zsh" }}
-Package Manager:      {{ package_manager | join_values or "e.g., apt, yum, brew" }}
-
+{% if package_manager %}Package Manager:      {{ package_manager | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:              snake_case
@@ -33,10 +33,10 @@ Environment vars:   UPPER_SNAKE_CASE always
 Line:           {{ coverage_targets.get('line', '') or "e.g., 80%" }}
 
 #### Test Types
-- Use bats-core for testing
+- Use {{ test_framework | join_values or "bats-core" }} for testing
 - Test scripts as black box
 
 #### Framework & Tools
-Framework:       {{ test_framework | join_values or "e.g., bats-core, shunit2" }}
+Framework:       {{ test_framework | join_values or "e.g., bats-core, ShellSpec" }}
 Linting:       {{ linter | join_values or "e.g., shellcheck" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., bashcov" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., kcov, bashcov" }}

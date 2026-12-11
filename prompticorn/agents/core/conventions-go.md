@@ -4,8 +4,8 @@
 
 Language:             {{ language or "e.g., Go 1.26" }}
 Runtime:              {{ runtime or "e.g., Go runtime" }}
-Package Manager:      {{ package_manager | join_values or "e.g., go mod" }}
-Linter:               {{ linter | join_values or "e.g., golangci-lint" }}
+{% if package_manager %}Package Manager:      {{ package_manager | join_values }}
+{% endif %}Linter:               {{ linter | join_values or "e.g., golangci-lint" }}
 Formatter:           {{ formatter | join_values or "e.g., gofmt, goimports" }}
 
 ### Naming Conventions

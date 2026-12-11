@@ -6,7 +6,8 @@ Language:             {{ language or "e.g., JavaScript ES2026" }}{{ (" " + runti
 {% endif %}Package Manager:      {{ package_manager | join_values or "e.g., npm, pnpm, yarn" }}
 Linter:               {{ linter | join_values or "e.g., ESLint" }}
 Formatter:           {{ formatter | join_values or "e.g., Prettier" }}
-
+{% if framework %}Framework:            {{ framework | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:               kebab-case
@@ -64,9 +65,8 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 
 #### Framework & Tools
 Framework:       {{ test_framework | join_values or "e.g., Jest, Vitest, Mocha" }}
-Mocking library: {{ mocking_library | join_values or "e.g., jest-mock, sinon" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., Jest coverage, c8" }}
-E2E tool:                    e.g., Playwright, Cypress
+Mocking library: {{ mocking_library | join_values or "e.g., vi.fn, jest.fn, Sinon" }}
+Coverage tool:  {{ coverage_tool | join_values or "e.g., @vitest/coverage-v8, Jest coverage, c8" }}
 
 #### Scaffolding
 

@@ -3,10 +3,10 @@
 
 Language:             {{ language or "e.g., Dart 3.2" }}
 Runtime:              {{ runtime or "e.g., Flutter, Dart VM" }}
-Package Manager:      {{ package_manager | join_values or "e.g., pub" }}
-Linter:               {{ linter | join_values or "e.g., dart analyze" }}
-Formatter:           {{ formatter | join_values or "e.g., dart format" }}
-
+{% if package_manager %}Package Manager:      {{ package_manager | join_values }}
+{% endif %}Linter:               {{ linter | join_values or "e.g., lints, flutter_lints" }}
+{% if formatter %}Formatter:           {{ formatter | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:              snake_case
@@ -46,4 +46,5 @@ Function:       {{ coverage_targets.get('function', '') or "e.g., 90%" }}
 #### Framework & Tools
 Framework:       {{ test_framework | join_values or "e.g., flutter_test, test" }}
 Mocking:        {{ mocking_library | join_values or "e.g., mockito" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., coverage" }}
+{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif %}

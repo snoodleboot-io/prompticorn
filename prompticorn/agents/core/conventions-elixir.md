@@ -3,10 +3,10 @@
 
 Language:             {{ language or "e.g., Elixir 1.15+" }}
 Runtime:              {{ runtime or "e.g., OTP 26" }}
-Package Manager:      {{ package_manager | join_values or "e.g., mix" }}
-Linter:               {{ linter | join_values or "e.g., Credo, Sobelow" }}
-Formatter:           {{ formatter | join_values or "e.g., mix format" }}
-
+{% if package_manager %}Package Manager:      {{ package_manager | join_values }}
+{% endif %}Linter:               {{ linter | join_values or "e.g., Credo, Dialyxir" }}
+{% if formatter %}Formatter:           {{ formatter | join_values }}
+{% endif +%}
 ### Naming Conventions
 
 Files:              snake_case
@@ -64,7 +64,6 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 #### Framework & Tools
 Framework:       {{ test_framework | join_values or "e.g., ExUnit" }}
 Mocking:        {{ mocking_library | join_values or "e.g., Mox" }}
-Property tool:           e.g., PropCheck, StreamData
 Coverage tool:  {{ coverage_tool | join_values or "e.g., ExCoveralls" }}
 
 #### Scaffolding

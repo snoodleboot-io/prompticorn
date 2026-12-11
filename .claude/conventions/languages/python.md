@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=544ec5f12348b5ac4650c7789a2d89dfbd8a4cbbdeb9566b3e9650867675765f -->
+<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=c8cfd2f7c23b9e5a323e9dd28e745afcb00f5e40d97f76123675cbe4f1fb3d2b -->
 # Core Conventions Python
 
 Language:             python
@@ -116,7 +116,7 @@ Framework:         hybrid
 - Coverage tool: pytest-cov
 - Mutation tool: mutmut
 ### Code Style
-- Follow PEP 8 (enforced by Ruff)
+- Follow PEP 8; lint with ruff, pyright
 - Use f-strings for string formatting
 - Use `dataclasses` for simple data containers
 - Use `pydantic` for complex validation

@@ -34,5 +34,5 @@ Environment vars:   UPPER_SNAKE_CASE always
 
 ### Testing
 Framework:       {{ test_framework | join_values or "e.g., clojure.test" }}
-Property tool:           e.g., test.check
-Coverage tool:  {{ coverage_tool | join_values or "e.g., cloverage" }}
+{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif %}

@@ -4,8 +4,8 @@
 Language:             {{ language or "e.g., R" }}
 Version:              {{ runtime or "e.g., 4.6, 4.5" }}
 Package Manager:      {{ package_manager | join_values or "e.g., renv, pacman" }}
-Linter:               {{ linter | join_values or "e.g., lintr" }}
-Formatter:           {{ formatter | join_values or "e.g., styler, formatR" }}
+{% if linter %}Linter:               {{ linter | join_values }}
+{% endif %}Formatter:           {{ formatter | join_values or "e.g., styler, formatR" }}
 
 ### Naming Conventions
 
@@ -57,8 +57,8 @@ Path:           {{ coverage_targets.get('path', '') or "e.g., 60%" }}
 #### Framework & Tools
 Framework:       {{ test_framework | join_values or "e.g., testthat, tinytest" }}
 Mocking:        {{ mocking_library | join_values or "e.g., mockery, mockr" }}
-Coverage tool:  {{ coverage_tool | join_values or "e.g., covr" }}
-
+{% if coverage_tool %}Coverage tool:  {{ coverage_tool | join_values }}
+{% endif +%}
 #### Scaffolding
 
 ```r

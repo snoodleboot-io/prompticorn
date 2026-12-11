@@ -1,35 +1,30 @@
 # C# framework question
 
-from prompticorn.questions.base.question import Question
+from prompticorn.questions.base.tool_choice_question import ToolChoiceQuestion
 
 
-class CSharpFrameworkQuestion(Question):
-    """Question for .NET framework version selection."""
+class CSharpFrameworkQuestion(ToolChoiceQuestion):
+    """Application framework the C# code is built on (PRO-177).
 
-    @property
-    def key(self) -> str:
-        return "csharp_framework"
+    Rendered on the ``Framework`` row of conventions-csharp.md. The question
+    used to ask for a .NET *version* (already covered by the version question
+    and the seeded engine) and was wired into no pipeline, so the row could
+    never render. It now asks for the application framework the row names, in
+    the single-language flow and for backend/frontend monorepo folders.
+    """
 
-    @property
-    def question_text(self) -> str:
-        return "What .NET version do you want to use?"
-
-    @property
-    def explanation(self) -> str:
-        return """.NET version determines runtime capabilities, library support, and deployment options.
-
-- .NET 8 is the latest LTS with significant performance improvements
-- .NET versions ship annually with even-numbered versions being LTS
-- Match your target framework to your deployment environment"""
-
-    @property
-    def options(self) -> list[str]:
-        """Available options."""
-        return [".NET 8", ".NET 7", ".NET Framework 4.8", "Mono"]
-
-    @property
-    def default(self) -> str:
-        """Default selection."""
-        return ".NET 8"
-
+    question_key = "csharp_framework"
     config_key = "framework"
+    prompt_text = "Which application framework does the C# code use?"
+    prompt_explanation = (
+        "The framework shapes project structure, dependency injection and hosting. "
+        "Documented in the C# conventions."
+    )
+    choices = {
+        "ASP.NET Core": "Web APIs and MVC apps on the ASP.NET Core host",
+        "Blazor": "Interactive web UI in C# (Server or WebAssembly)",
+        ".NET MAUI": "Cross-platform native mobile and desktop apps",
+        "WPF": "Windows desktop UI with XAML",
+        "Worker Service": "Long-running background services on the generic host",
+        "None": "Console app or library without an application framework",
+    }
