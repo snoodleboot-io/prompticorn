@@ -17,6 +17,7 @@ from prompticorn.profiles.errors import (
 from prompticorn.profiles.file_profile_store import FileProfileStore
 from prompticorn.profiles.profile import FIRST_VERSION, Profile
 from prompticorn.profiles.profile_service import PORTABLE_KEYS, ProfileService, portable_payload
+from prompticorn.profiles.profile_summary import ProfileSummary
 
 __all__ = [
     "FIRST_VERSION",
@@ -30,6 +31,7 @@ __all__ = [
     "ProfileError",
     "ProfileNotFoundError",
     "ProfileService",
+    "ProfileSummary",
     "KeyChange",
     "portable_payload",
 ]

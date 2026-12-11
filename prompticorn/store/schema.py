@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import sqlite3
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 # Every statement runs inside one transaction per migration step, so a killed
 # process leaves the database at the previous version rather than half-migrated.
@@ -51,7 +51,38 @@ _MIGRATIONS: tuple[tuple[int, tuple[str, ...]], ...] = (
             "CREATE INDEX IF NOT EXISTS installs_by_artifact ON installs (artifact_id)",
         ),
     ),
+    (
+        # PRO-131: a derived index over the profile files. Metadata and digests
+        # only, never a profile's content, so every row can be rebuilt from
+        # ``profiles/<name>/v<N>.yaml``.
+        2,
+        (
+            """
+            CREATE TABLE IF NOT EXISTS profiles (
+                name             TEXT PRIMARY KEY,
+                scope            TEXT NOT NULL,
+                current_version  INTEGER NOT NULL,
+                updated_at       TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS profile_versions (
+                name        TEXT NOT NULL,
+                version     INTEGER NOT NULL,
+                digest      TEXT NOT NULL,
+                source      TEXT NOT NULL,
+                fetched_at  TEXT NOT NULL,
+                PRIMARY KEY (name, version)
+            )
+            """,
+        ),
+    ),
 )
+
+# The tables the profile index owns, so it can be repaired without touching the
+# install index's. The base is the schema version just before they appeared.
+PROFILE_TABLES = ("profile_versions", "profiles")
+PROFILE_MIGRATION_BASE = 1
 
 
 def current_version(connection: sqlite3.Connection) -> int:
