@@ -118,6 +118,8 @@ class CopilotChatBuilder(Builder):
             project=project,
             primary_language=primary_language,
             primary_spec=primary_spec,
+            # Every configured folder, not just the primary one (PRO-194).
+            specs=specs,
         )
         write_text(instructions_dir / "core.instructions.md", f"---\napplyTo: '**'\n---\n\n{core}")
         written.append(".github/instructions/core.instructions.md")

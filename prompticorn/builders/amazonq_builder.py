@@ -84,6 +84,8 @@ class AmazonQBuilder(Builder):
             project=project,
             primary_language=primary_language,
             primary_spec=primary_spec,
+            # Every configured folder, not just the primary one (PRO-194).
+            specs=specs,
         )
         write_text(rules_dir / "conventions.md", core)
         written.append(".amazonq/rules/conventions.md")

@@ -295,6 +295,8 @@ class WindsurfBuilder(Builder):
             project=project,
             primary_language=primary_spec.get("language", ""),
             primary_spec=primary_spec,
+            # Every configured folder, not just the primary one (PRO-194).
+            specs=specs,
         )
         for name, rule_text in _core_rules(sections):
             _emit(name, rule_text)

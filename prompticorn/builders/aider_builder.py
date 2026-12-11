@@ -52,6 +52,8 @@ class AiderBuilder(Builder):
                 project=project,
                 primary_language=primary_spec.get("language", ""),
                 primary_spec=primary_spec,
+                # Every configured folder, not just the primary one (PRO-194).
+                specs=specs,
             )
         ]
         seen: set[str] = set()

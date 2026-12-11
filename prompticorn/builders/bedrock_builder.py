@@ -266,6 +266,8 @@ def generate_conventions(config: dict | None) -> str:
             project=project,
             primary_language=primary_language,
             primary_spec=primary_spec,
+            # Every configured folder, not just the primary one (PRO-194).
+            specs=specs,
         )
     ]
     seen: set[str] = set()
