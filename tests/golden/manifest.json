@@ -2840,12 +2840,12 @@
   "monorepo::aider::minimal": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
-    "CONVENTIONS.md": "92b99702ae73a1be8c238cbe223dc34040fd1a5bf039ec68dee296ed3b430f06"
+    "CONVENTIONS.md": "0580780d39a17d76b29589c1e732ff84e2e686ca9f873985d73f0299966596bc"
   },
   "monorepo::aider::verbose": {
     ".aider.conf.yml": "3c44a5f3fd7fd95e7053d5260de7c2b907dd53e5d6546cf2be869591eaa79cce",
     ".prompticorn/provenance.json": "0e5b72b2103c5586deabe214e34a0253a7a40bc23627fbe28e407612e057a1a9",
-    "CONVENTIONS.md": "92b99702ae73a1be8c238cbe223dc34040fd1a5bf039ec68dee296ed3b430f06"
+    "CONVENTIONS.md": "0580780d39a17d76b29589c1e732ff84e2e686ca9f873985d73f0299966596bc"
   },
   "monorepo::amazonq::minimal": {
     ".amazonq/cli-agents/ask.json": "33fb4c5463b3b11beb6c8465b8abb1d3f717e311faae4773ebe46dd8307225a5",
@@ -2948,7 +2948,7 @@
     ".amazonq/prompts/workflow-testing-patterns.md": "f68e2623b882d807ddf6aa3c2b8d9c18770f064dbf7125cdff83d8ae5d70204f",
     ".amazonq/rules/conventions-python.md": "ec8926d0a5f53dcdcc022c5a5e8ccfc661bbcbe2f951577f54d3239ce667918d",
     ".amazonq/rules/conventions-typescript.md": "9030ae23b2c628e6ff63db19d69695730914f435b2e1eeec2fcfb815ac80f9c0",
-    ".amazonq/rules/conventions.md": "d3d9bc38facda92b87df49952de069b39c8473b4ac9f0ce02765d1b054a8e210",
+    ".amazonq/rules/conventions.md": "9730f0473e92fc5c73c53dc66c4114ab1fbed2a81b0e5dcd3eba2fd22953592c",
     ".prompticorn/provenance.json": "900f6ea31d742e393089f3c7cb3535a55ab8352a9ae8862559bd780905b0360b"
   },
   "monorepo::amazonq::verbose": {
@@ -3052,7 +3052,7 @@
     ".amazonq/prompts/workflow-testing-patterns.md": "67fca7faceac906c8f70cee38ebc21cb42059941a9195dcf3408c7367c097af2",
     ".amazonq/rules/conventions-python.md": "ec8926d0a5f53dcdcc022c5a5e8ccfc661bbcbe2f951577f54d3239ce667918d",
     ".amazonq/rules/conventions-typescript.md": "9030ae23b2c628e6ff63db19d69695730914f435b2e1eeec2fcfb815ac80f9c0",
-    ".amazonq/rules/conventions.md": "d3d9bc38facda92b87df49952de069b39c8473b4ac9f0ce02765d1b054a8e210",
+    ".amazonq/rules/conventions.md": "9730f0473e92fc5c73c53dc66c4114ab1fbed2a81b0e5dcd3eba2fd22953592c",
     ".prompticorn/provenance.json": "8ed4bd2640d4d41324398f75d51f4dc30bb2226c8caffd45c2bfeaf063f0e0c9"
   },
   "monorepo::bedrock::minimal": {
@@ -3060,7 +3060,7 @@
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "5931a6c13c229a42d3976a508b1f3e02d53559e57a52706398158bcae5d15b83",
     "bedrock/cloudformation/agents.yaml": "97429264dce97df780dfc8085fd77fb90f1ad334deb7bf8eda635dea0e415e85",
-    "bedrock/conventions.md": "ff2b152060fe6060aaa079583cbd21f72fd6d3155a8368b67844a9d95c5a574d",
+    "bedrock/conventions.md": "4e01fa993d5d86eba38403c8e763f0e57ff448d6a4f5412c8301b98d3f5bbf48",
     "bedrock/invoke_example.py": "b4ebd9b3f8c8b020ad6f927ad99ef76b49ba1f07444fe843fd9e5cecffce8f01",
     "bedrock/prompts/ask.system.md": "5f3d5d63af390ec4d0e8394aa5670ca448f5a70c3535b4c8d9ebe1cdd73069f1",
     "bedrock/prompts/atdd.system.md": "722fe9d7fbc0ea3f2eccbd6f9ac7f2a0b9202e56fafa099c2a8e99e3e252c0ec",
@@ -3088,7 +3088,7 @@
     "bedrock/README.bedrock.md": "e1cd14c0eb5f66dfbc10b20392b2b0ad8b36766e57ced7a03b833aae6a051c7c",
     "bedrock/agents.json": "5931a6c13c229a42d3976a508b1f3e02d53559e57a52706398158bcae5d15b83",
     "bedrock/cloudformation/agents.yaml": "97429264dce97df780dfc8085fd77fb90f1ad334deb7bf8eda635dea0e415e85",
-    "bedrock/conventions.md": "ff2b152060fe6060aaa079583cbd21f72fd6d3155a8368b67844a9d95c5a574d",
+    "bedrock/conventions.md": "4e01fa993d5d86eba38403c8e763f0e57ff448d6a4f5412c8301b98d3f5bbf48",
     "bedrock/invoke_example.py": "b4ebd9b3f8c8b020ad6f927ad99ef76b49ba1f07444fe843fd9e5cecffce8f01",
     "bedrock/prompts/ask.system.md": "5f3d5d63af390ec4d0e8394aa5670ca448f5a70c3535b4c8d9ebe1cdd73069f1",
     "bedrock/prompts/atdd.system.md": "722fe9d7fbc0ea3f2eccbd6f9ac7f2a0b9202e56fafa099c2a8e99e3e252c0ec",
@@ -4074,7 +4074,7 @@
     ".continue/rules/atdd.md": "2547cea1ef24c54d1d6de09a6adc81804bf26b479adee2fc177b09fbf9981b30",
     ".continue/rules/backend.md": "469aa2e3a9f62abbe5b26a96f5ee0223efdb4ba4e1f9d3310ffbeff4b82e3bc5",
     ".continue/rules/code.md": "ae41687a10ebf6ef2a38ca99ea86c324b64b4556b5d0140a229f0a85f0d0e51a",
-    ".continue/rules/conventions-core.md": "3fd04eacdb6ce5855174a9d1f16431f5fbd7cdeb99681eeb0033db4567d9819a",
+    ".continue/rules/conventions-core.md": "dba357dec58db8c85ae6c4843a8abf2821fa49e436ed0aa8bbedcd98db5d057f",
     ".continue/rules/conventions-python.md": "fb5d8582003d1f8e6d4f8d0de837e7d22395563148d0cae4f9086b2ef96be53b",
     ".continue/rules/conventions-typescript.md": "8994e6f4ecc422129ef3eb2a67241484addda08f8de3c8f3cbcce92519bcc36c",
     ".continue/rules/debug.md": "e952a9a0ae18dd227aa28d8b5946efe729e5714e7b73ed2bcb71fd12058261d8",
@@ -4178,7 +4178,7 @@
     ".continue/rules/atdd.md": "2547cea1ef24c54d1d6de09a6adc81804bf26b479adee2fc177b09fbf9981b30",
     ".continue/rules/backend.md": "469aa2e3a9f62abbe5b26a96f5ee0223efdb4ba4e1f9d3310ffbeff4b82e3bc5",
     ".continue/rules/code.md": "ae41687a10ebf6ef2a38ca99ea86c324b64b4556b5d0140a229f0a85f0d0e51a",
-    ".continue/rules/conventions-core.md": "3fd04eacdb6ce5855174a9d1f16431f5fbd7cdeb99681eeb0033db4567d9819a",
+    ".continue/rules/conventions-core.md": "dba357dec58db8c85ae6c4843a8abf2821fa49e436ed0aa8bbedcd98db5d057f",
     ".continue/rules/conventions-python.md": "fb5d8582003d1f8e6d4f8d0de837e7d22395563148d0cae4f9086b2ef96be53b",
     ".continue/rules/conventions-typescript.md": "8994e6f4ecc422129ef3eb2a67241484addda08f8de3c8f3cbcce92519bcc36c",
     ".continue/rules/debug.md": "e952a9a0ae18dd227aa28d8b5946efe729e5714e7b73ed2bcb71fd12058261d8",
@@ -4222,7 +4222,7 @@
     ".github/agents/test.agent.md": "7cdc9e8209e0629355cc0e60feccaddd09422c403488ec1c44b11c7bbc96f015",
     ".github/instructions/conventions-python.instructions.md": "8813bc610b11746e7d7a97345af6089a6554f6f52b810419f794492a2d6d559c",
     ".github/instructions/conventions-typescript.instructions.md": "599f62fa0a8e2470bc30a102952000d263563ed91f7f5e9b2c5b94edbbfc74ed",
-    ".github/instructions/core.instructions.md": "b5644d6a59c6d323e91d39eb77b6c833e2af46f2c04b2f9f0967b683efc61586",
+    ".github/instructions/core.instructions.md": "cad5dc98be1201fabb02e86780b107906bff8d06c9ee56a66da3422cc260e15e",
     ".github/prompts/accessibility.prompt.md": "d595b89a3cad248d40e4bfb6cce9f6c87398b885e77376b5a5e7304a7d9f5492",
     ".github/prompts/analytics-setup.prompt.md": "15f05b83d82dd8578744fa78584bd19ede5787a5b7241b5e3d085613b897ef11",
     ".github/prompts/api-design.prompt.md": "a0adc4f7736491fff0f685600f39f1fa5c0fe523ea6babcd1824eb12f7bfbdd7",
@@ -4326,7 +4326,7 @@
     ".github/agents/test.agent.md": "7cdc9e8209e0629355cc0e60feccaddd09422c403488ec1c44b11c7bbc96f015",
     ".github/instructions/conventions-python.instructions.md": "8813bc610b11746e7d7a97345af6089a6554f6f52b810419f794492a2d6d559c",
     ".github/instructions/conventions-typescript.instructions.md": "599f62fa0a8e2470bc30a102952000d263563ed91f7f5e9b2c5b94edbbfc74ed",
-    ".github/instructions/core.instructions.md": "b5644d6a59c6d323e91d39eb77b6c833e2af46f2c04b2f9f0967b683efc61586",
+    ".github/instructions/core.instructions.md": "cad5dc98be1201fabb02e86780b107906bff8d06c9ee56a66da3422cc260e15e",
     ".github/prompts/accessibility.prompt.md": "86f2f9ae7f1b54995961f3ce909a4a25d16b44405a135b353237a62cfad4b7b0",
     ".github/prompts/analytics-setup.prompt.md": "855ad9493a18e3768baf6c0adba78276c22f4fdb82d8c9da0845b4c2c50524c1",
     ".github/prompts/api-design.prompt.md": "54ba3eec2b77cd59583496579596a77b68cebb3395de263248f5e846a5ff0df9",
@@ -6425,7 +6425,7 @@
   },
   "monorepo::windsurf::minimal": {
     ".prompticorn/provenance.json": "ac029d5f455a454f80355b78d810e827942cce947b7522a25d511134e17210e1",
-    ".windsurf/rules/conventions-core-general.md": "cf479833783d2e5c5736f651992316dfa79d90269cd6f70410ab9a3416f51dd6",
+    ".windsurf/rules/conventions-core-general.md": "6974a09be219cfdc65b641b9e8363c61b5b24a8026fdb1a526f567c186e8d63f",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
     ".windsurf/rules/conventions-core.md": "165ac1c3bed2d6e435ec62b7249153b3513ed69e8068eed735e3f624ee0f10d2",
@@ -6616,7 +6616,7 @@
   },
   "monorepo::windsurf::verbose": {
     ".prompticorn/provenance.json": "e9c63560ddefc1806a9c002d4c5f17a5b8ca1f20b262cc3fea3b01348eed8369",
-    ".windsurf/rules/conventions-core-general.md": "cf479833783d2e5c5736f651992316dfa79d90269cd6f70410ab9a3416f51dd6",
+    ".windsurf/rules/conventions-core-general.md": "6974a09be219cfdc65b641b9e8363c61b5b24a8026fdb1a526f567c186e8d63f",
     ".windsurf/rules/conventions-core-session-2.md": "225d4b01cb50b4764d5c730adc7a8b862a8fb1ec7fcaf6c65dd5e5dcd0a1348c",
     ".windsurf/rules/conventions-core-session.md": "dec42b06e40ff63d9dd491e27a15ca5e16a74c722b2b9be9d0c58b3c52b90b82",
     ".windsurf/rules/conventions-core.md": "165ac1c3bed2d6e435ec62b7249153b3513ed69e8068eed735e3f624ee0f10d2",
