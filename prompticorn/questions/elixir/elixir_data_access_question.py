@@ -11,6 +11,8 @@ class ElixirDataAccessQuestion(Question):
     allowed.
     """
 
+    depends_on = ("databases",)
+
     @property
     def key(self) -> str:
         return "data_access"

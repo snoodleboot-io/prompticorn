@@ -120,7 +120,7 @@ class TestSingleLanguageOnlyQuestions:
         spec = HandleSingleLanguageQuestions(select).handle("single-language")["spec"]
 
         assert spec["databases"] == []
-        assert spec["data_access"] == []
+        assert "data_access" not in spec
         assert not any("data access" in question for question in asked)
 
     def test_new_tooling_answers_land_under_template_keys(self):

@@ -8,6 +8,11 @@ Classes:
     Question: Interface class for all questions.
 """
 
+from collections.abc import Mapping
+from typing import Any
+
+from prompticorn.questions.base.presentation import Presentation
+
 
 class Question:
     """Base interface class for all questions in the prompt init flow.
@@ -29,7 +34,11 @@ class Question:
         default_indices: Default selected indices for multi-select.
         allow_multiple: Whether multiple selections are allowed.
         none_index: Index of mutually exclusive option (optional).
+        depends_on: Spec keys that must all be truthy for the question to be
+            asked. Empty means the question is always asked.
     """
+
+    depends_on: tuple[str, ...] = ()
 
     @property
     def key(self) -> str:
@@ -132,3 +141,44 @@ class Question:
             The index of the mutually exclusive option, or None if not applicable.
         """
         return None
+
+    def applies(self, answers: Mapping[str, Any]) -> bool:
+        """Whether this question should be asked given the answers so far.
+
+        Pure and deterministic. ``answers`` is the spec accumulated so far,
+        keyed by spec key. Only keys produced by earlier questions in the same
+        run (or seeded keys) may be read; a test enforces this.
+
+        Args:
+            answers: The spec collected so far.
+
+        Returns:
+            True when every ``depends_on`` key is truthy in ``answers``.
+        """
+        return all(answers.get(key) for key in self.depends_on)
+
+    def present(self, answers: Mapping[str, Any]) -> Presentation:
+        """Build how this question is shown, given the answers so far.
+
+        The default is built from the static properties: the default index is
+        the position of ``default`` in ``options`` (0 when absent). Questions
+        whose options depend on earlier answers override this.
+
+        Args:
+            answers: The spec collected so far.
+
+        Returns:
+            The presentation for the selector.
+        """
+        options = self.options
+        default_index = options.index(self.default) if self.default in options else 0
+        return Presentation(
+            question_text=self.question_text,
+            explanation=self.explanation,
+            options=options,
+            option_explanations=self.option_explanations,
+            default_index=default_index,
+            default_indices=self.default_indices,
+            allow_multiple=self.allow_multiple,
+            none_index=self.none_index,
+        )

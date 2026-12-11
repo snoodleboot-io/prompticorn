@@ -49,11 +49,8 @@ from prompticorn.questions.base.folder_spec import (
     FolderSpecRegistry,
 )
 from prompticorn.questions.base.repository_type_question import RepositoryTypeQuestion
-from prompticorn.questions.handlers.handle_single_language_questions import (
-    resolve_answer,
-    spec_key_for,
-)
 from prompticorn.questions.language import LANGUAGE_KEYS
+from prompticorn.questions.runner import run_questions
 
 # Legacy sweet_tea import removed - using Phase 2A builders
 from prompticorn.tool_outputs import ToolOutputManager
@@ -344,23 +341,11 @@ def _ask_language_questions_for_folder(spec: dict[str, Any]) -> dict[str, Any]:
         # If no questions defined for this language, skip
         return spec
 
-    # Ask each question
-    for question in questions:
-        answer = select_option_with_explain(
-            question=question.question_text,
-            options=question.options,
-            explanations=question.option_explanations,
-            question_explanation=question.explanation,
-            default_index=0,
-            allow_multiple=question.allow_multiple,
-        )
+    # Ask the core questions, then the fungible (per-folder) ones keyed by this
+    # folder's type/subtype (e.g. "backend/api"), through the same runner the
+    # single-language flow uses so defaults and conditionals behave identically.
+    run_questions(questions, spec, language, select_option_with_explain)
 
-        # Store the answer (resolving preset values like coverage targets)
-        spec[spec_key_for(question, language)] = resolve_answer(question, answer)
-
-    # Ask fungible (per-folder) questions keyed by this folder's type/subtype
-    # (e.g. "backend/api"). These differ per workspace and surface the
-    # context-aware framework questions defined in question_pipelines.yaml.
     fungible_type_key = f"{spec.get('type', '')}/{spec.get('subtype', '')}"
     try:
         fungible_questions = get_fungible_questions(language, fungible_type_key)
@@ -368,78 +353,9 @@ def _ask_language_questions_for_folder(spec: dict[str, Any]) -> dict[str, Any]:
         # If fungible questions cannot be loaded for this folder type, skip
         fungible_questions = []
 
-    for question in fungible_questions:
-        answer = select_option_with_explain(
-            question=question.question_text,
-            options=question.options,
-            explanations=question.option_explanations,
-            question_explanation=question.explanation,
-            default_index=0,
-            allow_multiple=question.allow_multiple,
-        )
-
-        # Store the answer (resolving preset values like coverage targets)
-        spec[spec_key_for(question, language)] = resolve_answer(question, answer)
+    run_questions(fungible_questions, spec, language, select_option_with_explain)
 
     return spec
-
-
-def _ask_folder_questions(folder_specs: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Ask language-specific questions for each folder in the monorepo.
-
-    This function iterates through each folder spec and asks the language-specific
-    configuration questions (linter, test framework, etc.) defined in the question
-    pipeline for that folder's language.
-
-    Args:
-        folder_specs: List of folder specifications from _setup_monorepo_folders
-
-    Returns:
-        Updated list of folder specifications with language-specific config
-
-    Raises:
-        QuestionPipelineError: If questions cannot be loaded for a language
-    """
-    from prompticorn.questions.language import get_language_questions
-    from prompticorn.ui._selector import select_option_with_explain
-
-    updated_specs: list[dict[str, Any]] = []
-
-    for spec in folder_specs:
-        spec.get("folder", "")
-        language = spec.get("language", "")
-
-        if not language:
-            updated_specs.append(spec)
-            continue
-
-        # Removed: separator not needed before curses UI
-        # click.echo("\n" + "-" * 60)
-        # Removed: header before curses (gets cleared anyway)
-        # click.secho(f"  Configuring: {folder_path} ({language})", bold=True)
-        # Removed: separator not needed before curses UI
-        # click.echo("-" * 60)
-
-        # Get language-specific questions - this will raise if there are issues
-        questions = get_language_questions(language)
-
-        # Ask each question
-        for question in questions:
-            answer = select_option_with_explain(
-                question=question.question_text,
-                options=question.options,
-                explanations=question.option_explanations,
-                question_explanation=question.explanation,
-                default_index=0,
-                allow_multiple=question.allow_multiple,
-            )
-
-            # Store the answer (resolving preset values like coverage targets)
-            spec[spec_key_for(question, language)] = resolve_answer(question, answer)
-
-        updated_specs.append(spec)
-
-    return updated_specs
 
 
 def _ask_project_questions(select_option) -> dict[str, str]:
