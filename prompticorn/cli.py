@@ -1601,6 +1601,10 @@ from prompticorn.commands.publish import publish_command  # noqa: E402
 cli.add_command(artifact_group)
 cli.add_command(publish_command)
 
+from prompticorn.commands.why import why_command  # noqa: E402
+
+cli.add_command(why_command)
+
 
 @cli.command("status")
 def status_command():
