@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=e523d3cdbede3d68621c1e3ea27c36131d1dc06324ae6017c1a42e102e09f2de -->
+<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=05b3266162b4a0ced7236a54d92eaf1b721d6be5a5e31c657bfa66eb3663f3e8 -->
 # System Instructions
 
 # Core System
@@ -363,8 +363,6 @@ All OOP components must follow SOLID principles:
 
 ## Error Handling
 
-Pattern: _(not specified)_
-
 - Never swallow errors silently
 - Always include context: Error("failed to fetch user: " + userId)
 - Log at the boundary where the error is handled, not where it is thrown
@@ -384,11 +382,6 @@ Testing conventions are language-specific. See your language's conventions file 
 - Coverage targets
 - Test style patterns
 - Mocking approaches
-
-## Database
-
-Database:            _(not specified)_  e.g., PostgreSQL, DynamoDB
-Data access:         _(not specified)_  e.g., Prisma, SQLAlchemy, GORM, raw SQL
 
 ## Git & PR Conventions
 
