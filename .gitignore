@@ -61,6 +61,8 @@ credentials/
 .prompticorn/provenance.json
 # Likewise the resolution trace (PRO-120): derived from source, not read by verify.
 .prompticorn/resolution.json
+# The one previous lock, kept for `prompticorn rollback` (PRO-123). Local state.
+.prompticorn/prompticorn.lock.prev
 
 # --- Actionable Reports (active) ---
 .promptosaurus/reports/

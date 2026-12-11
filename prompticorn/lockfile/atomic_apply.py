@@ -56,6 +56,7 @@ class AtomicApply:
         self.root = root
         self._tracked = self._minimal(tracked)
         self._staged: dict[str, bytes] = {}
+        self._deletions: set[str] = set()
         self._backup: Path | None = None
         self._existed: set[str] = set()
         self._created_dirs: list[Path] = []
@@ -105,11 +106,24 @@ class AtomicApply:
         if not any(key == base or key.startswith(base + "/") for base in self._tracked):
             raise ValueError(f"{relative!r} is not under a tracked path; it could not be restored")
         self._staged[key] = content.encode("utf-8") if isinstance(content, str) else content
+        self._deletions.discard(key)
 
     def stage_all(self, files: Mapping[str, str | bytes]) -> None:
         """Queue several files; see :meth:`stage`."""
         for relative, content in files.items():
             self.stage(relative, content)
+
+    def stage_delete(self, relative: str) -> None:
+        """Queue a file for removal by :meth:`commit`, after the writes land.
+
+        Raises:
+            ValueError: If the path is outside every tracked path.
+        """
+        key = Path(relative).as_posix()
+        if not any(key == base or key.startswith(base + "/") for base in self._tracked):
+            raise ValueError(f"{relative!r} is not under a tracked path; it could not be restored")
+        self._staged.pop(key, None)
+        self._deletions.add(key)
 
     def commit(self) -> None:
         """Write every staged file: all temporaries first, then the renames."""
@@ -123,10 +137,13 @@ class AtomicApply:
                 written.append((temporary, destination))
             for temporary, destination in written:
                 os.replace(temporary, destination)
+            for relative in sorted(self._deletions):
+                (self.root / relative).unlink(missing_ok=True)
         finally:
             for temporary, _ in written:
                 temporary.unlink(missing_ok=True)
         self._staged.clear()
+        self._deletions.clear()
 
     def _restore(self) -> None:
         backup = self._backup

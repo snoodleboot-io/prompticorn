@@ -161,6 +161,15 @@ class TestStatusCommand:
         assert result.exit_code == 0, result.output
         assert "prompticorn lock" in result.output
 
+    def test_status_records_the_absolute_project_path(self, project: Path, tmp_path: Path):
+        """`status` runs with root ".", but the index must hold a path that
+        still means something from another directory (`upgrade --all`)."""
+        CliRunner().invoke(cli, ["status"])
+
+        with InstallIndex(path=tmp_path / "store" / "store.db") as index:
+            paths = {path for identity, path in index.repos() if identity == repo_id(project)}
+        assert paths == {project.resolve()}
+
     def test_status_refreshes_the_index_from_the_lock(self, project: Path, tmp_path: Path):
         """Every run re-reads the authority, so a stale index self-corrects."""
         CliRunner().invoke(cli, ["status"])

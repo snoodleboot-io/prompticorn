@@ -12,6 +12,9 @@ from typing import Any
 
 import click
 
+from prompticorn.commands.project_unavailable import ProjectUnavailable
+from prompticorn.config_handler import ConfigHandler
+
 
 @dataclass(frozen=True)
 class ProjectContext:
@@ -56,4 +59,34 @@ class ProjectContext:
         if builder is None:
             click.secho(f"Error: Unknown tool: {tool}", fg="red")
             raise click.Abort()
+        return cls(root, config, tool, builder, _output_paths_for(tool))
+
+    @classmethod
+    def load_quietly(cls, root: Path) -> ProjectContext:
+        """Load the project at ``root`` without printing or aborting (PRO-129).
+
+        For callers that handle many projects and report each one's problem.
+        Like :meth:`load`, it reads the manifest relative to the working
+        directory's conventions, so ``root`` should be the current directory.
+
+        Raises:
+            ProjectUnavailable: When there is no manifest, no selected tool, or
+                the tool is unknown. An unreadable manifest is not caught: it is
+                a fault in that project, not an absence.
+        """
+        from prompticorn.cli import _get_builder, _output_paths_for, _selected_tool
+
+        manifest = ConfigHandler.get_config_path(root / ConfigHandler.DEFAULT_CONFIG_DIR)
+        if not manifest.is_file():
+            raise ProjectUnavailable("no manifest")
+        config = ConfigHandler.load_config(manifest)
+        tool = _selected_tool(config)
+        if tool is None:
+            raise ProjectUnavailable("no tool selected")
+        try:
+            builder = _get_builder(tool)
+        except click.Abort as error:
+            raise ProjectUnavailable(f"cannot build for {tool}") from error
+        if builder is None:
+            raise ProjectUnavailable(f"unknown tool: {tool}")
         return cls(root, config, tool, builder, _output_paths_for(tool))
