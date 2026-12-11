@@ -32,6 +32,8 @@ from prompticorn.manifest.manifest_schema import SCHEMA_VERSION_V2
 from prompticorn.questions.base.spec_handler import (
     SpecHandler,
 )
+from prompticorn.questions.data.data_stores import legacy_to_data_stores
+from prompticorn.spec_values import as_list
 
 # Module-level YAML instance with proper indentation for lists
 
@@ -137,6 +139,7 @@ class ConfigHandler:
             config = cls._get_yaml().load(f) or {}
 
         cls._migrate_old_orm_database_to_fungible(config)
+        cls._migrate_databases_data_access_to_data_stores(config)
         cls._migrate_v1_to_v2(config)
         return config
 
@@ -261,6 +264,56 @@ class ConfigHandler:
             project.pop(key, None)
 
     @classmethod
+    def _migrate_databases_data_access_to_data_stores(cls, config: dict[str, Any]) -> None:
+        """Convert flat ``databases`` / ``data_access`` to structured ``data_stores``. (PRO-78)
+
+        Runs right after the PRO-3 migration (which may seed the legacy keys from
+        ``project.database`` / ``project.orm``) and converts whatever it left.
+        One-shot and idempotent: a spec is acted on only when it has a legacy key
+        and no ``data_stores``, and the legacy keys are popped, so a second run
+        finds nothing to do. In memory only; the file is rewritten on the next
+        ``save_config``.
+
+        Rules (design 5.4): one item per store, in order, with its category; the
+        legacy ``data_access`` list goes to every relational store (or the first
+        store when none is relational). With no store at all, an orphan
+        ``data_access`` keeps its legacy key and ``data_stores`` is ``[]``.
+        Frontend folders just lose the legacy keys.
+
+        Args:
+            config: Configuration dictionary to migrate in place.
+        """
+        if not config:
+            return
+        spec = config.get("spec")
+        if isinstance(spec, dict):
+            cls._migrate_spec_to_data_stores(spec)
+        elif isinstance(spec, list):
+            for folder in spec:
+                cls._migrate_spec_to_data_stores(folder)
+
+    @classmethod
+    def _migrate_spec_to_data_stores(cls, spec: Any) -> None:
+        """Apply the data-stores migration to one spec dict (others are skipped)."""
+        if not isinstance(spec, dict):
+            return
+        has_legacy = "databases" in spec or "data_access" in spec
+        if not has_legacy or "data_stores" in spec:
+            return
+        databases = spec.get("databases")
+        data_access = spec.get("data_access")
+        if spec.get("type") == "frontend":
+            spec.pop("databases", None)
+            spec.pop("data_access", None)
+            return
+        stores = legacy_to_data_stores(databases, data_access)
+        spec.pop("databases", None)
+        if stores or not as_list(data_access):
+            spec.pop("data_access", None)
+        # else: an orphan data_access with no store keeps its legacy key.
+        spec["data_stores"] = stores
+
+    @classmethod
     def save_config(cls, config: dict[str, Any], config_path: Path | None = None) -> None:
         """Save configuration to YAML file.
 
@@ -323,8 +376,6 @@ class ConfigHandler:
                 "abstract_class_style": "interface",
                 "layout_style": "flat",
                 "error_handling": "",
-                "databases": [],
-                "data_access": [],
                 "coverage": {
                     "line": 80,
                     "branch": 70,

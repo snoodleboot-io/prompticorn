@@ -202,6 +202,9 @@ def get_fungible_questions(language: str, folder_type: str) -> list[Question]:
 
     Returns:
         List of fungible Question instances for this language + folder type.
+
+    Raises:
+        QuestionPipelineError: If a listed question class cannot be loaded.
     """
     questions: list[Question] = []
     lang = language.lower()
@@ -231,9 +234,12 @@ def get_fungible_questions(language: str, folder_type: str) -> list[Question]:
         try:
             question = factory.create(class_name)
             questions.append(question)
-        except SweetTeaError:
-            # Skip if question class not found (e.g., not implemented yet)
-            pass
+        except SweetTeaError as e:
+            raise QuestionPipelineError(
+                class_name=class_name,
+                language=lang,
+                reason=f"Class not registered or not a subclass of BaseQuestion: {e}",
+            ) from e
 
     return questions
 

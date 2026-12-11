@@ -96,3 +96,39 @@ def register_spec_filters(environment: Any) -> None:
         environment: A Jinja2 Environment instance.
     """
     environment.filters["join_values"] = join_values
+
+
+def legacy_data_system_context(spec: dict[str, Any]) -> dict[str, str]:
+    """Comma-joined ``databases`` / ``data_access`` strings for convention templates.
+
+    Templates still read these two scalars. A spec carries ``data_stores``
+    (PRO-78) or, if it never went through ``load_config``, the legacy lists; both
+    give the same strings, so generated output is unchanged. Per-store rendering
+    replaces this in PRO-79.
+
+    Args:
+        spec: A language/folder spec.
+
+    Returns:
+        ``{"databases": ..., "data_access": ...}``: store names in order, and the
+        unique access layers in first-seen order plus any orphan legacy
+        ``data_access``.
+    """
+    stores = spec.get("data_stores")
+    if not isinstance(stores, list):
+        return {
+            "databases": ", ".join(as_list(spec.get("databases"))),
+            "data_access": ", ".join(as_list(spec.get("data_access"))),
+        }
+    names: list[str] = []
+    layers: list[str] = []
+    for item in stores:
+        if not isinstance(item, dict):
+            continue
+        names.extend(as_list(item.get("store")))
+        layers.extend(as_list(item.get("access_layers")))
+    layers.extend(as_list(spec.get("data_access")))
+    return {
+        "databases": ", ".join(names),
+        "data_access": ", ".join(dict.fromkeys(layers)),
+    }

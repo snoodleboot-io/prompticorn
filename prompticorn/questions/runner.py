@@ -9,6 +9,7 @@ from collections import ChainMap
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
+from prompticorn.questions.base.item_question import ItemQuestion
 from prompticorn.questions.base.question import Question
 from prompticorn.questions.base.repeat_group_question import RepeatGroupQuestion
 
@@ -42,7 +43,16 @@ def spec_key_for(question: Question, language: str) -> str:
     function, so an answer can never be stored under a key no template reads
     (the historical bugs: ``go_version`` -> ``version`` and monorepo storing the
     raw ``python_linter`` key, both of which templates ignored).
+
+    Raises:
+        TypeError: If ``question`` is an item question; its answer belongs in an
+            item dict of a repeat group, never at spec level.
     """
+    if isinstance(question, ItemQuestion):
+        raise TypeError(
+            f"{type(question).__name__} is an item question; its answer is stored in "
+            "its group's item dict, not under a spec key"
+        )
     config_key = getattr(question, "config_key", None)
     if config_key:
         return config_key

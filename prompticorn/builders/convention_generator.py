@@ -13,7 +13,11 @@ from prompticorn.content.content_resolver import (
 from prompticorn.coverage_presets import resolve_coverage_targets
 from prompticorn.language_areas import area_languages, language_areas
 from prompticorn.source_layouts import get_source_layout
-from prompticorn.spec_values import effective_linters, register_spec_filters
+from prompticorn.spec_values import (
+    effective_linters,
+    legacy_data_system_context,
+    register_spec_filters,
+)
 from prompticorn.text_utils import strip_source_header_comments
 
 # Project-level (language-agnostic) keys exposed to the core convention template.
@@ -103,7 +107,11 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     # consistently even for older specs that omit it.
     context["abstract_class_style"] = spec.get("abstract_class_style") or "interface"
     # Expose the full spec as ``config`` for templates using ``config.<field>``.
-    context["config"] = {**spec, "abstract_class_style": context["abstract_class_style"]}
+    context["config"] = {
+        **legacy_data_system_context(spec),
+        **spec,
+        "abstract_class_style": context["abstract_class_style"],
+    }
     # ``coverage_targets`` is the documented name for the coverage dict passed to
     # the testing/coverage macros (the templates alias the coverage *macro module*
     # as ``coverage``, so the data must use a distinct name to avoid shadowing).
@@ -115,12 +123,7 @@ def _build_template_context(spec: dict[str, Any] | None) -> dict[str, Any]:
     # language convention (e.g. conventions-sql.md) references these directly, so
     # they must be present here too — the Kilo/CoreFilesLoader path already
     # injects them, and this keeps the Claude/AGENTS.md path consistent (PRO-70).
-    databases = spec.get("databases") or []
-    data_access = spec.get("data_access") or []
-    context["databases"] = ", ".join(databases) if isinstance(databases, list) else databases
-    context["data_access"] = (
-        ", ".join(data_access) if isinstance(data_access, list) else data_access
-    )
+    context.update(legacy_data_system_context(spec))
     # Parity with the CoreFilesLoader context (kilo/cline/cursor/copilot) so a
     # convention referencing any of these renders consistently rather than
     # StrictUndefined-crashing on one path and rendering on the other (PRO-87).
@@ -188,8 +191,7 @@ def generate_core_sections(
     primary_spec = primary_spec or {}
 
     # Data-system and layout/error-handling settings are per-folder spec values.
-    databases = primary_spec.get("databases") or []
-    data_access = primary_spec.get("data_access") or []
+    data_system = legacy_data_system_context(primary_spec)
     areas = language_areas(specs if specs is not None else primary_spec)
 
     context = {
@@ -197,8 +199,8 @@ def generate_core_sections(
         "source_layout": get_source_layout(
             primary_language, primary_spec.get("layout_style", "flat")
         ),
-        "databases": ", ".join(databases),
-        "data_access": ", ".join(data_access),
+        "databases": data_system["databases"],
+        "data_access": data_system["data_access"],
         "error_handling": primary_spec.get("error_handling", ""),
         "language_areas": areas,
         "languages": area_languages(areas),

@@ -119,8 +119,9 @@ _KNOWN_NOT_RENDERED = {
     # PRO-177: single-language init now asks these too. They are lists rendered
     # by the core conventions' Database section (omitted when empty); covered by
     # test_core_conventions_project_settings rather than a string sentinel.
-    "databases": "PRO-177: list rendered in the core conventions' Database section",
-    "data_access": "PRO-177: list rendered in the core conventions' Database section",
+    "data_stores": "PRO-78: list of {store, category, access_layers}; the core "
+    "conventions' Database section renders it as comma-joined databases / "
+    "data_access until PRO-79 renders it per store",
     "engine": "PRO-134: execution engine, rendered on the Runtime line of the "
     "typescript/javascript/csharp conventions only (where it differs from the "
     "language version); python's convention does not render it, so not asserted here",
