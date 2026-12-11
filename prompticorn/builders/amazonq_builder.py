@@ -48,6 +48,7 @@ class AmazonQBuilder(Builder):
             Pretty-printed JSON: name/description/prompt/tools/resources. The
             ``resources`` glob is required so conventions in .amazonq/rules load.
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

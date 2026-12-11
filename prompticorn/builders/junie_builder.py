@@ -51,6 +51,7 @@ class JunieBuilder(Builder):
         Returns:
             YAML frontmatter (name/description/tools[/skills]) + system prompt.
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

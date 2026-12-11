@@ -78,6 +78,7 @@ class BedrockBuilder(Builder):
         and collects every dict in ``finalize`` to emit the manifest, invoke
         example, and CloudFormation.
         """
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

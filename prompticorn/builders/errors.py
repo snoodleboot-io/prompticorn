@@ -78,6 +78,14 @@ class UnsupportedFeatureError(BuilderException):
         super().__init__(message)
 
 
+class UnsupportedFeatureWarning(UserWarning):
+    """Emitted when a ``warn`` or ``omit`` degradation drops a feature (PRO-114).
+
+    Both policies surface through this category so the loss is visible at default
+    verbosity; ``omit`` is merely the quieter wording.
+    """
+
+
 class ComponentNotFoundError(BuilderException):
     """Raised when a required component file cannot be found.
 

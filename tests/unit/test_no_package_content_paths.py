@@ -51,6 +51,11 @@ _ALLOWED: dict[str, str] = {
         "the module's location rather than the working directory, which is wrong "
         "whenever the process runs from outside the repository."
     ),
+    "builders/capability_docs.py": (
+        "It writes docs/reference/CAPABILITY_MATRIX.reference.md in the source "
+        "checkout. That is repository documentation, not layered content, so the "
+        "resolver has nothing to say about it; it is a development-time tool."
+    ),
     "cli.py": (
         "`validate` checks the on-disk STRUCTURE of the bundled agents tree, "
         "which is a filesystem question the resolver deliberately abstracts "

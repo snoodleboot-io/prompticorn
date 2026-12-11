@@ -27,6 +27,7 @@ class CodexBuilder(Builder):
 
     def build(self, agent: Agent, options: BuildOptions, config: dict | None = None) -> str:
         """Build one ``.agents/skills/<slug>/SKILL.md`` body for an agent."""
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(

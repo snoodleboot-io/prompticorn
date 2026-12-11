@@ -415,10 +415,12 @@ class TestClineBuilderMetadata:
     def test_supports_features(self) -> None:
         """Test supports_feature method."""
         builder = ClineBuilder()
+        # Answers come from the declared capability matrix (PRO-114): Cline
+        # emits skills and lists tools, but has no workflow or subagent files.
         assert builder.supports_feature("skills")
-        assert builder.supports_feature("workflows")
-        assert builder.supports_feature("subagents")
         assert builder.supports_feature("tools")
+        assert not builder.supports_feature("workflows")
+        assert not builder.supports_feature("subagents")
 
 
 class TestClineBuilderEdgeCases:

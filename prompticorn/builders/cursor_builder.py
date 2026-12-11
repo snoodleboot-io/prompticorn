@@ -93,6 +93,7 @@ class CursorBuilder(Builder):
             BuilderValidationError: If the agent model is invalid
         """
         # Validate the agent
+        self.enforce_capabilities(agent)
         errors = self.validate(agent)
         if errors:
             raise BuilderValidationError(
