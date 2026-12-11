@@ -94,7 +94,9 @@ class Builder:
 
         Answers from the declared capability matrix (``builders/capabilities.py``).
         The legacy names ``tools`` and ``rules`` map to ``tool_restrictions`` and
-        ``rules``; a name outside the matrix is unsupported.
+        ``rules``; a feature name outside the matrix is unsupported. A builder not
+        declared in the matrix (custom or third-party) keeps the historical
+        default set.
 
         Args:
             feature_name: The name of the feature to check
@@ -103,14 +105,16 @@ class Builder:
             True if the builder emits the feature (fully or partially).
         """
         name = feature_name.lower()
+        key = resolve_builder(self.get_tool_name())
+        if key is None:
+            return name in {"skills", "workflows", "rules", "subagents", "tools"}
         feature = {"tools": Feature.TOOL_RESTRICTIONS}.get(name)
         if feature is None:
             try:
                 feature = Feature(name)
             except ValueError:
                 return False
-        key = resolve_builder(self.get_tool_name())
-        return key is not None and supports(key, feature)
+        return supports(key, feature)
 
     def enforce_capabilities(self, agent: Agent) -> None:
         """Apply the degradation policy for features ``agent`` uses but this builder drops.

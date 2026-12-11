@@ -26,11 +26,13 @@ def agent_features(agent: Any) -> set[Feature]:
     from the mapping registries, not the IR model (see ``PromptBuilder``).
     """
     used: set[Feature] = set()
-    if agent.subagents:
+    # getattr: build() runs this before validation, so a malformed agent that is
+    # about to be rejected must not fail here with an AttributeError instead.
+    if getattr(agent, "subagents", None):
         used.add(Feature.SUBAGENTS)
-    if agent.tools:
+    if getattr(agent, "tools", None):
         used.add(Feature.TOOL_RESTRICTIONS)
-    if agent.permissions:
+    if getattr(agent, "permissions", None):
         used.add(Feature.PERMISSIONS)
     return used
 
