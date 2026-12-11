@@ -31,10 +31,15 @@ from prompticorn.provenance.provenance_emitter import SIDECAR_DIRECTORY
 from prompticorn.provenance.provenance_header import ProvenanceHeader
 from prompticorn.provenance.provenance_sidecar import SIDECAR_FILENAME
 from prompticorn.tools import supported_tool_ids
+from prompticorn.trace import TRACE_DIRECTORY, TRACE_FILENAME
 
 FIXTURE = Path(__file__).parent / "golden" / "manifest.json"
 
 _SIDECAR_PATH = f"{SIDECAR_DIRECTORY}/{SIDECAR_FILENAME}"
+# The resolution trace (PRO-120) carries the same two fields, for the same
+# reasons, so it takes the same masks. Its layer, patch and slot attribution
+# stays pinned.
+_TRACE_PATH = f"{TRACE_DIRECTORY}/{TRACE_FILENAME}"
 
 # The two sidecar fields that move without the build having changed.
 #
@@ -136,7 +141,7 @@ def normalize(raw: bytes, relative: str) -> bytes:
     corpus adds; the digests are masked, for the reason given on
     ``_SIDECAR_MASKS``.
     """
-    if relative == _SIDECAR_PATH:
+    if relative in (_SIDECAR_PATH, _TRACE_PATH):
         for pattern, replacement in _SIDECAR_MASKS:
             raw = pattern.sub(replacement, raw)
         return raw
