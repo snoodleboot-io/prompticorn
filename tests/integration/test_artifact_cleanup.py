@@ -142,7 +142,7 @@ class TestArtifactCleanup(unittest.TestCase):
             self.assertIsInstance(artifact_config["create"], set, f"{tool_name} 'create' not a set")
             self.assertIsInstance(artifact_config["remove"], set, f"{tool_name} 'remove' not a set")
 
-    def test_no_overlap_in_create_artifacts(self):
+    def test_no_overlap_in_create_outputs(self):
         """Tools' create artifacts are disjoint except the documented Codex/Zed
         sharing of ``.agents/`` (both emit Agent Skills there; ``current_tool``
         disambiguates via most-specific match — Codex also writes ``.codex/``)."""

@@ -3,7 +3,7 @@
 The golden test pins exact bytes and the value-coverage matrix checks that spec
 values render, but several regressions this project hit were *structural* and
 spanned tools: Agent Skills emitted without the frontmatter Claude Code/Copilot
-require, and a tool's declared ``create_artifacts`` not actually appearing on
+require, and a tool's declared ``create_outputs`` not actually appearing on
 disk. These tests assert those invariants for the whole tool set at once, so a
 new tool (or a change to the shared emitter) can't silently break them.
 """
@@ -70,8 +70,8 @@ def test_every_emitted_skill_is_a_valid_agent_skill(tool, tmp_path):
 
 @pytest.mark.integration
 @pytest.mark.parametrize("tool", _ALL_TOOLS)
-def test_declared_create_artifacts_are_produced(tool, tmp_path):
-    """Every path in a tool's ``create_artifacts`` actually appears after a build.
+def test_declared_create_outputs_are_produced(tool, tmp_path):
+    """Every path in a tool's ``create_outputs`` actually appears after a build.
 
     A declared artifact that is never created is a switch-cleanup bug: the tool
     would not be detected or cleaned up on a later ``switch``.
@@ -79,10 +79,10 @@ def test_declared_create_artifacts_are_produced(tool, tmp_path):
     _build(tool, tmp_path)
     missing = [
         artifact
-        for artifact in sorted(TOOLS[tool].create_artifacts)
+        for artifact in sorted(TOOLS[tool].create_outputs)
         if not (tmp_path / artifact.rstrip("/")).exists()
     ]
-    assert not missing, f"{tool} declares create_artifacts it did not produce: {missing}"
+    assert not missing, f"{tool} declares create_outputs it did not produce: {missing}"
 
 
 @pytest.mark.integration
