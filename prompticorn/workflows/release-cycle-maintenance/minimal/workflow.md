@@ -5,39 +5,30 @@ name: "release-cycle-maintenance"
 
 ### Monthly Release Checklist (3 hours)
 
+Run from the repository root (`cd "$(git rev-parse --show-toplevel)"`) with the
+project's own test runner, version file and package registry:
+
+| Ecosystem | Version lives in | Bump | Publish |
+|-----------|------------------|------|---------|
+| Python | `pyproject.toml` (`[project] version`) | `uv version --bump minor` / `poetry version minor` / `hatch version minor` | `uv build && uv publish` / `twine upload dist/*` |
+| Node | `package.json` | `npm version minor --no-git-tag-version` | `npm publish` |
+| Go | the git tag (`vX.Y.Z`) | (tag only) | push the tag |
+| Rust | `Cargo.toml` | `cargo set-version --bump minor` (cargo-edit) | `cargo publish` |
+| Java (Maven) | `pom.xml` | `mvn versions:set -DnewVersion=X.Y.Z` | `mvn deploy` |
+
 **Week Before Release (Thursday)**
 ```bash
-# Prepare release branch
 git checkout main
 git pull origin main
-git checkout -b release/v[MAJOR].[MINOR].[PATCH]
+git checkout -b release/vX.Y.Z
 ```
 
 **Release Day (Friday)**
-```bash
-# 1. Verify all tests pass
-pytest --cov -q
-
-# 2. Update version
-# File: prompticorn/__init__.py
-# Change: __version__ = "x.y.z"
-
-# 3. Update changelog
-# File: CHANGELOG.md
-# Add new version section with commits
-
-# 4. Create release tag
-git tag -a v[VERSION] -m "Release v[VERSION]"
-
-# 5. Push and create PR
-git push origin release/v[VERSION]
-# Create PR for review
-
-# 6. After approval, merge to main
-git checkout main && git pull
-git merge --no-ff release/v[VERSION]
-git push origin main
-
-# 7. Create release on GitHub
-gh release create v[VERSION] --generate-notes
-```
+1. Run the full test suite (with coverage if measured); all must pass.
+2. Bump the version in the project's version file and commit it.
+3. Add a `## [X.Y.Z] - YYYY-MM-DD` section to `CHANGELOG.md`.
+4. Tag: `git tag -a vX.Y.Z -m "Release vX.Y.Z"`
+5. Push the branch and open a PR to `main`.
+6. After approval, merge, then push the tag: `git push origin vX.Y.Z`
+7. Create the release (`gh release create vX.Y.Z --generate-notes`) and publish
+   the package if the project ships to a registry.

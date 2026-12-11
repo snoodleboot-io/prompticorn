@@ -212,7 +212,7 @@ Run all tests to catch compatibility issues. Measure coverage to ensure tests ar
 
 ```bash
 # Python
-pytest --cov=prompticorn --cov-report=html
+pytest --cov=<package> --cov-report=html
 
 # TypeScript
 npm test -- --coverage

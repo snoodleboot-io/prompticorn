@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/refactor layer=builtin version=0.0.0-dev.0 digest=73d17de175c3bbad256de7526d849c4cfa7421799ea2659d332fdb0de8300ee7 -->
+<!-- prompticorn: unit=agent/refactor layer=builtin version=0.0.0-dev.0 digest=8f909b831a1d513806d4778fc2cb8987604fad17383e044333d41252aec36c52 -->
 # Technical Debt Cleanup Workflow
 name: "tech-debt-cleanup-maintenance"
 
@@ -11,25 +11,44 @@ name: "tech-debt-cleanup-maintenance"
 
 ## Quick Reference
 
-### Monthly Tech Debt Review (2 hours)
+Every search below runs over the project's own source directories (written
+`<src>` here) with tools that work in any language: `git grep` for markers and a
+**complexity analyser** for long or tangled functions. Run them from the
+repository root:
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
-
-# 1. Find all TODO comments
-grep -r "TODO:" --include="*.py" prompticorn/ > debt-todos.txt
-
-# 2. Find all FIXME comments  
-grep -r "FIXME:" --include="*.py" prompticorn/ > debt-fixmes.txt
-
-# 3. Find type: ignore patterns
-grep -r "type: ignore" --include="*.py" prompticorn/ > debt-type-ignore.txt
-
-# 4. Find old comments or hacks
-grep -r "HACK\|XXX\|KLUDGE" --include="*.py" prompticorn/ > debt-hacks.txt
-
-# Review all generated files and categorize
 ```
+
+### Monthly Tech Debt Review (2 hours)
+
+```bash
+# 1. TODO and FIXME comments
+git grep -nE "TODO|FIXME" -- <src> > debt-todos.txt
+
+# 2. Hacks and workarounds
+git grep -nE "HACK|XXX|KLUDGE" -- <src> > debt-hacks.txt
+
+# 3. Long and complex functions (any language lizard supports)
+lizard <src> --CCN 10 --length 50 > debt-complexity.txt
+```
+
+```bash
+# 4. Suppression comments: the markers for the project's language (table
+#    below) as fixed strings, one -e per marker
+git grep -nF -e "<marker 1>" -e "<marker 2>" -- <src> > debt-suppressions.txt
+```
+
+| Ecosystem | Suppression markers | Ecosystem complexity tool |
+|-----------|---------------------|---------------------------|
+| Python | `type: ignore`, `noqa`, `pragma: no cover` | `radon cc <src> -a` |
+| JavaScript/TypeScript | `@ts-ignore`, `@ts-expect-error`, `eslint-disable` | ESLint `complexity` rule |
+| Go | `//nolint` | `gocyclo -over 10 .` |
+| Rust | `#[allow(`, `unsafe {` | `clippy::cognitive_complexity` |
+| Java | `@SuppressWarnings` | PMD `CyclomaticComplexity` |
+| C# | `#pragma warning disable`, `SuppressMessage` | Roslyn code metrics |
+
+Review all generated files and categorize each finding.
 
 ---
 
@@ -37,9 +56,9 @@ grep -r "HACK\|XXX\|KLUDGE" --include="*.py" prompticorn/ > debt-hacks.txt
 
 **High Priority (Fix Soon):**
 - Commented-out code blocks (remove them!)
-- `# type: ignore` without explanation
+- Lint or type suppressions without explanation
 - Hardcoded values (should be config)
-- Swallowed exceptions (silent failures)
+- Swallowed exceptions / ignored errors (silent failures)
 - TODOs blocking release
 - Known memory leaks or performance issues
 
@@ -48,7 +67,7 @@ grep -r "HACK\|XXX\|KLUDGE" --include="*.py" prompticorn/ > debt-hacks.txt
 - High cyclomatic complexity (> 10)
 - Duplicate code (DRY violations)
 - Outdated comments
-- Missing docstrings on public functions
+- Missing documentation on public functions
 
 **Low Priority (Nice to Have):**
 - Style improvements
@@ -64,27 +83,20 @@ grep -r "HACK\|XXX\|KLUDGE" --include="*.py" prompticorn/ > debt-hacks.txt
 ### Inventory Template
 
 ```markdown
-# Tech Debt Inventory - April 2026
+# Tech Debt Inventory - [Month YYYY]
 
 ## High Priority (This Quarter)
-- [ ] **Remove commented code in auth.py** (5 lines, 1 hour)
-  - File: prompticorn/auth.py:45-50
-  - Description: Old OAuth code, fully replaced
-  - Effort: 15 min
-  - Impact: Cleaner code
-  - Owner: @engineer1
-
-- [ ] **Fix type: ignore in registry.py** (2 instances, 2 hours)
-  - File: prompticorn/registry.py:67
-  - Description: Dynamic attribute access, needs redesign
-  - Effort: 1.5 hours
-  - Impact: Better type safety
-  - Owner: @engineer2
+- [ ] **[Short description of the cleanup]** ([size], [estimate])
+  - File: path/to/file:line
+  - Description: [what the debt is and why it exists]
+  - Effort: [15 min / 1 hour / 1 day]
+  - Impact: [Cleaner code / Better type safety / ...]
+  - Owner: [name or team]
 
 ## Medium Priority (This Year)
-- Refactor large functions in orchestrator.py (> 50 lines)
-- Add missing docstrings (12 public functions)
-- Consolidate duplicate utils (3 locations)
+- [Refactor large functions in path/to/module]
+- [Add missing documentation (N public functions)]
+- [Consolidate duplicate helpers (N locations)]
 
 ## Low Priority (Ongoing)
 - Style improvements
@@ -98,20 +110,13 @@ grep -r "HACK\|XXX\|KLUDGE" --include="*.py" prompticorn/ > debt-hacks.txt
 
 ### Step 1: Search for Debt (30 min)
 
-```bash
-# Find all debt markers
-grep -r "TODO:\|FIXME:\|HACK\|XXX\|type: ignore" --include="*.py" prompticorn/
-
-# Find commented code (suspicious patterns)
-grep -r "^[[:space:]]*#.*=" --include="*.py" prompticorn/ | grep -v "^#"
-
-# Find long functions (code smell)
-# (Check manually in IDE or use radon)
-radon mi prompticorn/ -j  # Maintainability index
-
-# Find high complexity (code smell)
-radon cc prompticorn/ -j  # Cyclomatic complexity
-```
+Run the searches in the Quick Reference, then look for:
+- **Commented-out code:** comment lines that contain assignments, calls or
+  control flow. The linter often has a rule for this (ruff `ERA001`, ESLint
+  `no-warning-comments` for markers, SonarQube "commented-out code").
+- **Long functions:** `lizard <src> --length 50`
+- **High complexity:** `lizard <src> --CCN 10`, or the ecosystem tool from the
+  table
 
 ### Step 2: Categorize (30 min)
 
@@ -120,7 +125,7 @@ For each item found:
 ```
 CATEGORY: [High/Medium/Low]
 LOCATION: [file:line]
-TYPE: [Commented code / TODO / Type ignore / Complexity / Duplication / Other]
+TYPE: [Commented code / TODO / Suppression / Complexity / Duplication / Other]
 EFFORT: [15 min / 1 hour / 2 hours / 1 day / Unknown]
 IMPACT: [Code quality / Type safety / Performance / Maintainability]
 BLOCKER: [Yes/No] - Does this block a release?
@@ -138,16 +143,15 @@ Sort by:
 
 ### Step 4: Create Tasks (30 min)
 
+Create one issue per cleanup in the team's tracker, for example:
+
 ```bash
-# Create GitHub issues or similar
-gh issue create --title "Clean up commented code in auth.py" \
-  --body "Remove 5 lines of old OAuth code (lines 45-50).
-  
+gh issue create --title "Remove commented-out code in <file>" \
+  --body "Remove N lines of dead code (<file>:<start>-<end>).
+
   Type: Code cleanup
   Effort: 15 minutes
-  Priority: Medium
-  
-  See: docs/TECHNICAL_DEBT.md#auth-cleanup"
+  Priority: Medium"
 ```
 
 ---
@@ -155,86 +159,35 @@ gh issue create --title "Clean up commented code in auth.py" \
 ## Common Debt Patterns
 
 ### Pattern 1: Commented Code
-```python
-# ❌ Debt
-def process_data(data):
-    # old_result = old_algorithm(data)
-    # new_result = new_algorithm(data)
-    return new_algorithm(data)
-
-# ✅ Clean
-def process_data(data):
-    return new_algorithm(data)
-```
+Old implementations left in comments next to the live one.
 
 **Cleanup:** Delete. If you need history, it's in git.
 
-### Pattern 2: Type Ignore Without Reason
-```python
-# ❌ Debt
-x = some_function()  # type: ignore
+### Pattern 2: Suppression Without Reason
+A `type: ignore`, `@ts-ignore`, `//nolint`, `#[allow(...)]` or
+`@SuppressWarnings` with no explanation of why the check is wrong here.
 
-# ✅ Good
-x: SomeType = some_function()  # type: ignore - Dynamic attribute access needed
-```
-
-**Cleanup:** Add explanation or fix type issue.
+**Cleanup:** Fix the underlying issue, or narrow the suppression to the specific
+rule and add a comment explaining why it is needed.
 
 ### Pattern 3: Hardcoded Configuration
-```python
-# ❌ Debt
-MAX_RETRIES = 3
-TIMEOUT_SECONDS = 30
-API_URL = "https://api.example.com"
+Retry counts, timeouts, URLs and credentials written as literals in code.
 
-# ✅ Clean
-from pydantic_settings import BaseSettings
-
-class Config(BaseSettings):
-    max_retries: int = 3
-    timeout_seconds: int = 30
-    api_url: str  # From env var
-```
-
-**Cleanup:** Move to pydantic-settings config.
+**Cleanup:** Move them to the project's configuration mechanism (environment
+variables, a settings module or config file), with defaults only for values that
+are safe to default and secrets always injected from the environment.
 
 ### Pattern 4: Silent Error Handling
-```python
-# ❌ Debt
-try:
-    result = risky_operation()
-except Exception:
-    pass  # Silently fail
-return None
+A broad `catch`/`except` that does nothing, or an error return that is
+discarded.
 
-# ✅ Clean
-try:
-    result = risky_operation()
-except SpecificError as e:
-    logger.error(f"Operation failed: {e}")
-    raise  # Re-raise or handle explicitly
-return result
-```
-
-**Cleanup:** Remove silent failures, add logging, re-raise or handle explicitly.
+**Cleanup:** Catch the specific error, log it with context, and re-raise or
+handle it explicitly.
 
 ### Pattern 5: Code Duplication
-```python
-# ❌ Debt (appears 3 times)
-if data["status"] == "active":
-    user = get_user(data["id"])
-    update_cache(user)
-    log_event("user_loaded", user.id)
+The same few lines repeated in several places, drifting apart over time.
 
-# ✅ Clean (extract function)
-def load_active_user(data: dict) -> User:
-    user = get_user(data["id"])
-    update_cache(user)
-    log_event("user_loaded", user.id)
-    return user
-```
-
-**Cleanup:** Extract helper function, reuse everywhere.
+**Cleanup:** Extract a helper function, reuse everywhere.
 
 ---
 
@@ -252,7 +205,7 @@ def load_active_user(data: dict) -> User:
 - YES: Delete immediately (git has history)
 - NO: Keep if non-obvious
 
-**Type: ignore without explanation?**
+**Suppression without explanation?**
 - YES: Add explanation or fix
 - NO: Good as-is
 
@@ -264,25 +217,26 @@ def load_active_user(data: dict) -> User:
 
 ## Tech Debt Reduction Goals
 
-**Q2 2026:**
-- [ ] Remove all commented code
-- [ ] Explain or fix all `type: ignore` patterns
+Set goals per quarter from the inventory, for example:
+
+**This quarter:**
+- [ ] Remove all commented-out code
+- [ ] Explain or fix every suppression comment
 - [ ] Move all hardcoded config to settings
-- [ ] Reduce max function length to 30 lines
+- [ ] Bring every function under the agreed length limit
 - [ ] Reduce average complexity to < 5
 
-**Q3 2026:**
-- [ ] Achieve 90% type coverage
+**Next quarter:**
+- [ ] Reach the team's type-checking strictness goal
 - [ ] Document all complex algorithms
-- [ ] 100% docstring coverage on public APIs
-- [ ] All functions < 20 lines average
+- [ ] Documentation on every public API
 
 ---
 
 ## Monthly Report Template
 
 ```markdown
-# Tech Debt Cleanup Report - April 2026
+# Tech Debt Cleanup Report - [Month YYYY]
 
 ## Summary
 - Total items found: X
@@ -300,8 +254,8 @@ def load_active_user(data: dict) -> User:
 
 ## Metrics
 - Total debt time estimate: X hours
-- Code quality index: X/100
-- Type coverage: X%
+- Suppression count: X
+- Functions over complexity limit: X
 
 ## Next Month Focus
 - [Focus area 1]

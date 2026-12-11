@@ -10,29 +10,35 @@ name: "metrics-tracking-maintenance"
 
 ## Quick Reference
 
-### Weekly Metrics Collection (30 min)
+Every metric below is collected with the project's own tooling: its **test
+runner**, **coverage tool**, **linter** and **package manager**. Run them from
+the repository root:
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
-
-# Collect all metrics
-echo "=== Metrics for Week of $(date +%Y-%m-%d) ===" >> metrics-log.csv
-
-# 1. Test coverage
-pytest --cov=prompticorn --cov-report=json -q
-cat .coverage.json | jq '.totals.percent_covered' >> metrics-log.csv
-
-# 2. Test count and pass rate
-pytest --collect-only -q | wc -l >> metrics-log.csv
-pytest -q 2>&1 | grep "passed" >> metrics-log.csv
-
-# 3. Code metrics
-wc -l prompticorn/**/*.py >> metrics-log.csv
-radon cc prompticorn/ -a -j >> metrics-log.csv
-
-# 4. Dependency count
-pip list | grep -v "^-" | wc -l >> metrics-log.csv
 ```
+
+| Ecosystem | Coverage (machine-readable) | List tests | Outdated dependencies |
+|-----------|-----------------------------|------------|-----------------------|
+| Python | `pytest --cov=<package> --cov-report=json` (`coverage.json`) | `pytest --collect-only -q` | `pip list --outdated` |
+| JavaScript/TypeScript | `jest --coverage --coverageReporters=json-summary` (`coverage/coverage-summary.json`) | `jest --json --outputFile=jest.json` (`numTotalTests`) | `npm outdated` |
+| Go | `go test -coverprofile=coverage.out ./...` + `go tool cover -func=coverage.out` | `go test -list . ./...` | `go list -m -u all` |
+| Rust | `cargo llvm-cov --summary-only` | `cargo test -- --list` | `cargo outdated` |
+| Java (Maven) | `mvn test jacoco:report` (`target/site/jacoco/jacoco.csv`) | Surefire reports | `mvn versions:display-dependency-updates` |
+| .NET | `dotnet test --collect:"XPlat Code Coverage"` | `dotnet test --list-tests` | `dotnet list package --outdated` |
+
+Language-neutral tools cover the rest:
+- **Lines of code:** `cloc <src>` or `tokei`
+- **Cyclomatic complexity:** `lizard <src>` (average and maximum per function),
+  or the ecosystem's own (`radon cc`, `gocyclo`, ESLint's `complexity` rule,
+  PMD)
+
+### Weekly Metrics Collection (30 min)
+1. Run the test suite with coverage; record coverage %, test count and pass rate.
+2. Record lines of code for source and tests.
+3. Record average and maximum complexity for the source tree.
+4. Record the number of outdated dependencies and open vulnerabilities.
+5. Append one dated row to `metrics-log.csv` (see Dashboard below).
 
 ---
 
@@ -40,31 +46,31 @@ pip list | grep -v "^-" | wc -l >> metrics-log.csv
 
 ### Code Metrics
 
-| Metric | Target | Why | Check Command |
-|--------|--------|-----|---|
-| **Coverage** | 85%+ | Ensures quality | `pytest --cov` |
-| **Test Count** | Growing | More tests = fewer bugs | `pytest --collect-only` |
-| **Lines of Code** | < 10K | Keep it lean | `wc -l prompticorn/**/*.py` |
-| **Avg Complexity** | < 5 | Maintainability | `radon cc prompticorn/ -a` |
-| **Cyclomatic Max** | < 15 | No overly complex functions | `radon cc prompticorn/ -a` |
+| Metric | Target | Why | Source |
+|--------|--------|-----|--------|
+| **Coverage** | Team target (85% is common) | Ensures quality | Coverage tool |
+| **Test Count** | Growing | More tests = fewer bugs | Test runner |
+| **Lines of Code** | Track the trend | Growth without tests is risk | `cloc` / `tokei` |
+| **Avg Complexity** | < 5 | Maintainability | `lizard` or ecosystem tool |
+| **Cyclomatic Max** | < 15 | No overly complex functions | `lizard` or ecosystem tool |
 
 ### Quality Metrics
 
-| Metric | Target | Why | Check Command |
-|--------|--------|-----|---|
-| **Type Coverage** | 100% | Type safety | `pyright .` |
-| **Lint Issues** | 0 | Clean code | `ruff check .` |
-| **Test Pass Rate** | 98%+ | Reliability | `pytest -q` |
-| **Dependency Versions** | Current | Security | `pip list --outdated` |
+| Metric | Target | Why | Source |
+|--------|--------|-----|--------|
+| **Type Errors** | 0 | Type safety | Type checker / compiler |
+| **Lint Issues** | 0 | Clean code | Linter |
+| **Test Pass Rate** | 98%+ | Reliability | Test runner |
+| **Dependency Versions** | Current | Security | Package manager's outdated list |
 
 ### Operational Metrics
 
-| Metric | Target | Why | Check Command |
-|--------|--------|-----|---|
-| **Build Time** | < 5 min | Fast feedback | `time pytest --cov` |
-| **Release Frequency** | Monthly | Regular updates | Git tags |
-| **Issue Response** | < 24h | User support | GitHub issues |
-| **PR Review Time** | < 48h | Fast iteration | GitHub PRs |
+| Metric | Target | Why | Source |
+|--------|--------|-----|--------|
+| **Build Time** | < 5 min | Fast feedback | CI run duration |
+| **Release Frequency** | Team cadence | Regular updates | Git tags |
+| **Issue Response** | < 24h | User support | Issue tracker |
+| **PR Review Time** | < 48h | Fast iteration | Code host PR data |
 
 ---
 
@@ -82,9 +88,9 @@ pip list | grep -v "^-" | wc -l >> metrics-log.csv
 
 ### Coverage
 - Current: X%
-- Target: 85%
+- Target: Y%
 - Trend: [↑/→/↓] [+1% / Stable / -2%]
-- Last week: Y%
+- Last week: Z%
 
 ### Tests
 - Total: X tests
@@ -99,14 +105,13 @@ pip list | grep -v "^-" | wc -l >> metrics-log.csv
 - Trend: [Improving / Stable / Worsening]
 
 ### Type Safety
-- Coverage: 100%
-- Status: ✅ Full type safety
-- type: ignore count: X
+- Type errors: X
+- Suppressions (ignore / nolint / allow comments): X
 
 ## Code Volume
 
 ### Lines of Code
-- prompticorn: X LOC
+- Source: X LOC
 - Tests: Y LOC
 - Docs: Z LOC
 - Trend: [+100 / Stable / -50]
@@ -132,8 +137,8 @@ pip list | grep -v "^-" | wc -l >> metrics-log.csv
 ## Performance
 
 ### Build/Test Time
-- Full test suite: X sec (target: < 30s)
-- Unit tests only: X sec (target: < 10s)
+- Full test suite: X sec
+- Unit tests only: X sec
 - Trend: [Faster / Stable / Slower]
 
 ### CI/CD
@@ -179,39 +184,18 @@ pip list | grep -v "^-" | wc -l >> metrics-log.csv
 ## Monthly Trend Analysis (1.5 hours)
 
 ### Step 1: Collect Weekly Reports (15 min)
-Gather all 4-5 weekly reports for the month
+Gather all 4-5 weekly reports for the month, or the month's rows from
+`metrics-log.csv`.
 
 ### Step 2: Analyze Trends (45 min)
-
-```bash
-# Create trend analysis
-python3 << 'EOF'
-import json
-from pathlib import Path
-
-metrics_files = list(Path('.').glob('metrics-*.md'))
-trend_data = {
-    'coverage': [],
-    'tests': [],
-    'complexity': [],
-    'build_time': [],
-}
-
-for file in sorted(metrics_files):
-    # Parse metrics file and extract values
-    # Append to trend_data
-    pass
-
-# Print trends
-for metric, values in trend_data.items():
-    print(f"{metric}: {values[-1]} (trend: {['↑' if values[-1] > values[-2] else '→' if values[-1] == values[-2] else '↓']}")
-EOF
-```
+Load `metrics-log.csv` into a spreadsheet or notebook and, for each metric,
+compare the latest value with the previous week and with the start of the month.
+Mark each as improving (↑), stable (→) or declining (↓) relative to its target.
 
 ### Step 3: Create Monthly Summary (30 min)
 
 ```markdown
-# Monthly Metrics Summary - April 2026
+# Monthly Metrics Summary - [Month YYYY]
 
 ## Overall Assessment
 [1-2 sentences on how month went]
@@ -219,26 +203,26 @@ EOF
 ## Metrics Trend
 
 ### Coverage
-- Week 1: 62%
-- Week 2: 63%
-- Week 3: 64%
-- Week 4: 64.3%
-- Trend: ↑ Improving
-- Target: 85% (need +20.7%)
+- Week 1: X%
+- Week 2: X%
+- Week 3: X%
+- Week 4: X%
+- Trend: [↑ Improving / → Stable / ↓ Declining]
+- Target: Y% (gap: Z%)
 
 ### Tests
-- Week 1: 1,310 tests
-- Week 2: 1,312 tests
-- Week 3: 1,315 tests
-- Week 4: 1,316 tests
-- Trend: ↑ Growing
+- Week 1: N tests
+- Week 2: N tests
+- Week 3: N tests
+- Week 4: N tests
+- Trend: [↑ / → / ↓]
 
 ### Complexity
-- Week 1: 4.2 avg
-- Week 2: 4.2 avg
-- Week 3: 4.1 avg
-- Week 4: 4.1 avg
-- Trend: → Stable
+- Week 1: X avg
+- Week 2: X avg
+- Week 3: X avg
+- Week 4: X avg
+- Trend: [↑ / → / ↓]
 
 ## Best Performers
 - [Team/Area with best metrics]
@@ -263,24 +247,22 @@ EOF
 - [Strategic improvement]
 
 ## Confidence Level
-- Code quality: ✅ High
-- Test coverage: ⚠️ Medium (improving)
-- Performance: ✅ High
-- Release readiness: ✅ High
+- Code quality: [High / Medium / Low]
+- Test coverage: [High / Medium / Low]
+- Performance: [High / Medium / Low]
+- Release readiness: [High / Medium / Low]
 ```
 
 ---
 
 ## Dashboard (Optional - Manual Tracking)
 
-**Create a simple tracking sheet (CSV or Google Sheet):**
+**Create a simple tracking sheet (CSV or shared spreadsheet):**
 
 ```
 Date,Coverage%,Tests,TestPass%,AvgComplexity,BuildTime(sec),Issues,PRs,Notes
-2026-04-01,62.0,1310,98.2,4.2,18,"coverage low",5,"baseline"
-2026-04-08,63.5,1312,98.3,4.2,18,"stable",6,"dependency update"
-2026-04-15,64.0,1315,98.3,4.1,19,"trending up",7,"ui tests added"
-2026-04-22,64.3,1316,98.3,4.1,20,"on track",8,"ready for phase3"
+YYYY-MM-DD,X,N,X,X,N,N,N,"baseline"
+YYYY-MM-DD,X,N,X,X,N,N,N,"[what changed this week]"
 ```
 
 **Update weekly, review monthly for trends**
@@ -314,17 +296,17 @@ Date,Coverage%,Tests,TestPass%,AvgComplexity,BuildTime(sec),Issues,PRs,Notes
 ## Tracking Tools
 
 ### Manual Tracking
-- CSV file (metrics-log.csv)
-- Google Sheets (shared dashboard)
+- CSV file (`metrics-log.csv`)
+- Shared spreadsheet (team dashboard)
 - Markdown reports (in git)
 
 ### Automated Tools (Optional)
-- GitHub Actions: Collect metrics on schedule
-- Coverage.py: Integrated coverage tracking
-- pytest plugins: Built-in performance metrics
+- A scheduled CI job that runs the collection steps and commits or uploads the
+  results
+- The coverage tool's JSON/XML output, fed to a coverage service or dashboard
+- The test runner's timing report (slowest tests) for build-time trends
 
 ### Integration Points
 - Commit: Include metrics in commit message for major changes
 - PR: Add metrics comparison in PR description
 - Release: Include metrics in release notes
-
