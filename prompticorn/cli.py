@@ -1501,6 +1501,7 @@ def build_command(frozen: bool):
         prompticorn build --frozen
     """
     from prompticorn.lockfile import ExitCode, LockService
+    from prompticorn.lockfile.atomic_apply import AtomicApply
 
     config = _require_config()
     root = Path(".")
@@ -1518,17 +1519,43 @@ def build_command(frozen: bool):
         click.secho(f"Error: Unknown tool: {tool}", fg="red")
         raise click.Abort()
 
-    click.secho(f"\n  Generating {tool} configuration...", bold=True)
+    # One transaction for the generated tree, the resolution trace and the lock
+    # (PRO-207). Decisions that end the run (frozen, suspicious drift, an
+    # unusable lock) are taken inside it but acted on after it, because leaving
+    # the block by SystemExit would be read as a failure and roll the tree back.
+    tracked = (*_output_paths_for(tool), ConfigHandler.DEFAULT_CONFIG_DIR.name)
     try:
-        for action in builder.build(root, config=config, dry_run=False):
-            click.echo(f"    {action}")
+        with AtomicApply(root, tracked) as transaction:
+            if transaction.recovered:
+                click.secho(
+                    "\n  A previous run was interrupted; its changes were rolled back first.",
+                    fg="yellow",
+                    err=True,
+                )
+            click.secho(f"\n  Generating {tool} configuration...", bold=True)
+            for action in builder.build(root, config=config, dry_run=False):
+                click.echo(f"    {action}")
+            outcome = LockService.inspect(
+                root, config, _utc_now(), _output_paths_for(tool), honour_lock=frozen
+            )
+            will_relock = (
+                outcome.had_existing_lock
+                and not outcome.is_unusable
+                and not outcome.is_unavailable
+                and not outcome.report.is_clean
+                and not frozen
+                and not outcome.report.has_suspicious_drift
+            )
+            if will_relock:
+                transaction.stage_all(LockService.prepare(root, outcome.resolved))
+            transaction.commit()
     except Exception as exc:
-        click.secho(f"\n  Error building configuration: {exc}", fg="red", err=True)
+        click.secho(
+            f"\n  Error building configuration: {exc}\n  Nothing was changed.",
+            fg="red",
+            err=True,
+        )
         raise click.Abort() from exc
-
-    outcome = LockService.inspect(
-        root, config, _utc_now(), _output_paths_for(tool), honour_lock=frozen
-    )
 
     if outcome.is_unusable:
         click.secho(f"\n✗ {outcome.unusable_reason}", fg="red", err=True)
@@ -1577,7 +1604,6 @@ def build_command(frozen: bool):
         )
         sys.exit(ExitCode.DRIFT)
 
-    LockService.write(root, outcome.resolved)
     click.secho(f"\n✓ Updated {LockService.lock_path(root)}", fg="yellow")
     sys.exit(ExitCode.CLEAN)
 

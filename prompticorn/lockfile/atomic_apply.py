@@ -20,22 +20,50 @@ Mechanism, in two halves:
 Generic on purpose: nothing here knows about locks. A new file that must move
 with the lock joins by being staged.
 
-Limit: this protects against failures the process can observe. A SIGKILL or
-power loss between renames is not recovered.
+Crash recovery (PRO-207). The snapshot lives in ``<root>/.prompticorn-txn/``,
+not a system temp directory, and a journal beside it records what was tracked.
+The journal is written, fsynced and renamed into place only once the snapshot is
+complete, and the whole directory is removed on exit. So a directory that is
+still there on the next run means the previous run died - SIGKILL, power loss, a
+dropped SSH session - somewhere between "snapshot complete" and "exit":
+
+- journal present: the snapshot is whole and the tree may be half changed, so
+  the next :class:`AtomicApply` entered under the same root **rolls back** to it
+  before doing anything else (:attr:`AtomicApply.recovered` is then true);
+- journal absent: the run died while snapshotting, before any tracked path was
+  touched, so the leftover is simply deleted.
+
+Roll back, not forward, on purpose. Which half of a commit finished is not
+knowable from the tree alone, and "the state before the interrupted run" is
+always a state the lock described correctly. Rolling forward would need every
+staged file durable and a second marker; the cost is that the interrupted run
+must be repeated, which is the same as what happens for any other failure.
+
+Residual window, bounded: a crash during recovery itself is safe (restore is
+idempotent and the journal is removed last). A crash while the journal is
+being renamed in leaves either the old state (no journal) or the new one,
+never a torn file. Files outside the tracked paths are never restored. A second
+process running at the same time is refused while the first is alive, by pid.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
-import tempfile
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 from types import TracebackType
 
-from prompticorn.lockfile.errors import RollbackFailedError
+from prompticorn.lockfile.errors import LockError, RollbackFailedError
 
 _STAGING_SUFFIX = ".prompticorn-staging"
+
+#: Where an in-flight transaction keeps its snapshot and journal, under the root.
+TRANSACTION_DIRECTORY = ".prompticorn-txn"
+_BACKUP_NAME = "backup"
+_JOURNAL_NAME = "journal.json"
+_JOURNAL_VERSION = 1
 
 
 class AtomicApply:
@@ -60,6 +88,11 @@ class AtomicApply:
         self._backup: Path | None = None
         self._existed: set[str] = set()
         self._created_dirs: list[Path] = []
+        self.recovered = False
+
+    @property
+    def _txn(self) -> Path:
+        return self.root / TRANSACTION_DIRECTORY
 
     @staticmethod
     def _minimal(tracked: Iterable[str]) -> tuple[str, ...]:
@@ -72,14 +105,106 @@ class AtomicApply:
         return tuple(kept)
 
     def __enter__(self) -> AtomicApply:
-        self._backup = Path(tempfile.mkdtemp(prefix="prompticorn-atomic-"))
+        self.recovered = self._recover()
+        self._txn.mkdir(parents=True)
+        self._backup = self._txn / _BACKUP_NAME
+        self._backup.mkdir()
         for relative in self._tracked:
             source = self.root / relative
             if source.is_symlink() or source.exists():
                 self._copy(source, self._backup / relative)
                 self._existed.add(relative)
             self._created_dirs.extend(self._missing_parents(source))
+        self._arm()
         return self
+
+    def _arm(self) -> None:
+        """Make the snapshot count: flush it, then publish the journal atomically."""
+        assert self._backup is not None
+        self._fsync_tree(self._backup)
+        journal = {
+            "version": _JOURNAL_VERSION,
+            "pid": os.getpid(),
+            "tracked": list(self._tracked),
+            "existed": sorted(self._existed),
+            "created_dirs": [d.relative_to(self.root).as_posix() for d in self._created_dirs],
+        }
+        pending = self._txn / (_JOURNAL_NAME + ".tmp")
+        with pending.open("w", encoding="utf-8") as handle:
+            json.dump(journal, handle, sort_keys=True)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(pending, self._txn / _JOURNAL_NAME)
+        self._fsync_directory(self._txn)
+
+    def _recover(self) -> bool:
+        """Undo a previous run that died mid-transaction. True if one was undone.
+
+        Raises:
+            RollbackFailedError: If the leftover snapshot cannot be restored; it
+                is kept, and the next run tries again.
+            LockError: If the run that owns the leftover is still alive.
+        """
+        txn = self._txn
+        if not txn.is_dir():
+            return False
+        journal_path = txn / _JOURNAL_NAME
+        if not journal_path.is_file():
+            shutil.rmtree(txn, ignore_errors=True)  # died while snapshotting; nothing changed
+            return False
+        try:
+            journal = json.loads(journal_path.read_text(encoding="utf-8"))
+            pid = int(journal["pid"])
+            tracked = tuple(journal["tracked"])
+            existed = set(journal["existed"])
+            created = [self.root / item for item in journal["created_dirs"]]
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise RollbackFailedError(str(txn), f"unreadable journal: {error}") from error
+        if pid != os.getpid() and self._is_alive(pid):
+            raise LockError(
+                f"another prompticorn process (pid {pid}) is applying changes to "
+                f"{self.root}; wait for it to finish."
+            )
+        self._restore_from(txn / _BACKUP_NAME, tracked, existed, created)
+        shutil.rmtree(txn, ignore_errors=True)
+        return True
+
+    @staticmethod
+    def _is_alive(pid: int) -> bool:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except OSError:
+            return True  # exists, owned by someone else
+        return True
+
+    @staticmethod
+    def _fsync_directory(path: Path) -> None:
+        try:
+            descriptor = os.open(path, os.O_RDONLY)
+        except OSError:
+            return  # not supported on this platform; best effort
+        try:
+            os.fsync(descriptor)
+        except OSError:
+            pass
+        finally:
+            os.close(descriptor)
+
+    @classmethod
+    def _fsync_tree(cls, path: Path) -> None:
+        for current, _dirs, files in os.walk(path):
+            for name in files:
+                file_path = Path(current, name)
+                if file_path.is_symlink():
+                    continue
+                try:
+                    with file_path.open("rb") as handle:
+                        os.fsync(handle.fileno())
+                except OSError:
+                    continue
+            cls._fsync_directory(Path(current))
 
     def __exit__(
         self,
@@ -91,9 +216,10 @@ class AtomicApply:
             if exc_type is not None:
                 self._restore()
         finally:
-            # _restore clears the handle when it fails, keeping the copy.
+            # _restore clears the handle when it fails, keeping the copy and the
+            # journal so the next run can try again.
             if self._backup is not None:
-                shutil.rmtree(self._backup, ignore_errors=True)
+                shutil.rmtree(self._txn, ignore_errors=True)
 
     def stage(self, relative: str, content: str | bytes) -> None:
         """Queue a file to be written by :meth:`commit`.
@@ -149,17 +275,27 @@ class AtomicApply:
         backup = self._backup
         assert backup is not None
         try:
-            for relative in self._tracked:
-                target = self.root / relative
-                self._remove(target)
-                if relative in self._existed:
+            self._restore_from(backup, self._tracked, self._existed, self._created_dirs)
+        except RollbackFailedError:
+            self._backup = None  # keep the copy: it is now the only good one
+            raise
+
+    @classmethod
+    def _restore_from(
+        cls, backup: Path, tracked: Iterable[str], existed: set[str], created: list[Path]
+    ) -> None:
+        root = backup.parent.parent
+        try:
+            for relative in tracked:
+                target = root / relative
+                cls._remove(target)
+                if relative in existed:
                     target.parent.mkdir(parents=True, exist_ok=True)
-                    self._copy(backup / relative, target)
-            for directory in sorted(self._created_dirs, key=lambda d: len(d.parts), reverse=True):
+                    cls._copy(backup / relative, target)
+            for directory in sorted(created, key=lambda d: len(d.parts), reverse=True):
                 if directory.is_dir() and not any(directory.iterdir()):
                     directory.rmdir()
         except OSError as error:
-            self._backup = None  # keep the copy: it is now the only good one
             raise RollbackFailedError(str(backup), str(error)) from error
 
     def _missing_parents(self, path: Path) -> list[Path]:
