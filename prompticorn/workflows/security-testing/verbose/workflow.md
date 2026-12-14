@@ -5,117 +5,98 @@ description: Integrate security testing
 
 ## Purpose
 
-This workflow provides comprehensive guidance for integrate security testing. It ensures teams follow best practices, consider trade-offs, and make informed decisions.
+Security testing is a layered set of checks, each with a different blind spot. Static tools read code, dynamic tools probe a running system, dependency scanners check what you imported, and humans find logic flaws. This workflow combines them and puts them where developers will see the results.
 
 ## When to Use This Workflow
 
-Use this workflow when:
-- Starting a new initiative in this domain
-- Making architectural decisions
-- Redesigning existing systems
-- Optimizing current implementations
-- Onboarding teams to the domain
+- Adding security checks to a pipeline for the first time.
+- Preparing a high-risk feature or a launch.
+- Responding to an audit or customer questionnaire.
+- Noticing that findings arrive too late, from a yearly test.
 
-## Workflow Steps
+## Phase 1: Scope and prioritize
 
-### Phase 1: Planning & Analysis
-- Define goals and constraints
-- Understand business requirements
-- Identify technical requirements
-- Document assumptions
+1. Inventory what you protect: data classes (credentials, personal data, payments), internet-facing endpoints, admin interfaces, background workers, third-party integrations and build systems.
+2. Draw trust boundaries and list entry points: HTTP routes, message consumers, file uploads, webhooks, command-line arguments and deserialized data.
+3. Rank by the damage of compromise and the likelihood of attack. Test the top of the list first and more deeply.
+4. State what is out of scope and what you are not allowed to touch, such as third-party services and production data.
 
-### Phase 2: Design & Evaluation
-- Identify viable options
-- Evaluate each option against requirements
-- Document pros/cons for each
-- Select the best approach
-- Design the implementation
+## Phase 2: Choose tools by capability
 
-### Phase 3: Implementation
-- Create implementation plan
-- Set up development environment
-- Implement the solution
-- Follow coding standards
-- Maintain documentation
+| Technique | Finds | Misses |
+|-----------|-------|--------|
+| Secret scanning | Committed keys and tokens | Secrets in other systems |
+| Dependency or SCA scanning | Known vulnerable libraries, license issues | Flaws in your own code, unreported vulnerabilities |
+| SAST (static analysis) | Injection patterns, unsafe APIs, hard-coded values | Runtime configuration, business logic |
+| DAST (dynamic scanning) | Missing headers, reflected injection, exposed endpoints | Authenticated depth unless configured, logic flaws |
+| Container and IaC scanning | Root containers, open ports, public storage | Application flaws |
+| Fuzzing | Crashes and parser bugs | Authorization flaws |
+| Manual testing and code review | Logic and authorization flaws, chained issues | Breadth at scale |
 
-### Phase 4: Testing & Validation
-- Develop test strategy
-- Write tests
-- Execute testing
-- Validate against requirements
-- Performance testing
-- Security testing
+Pick at least one tool per row that matters for your stack, using the open-source or commercial tool that supports your languages.
 
-### Phase 5: Deployment & Rollout
-- Plan deployment strategy
-- Deploy to staging
-- Conduct UAT
-- Deploy to production
-- Monitor deployment
-- Rollback plan if needed
+## Phase 3: Write the tests tools cannot
 
-### Phase 6: Operations & Monitoring
-- Monitor system health
-- Track metrics
-- Handle incidents
-- Plan optimization
-- Gather feedback
-- Continuous improvement
+1. **Access control.** For each endpoint, test as an anonymous user, a low-privilege user, a user in another tenant, and an admin. Assert that only allowed combinations succeed. Include direct object references, such as changing an id in the request.
+2. **Authentication and sessions.** Test lockout and rate limits, password reset flows, token expiry and revocation, and logout invalidation.
+3. **Input handling.** Send malformed, oversized and unexpected-type input, and injection payloads for the contexts in use (SQL, shell, template, HTML, path).
+4. **Business logic abuse.** Replay requests, skip workflow steps, use negative or huge quantities and race parallel requests.
+5. **Configuration.** Check security headers, TLS settings, error messages that leak internals, debug endpoints and default credentials.
+Keep these as ordinary automated tests in your test runner so they run on every build.
 
-## Key Concepts to Consider
+## Phase 4: Integrate into the pipeline
 
-- vulnerability scanning
-- penetration testing
-- static analysis
-- SAST/DAST
+1. On every commit: secret scan, dependency scan and fast linters, in under a few minutes.
+2. On every pull request: SAST on changed code and the security test suite.
+3. Nightly or on release candidates: DAST against a deployed staging build with authenticated sessions, container image scan and IaC scan.
+4. Set thresholds: block on high-severity or secrets, report the rest. Record why a rule is suppressed, who approved and when it expires.
+5. Send results where developers work, such as pull request comments and the issue tracker, not a separate dashboard.
 
-## Best Practices
+## Phase 5: Triage and fix
 
-- Document decisions with clear rationale
-- Involve stakeholders early
-- Test thoroughly before production
-- Plan for failure and rollback
-- Monitor and measure outcomes
-- Gather feedback and iterate
-- Share learnings with the team
+1. Confirm each finding is real and reachable. Reproduce it or mark it a false positive with a reason.
+2. Rate severity by exploitability and impact in your context, not the tool's default label.
+3. Assign an owner and a deadline by severity, for example days for critical and weeks for medium.
+4. Fix the root cause, such as a missing authorization check in a shared layer, not only the one reported route.
+5. Add a regression test that fails before the fix and passes after.
 
-## Common Pitfalls to Avoid
+## Phase 6: Manual testing
 
-- Over-engineering for hypothetical scenarios
-- Ignoring operational complexity
-- Skipping testing or shortcuts
-- Poor documentation
-- Not involving the right stakeholders
-- Lack of monitoring and observability
-- No rollback plan
+1. Run a penetration test or focused review before major launches, after architectural changes and at a regular interval.
+2. Give testers the architecture, test accounts and the list of past findings so they spend time on depth.
+3. Use a written rules-of-engagement document that covers scope, timing, and data handling. Never test systems you are not authorized to test.
+
+## Phase 7: Measure and maintain
+
+1. Track time to fix by severity, the number of open findings by age and the false-positive rate per tool.
+2. Retire noisy rules, tune thresholds and keep tool and rule databases updated.
+3. Feed incidents and external reports back into new automated tests.
 
 ## Success Criteria
 
-- Requirements are fully met
-- Trade-offs are explicit and documented
-- Team understands and supports the approach
-- Solution is maintainable and scalable
-- Performance meets targets
-- Security requirements are satisfied
-- Monitoring and alerting are in place
-- Documentation is complete
-- Team is trained and confident
+- Each in-scope entry point has a documented check, automated where possible.
+- Pipelines block on committed secrets and new high-severity findings.
+- Access control tests use multiple roles and tenants and pass.
+- Every finding has an owner, severity and due date, and the fixed ones have regression tests.
+- Suppressions have reasons and expiry dates, and open findings are trending down.
 
-## Integration Points
+## Common Pitfalls
 
-- Connect with related workflows
-- Ensure consistency with other systems
-- Plan for future scalability
-- Consider organizational standards
+- Believing a green scan means the system is secure. Scanners cannot see authorization and logic flaws.
+- Enabling every rule at once, producing thousands of alerts that nobody reads.
+- Scanning without authentication, so DAST only touches the login page.
+- Fixing the symptom in one route while the same flaw exists in ten others.
+- Running tests against production or third parties without permission.
+- Letting suppressions accumulate with no reason or review date.
 
-## Tools & Technologies
+## Related
 
-Varies by specific workflow - consult the subagents for domain-specific tool recommendations.
+Pair with vulnerability assessment for prioritizing and tracking findings, and with infrastructure-as-code for configuration scanning.
 
-## Review & Iteration
+## Deliverables
 
-- Plan regular reviews
-- Monitor metrics over time
-- Gather team feedback
-- Plan optimization efforts
-- Update documentation as needed
+- A scope document with assets, entry points and risk ranking.
+- A tool matrix showing which technique covers which risk and where the gaps remain.
+- The pipeline configuration with thresholds and the suppression policy.
+- The automated access-control and abuse test suite.
+- A findings register with owner, severity, due date and verification status.
