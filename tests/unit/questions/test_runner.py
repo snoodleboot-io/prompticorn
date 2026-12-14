@@ -12,6 +12,7 @@ from prompticorn.questions.handlers.handle_single_language_questions import (
 )
 from prompticorn.questions.language import (
     LANGUAGE_KEYS,
+    QuestionPipelineError,
     _load_pipelines,
     get_fungible_questions,
     get_language_questions,
@@ -234,6 +235,58 @@ class TestMonorepoFolderFlow:
             checked += 1
         assert checked
         assert any(c["none_index"] is not None for c in calls)
+
+    def test_frontend_folder_has_no_data_stores_key(self, folder_flow):
+        """Design 7.4 item 5: a frontend folder is never asked about data stores."""
+        from prompticorn.cli import _ask_language_questions_for_folder
+
+        calls, _ = folder_flow
+        frontend = {"folder": "web", "type": "frontend", "subtype": "ui", "language": "typescript"}
+        spec = _ask_language_questions_for_folder(frontend)
+        assert "data_stores" not in spec
+        assert not any(c["question"] == DB_QUESTION for c in calls)
+
+    def test_unknown_class_in_pipeline_fails_monorepo_init(self, folder_flow, monkeypatch):
+        """PRO-209: a broken pipeline must not silently drop a folder's questions."""
+        from prompticorn.cli import _ask_language_questions_for_folder
+
+        monkeypatch.setattr(
+            "prompticorn.questions.language._load_pipelines",
+            lambda: {"python": {"core": ["NoSuchQuestion"]}},
+        )
+        with pytest.raises(QuestionPipelineError, match="NoSuchQuestion"):
+            _ask_language_questions_for_folder(self._backend())
+
+    def test_unknown_class_in_fungible_pipeline_fails_monorepo_init(self, folder_flow, monkeypatch):
+        from prompticorn.cli import _ask_language_questions_for_folder
+
+        monkeypatch.setattr(
+            "prompticorn.questions.language._load_pipelines",
+            lambda: {"python": {"core": [], "fungible": {"backend/api": ["NoSuchQuestion"]}}},
+        )
+        with pytest.raises(QuestionPipelineError, match="NoSuchQuestion"):
+            _ask_language_questions_for_folder(self._backend())
+
+    def test_language_without_a_pipeline_is_not_an_error(self, folder_flow, monkeypatch):
+        from prompticorn.cli import _ask_language_questions_for_folder
+
+        calls, _ = folder_flow
+        monkeypatch.setattr("prompticorn.questions.language._load_pipelines", lambda: {})
+        folder = self._backend()
+        assert _ask_language_questions_for_folder(folder) == folder
+        assert calls == []
+
+    def test_folder_type_without_a_fungible_entry_is_not_an_error(self, folder_flow, monkeypatch):
+        from prompticorn.cli import _ask_language_questions_for_folder
+
+        calls, _ = folder_flow
+        monkeypatch.setattr(
+            "prompticorn.questions.language._load_pipelines",
+            lambda: {"python": {"core": [], "fungible": {"frontend/ui": []}}},
+        )
+        folder = self._backend()
+        assert _ask_language_questions_for_folder(folder) == folder
+        assert calls == []
 
 
 def _tier_lists(language: str) -> list[list[Question]]:

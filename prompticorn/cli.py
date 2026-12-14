@@ -316,11 +316,7 @@ def _ask_language_questions_for_folder(spec: dict[str, Any]) -> dict[str, Any]:
     Raises:
         QuestionPipelineError: If questions cannot be loaded for the language
     """
-    from prompticorn.questions.language import (
-        QuestionPipelineError,
-        get_fungible_questions,
-        get_language_questions,
-    )
+    from prompticorn.questions.language import get_fungible_questions, get_language_questions
     from prompticorn.ui._selector import select_option_with_explain
 
     spec.get("folder", "")
@@ -334,12 +330,10 @@ def _ask_language_questions_for_folder(spec: dict[str, Any]) -> dict[str, Any]:
     # click.secho(f"  Configuring: {folder_path} ({language})", bold=True)
     # click.echo("-" * 60)
 
-    # Get language-specific questions
-    try:
-        questions = get_language_questions(language)
-    except QuestionPipelineError:
-        # If no questions defined for this language, skip
-        return spec
+    # A language with no pipeline yields an empty list; a pipeline that names a
+    # class that cannot be loaded raises QuestionPipelineError, which is left to
+    # propagate so monorepo init fails exactly as single-language init does.
+    questions = get_language_questions(language)
 
     # Ask the core questions, then the fungible (per-folder) ones keyed by this
     # folder's type/subtype (e.g. "backend/api"), through the same runner the
@@ -347,11 +341,8 @@ def _ask_language_questions_for_folder(spec: dict[str, Any]) -> dict[str, Any]:
     run_questions(questions, spec, language, select_option_with_explain)
 
     fungible_type_key = f"{spec.get('type', '')}/{spec.get('subtype', '')}"
-    try:
-        fungible_questions = get_fungible_questions(language, fungible_type_key)
-    except QuestionPipelineError:
-        # If fungible questions cannot be loaded for this folder type, skip
-        fungible_questions = []
+    # No fungible entry for this folder type yields an empty list; a broken one raises.
+    fungible_questions = get_fungible_questions(language, fungible_type_key)
 
     run_questions(fungible_questions, spec, language, select_option_with_explain)
 
