@@ -102,7 +102,9 @@ class TestLanguageDefaultRuntimes:
         mismatches = {}
         for lang, cfg in defaults.items():
             pinned = str(cfg["runtime"])
-            runtime_qs = [q for q in get_core_questions(lang) if getattr(q, "config_key", None) == "runtime"]
+            runtime_qs = [
+                q for q in get_core_questions(lang) if getattr(q, "config_key", None) == "runtime"
+            ]
             if not runtime_qs:
                 continue
             picker_default = runtime_qs[0].default.replace(" (LTS)", "")
@@ -136,7 +138,9 @@ class TestEngineVsVersion:
             assert version in lang_line, f"{lang}: version {version} not on Language line"
             assert engine in rt_line, f"{lang}: engine {engine} not on Runtime line"
             # The engine must NOT be the version, and the Runtime line must not show the version.
-            assert version not in rt_line, f"{lang}: version leaked onto Runtime line (the overload)"
+            assert version not in rt_line, (
+                f"{lang}: version leaked onto Runtime line (the overload)"
+            )
 
     def test_folderspec_fills_engine_from_defaults(self):
         from prompticorn.questions.base.folder_spec import FolderSpec
@@ -144,3 +148,69 @@ class TestEngineVsVersion:
         spec = FolderSpec(folder=".", type="backend", subtype="api", language="typescript")
         assert spec.engine, "FolderSpec should populate engine from language_defaults"
         assert "engine" in spec.to_dict()
+
+
+def _convention(lang: str, spec: dict) -> str:
+    from prompticorn.builders.convention_generator import generate_language_convention
+
+    return generate_language_convention(lang, {"language": lang, **spec})
+
+
+@pytest.mark.unit
+class TestGoElmVersionOnLanguageRow:
+    """The chosen Go/Elm version renders on the Language row, not Runtime (PRO-197)."""
+
+    @pytest.mark.parametrize(
+        ("lang", "version", "expected"),
+        [("go", "1.23", "Go 1.23"), ("elm", "0.19.1", "Elm 0.19.1")],
+    )
+    def test_version_on_language_row_without_placeholder(self, lang, version, expected):
+        out = _convention(lang, {"runtime": version})
+        lang_line = next(ln for ln in out.splitlines() if ln.startswith("Language:"))
+        assert lang_line.split(":", 1)[1].strip() == expected
+        assert "e.g.," not in lang_line
+
+    @pytest.mark.parametrize("lang", ["go", "elm"])
+    def test_runtime_row_removed(self, lang):
+        out = _convention(lang, {"runtime": "1.23", "engine": "Go 1.26 toolchain"})
+        assert not any(ln.startswith("Runtime:") for ln in out.splitlines())
+
+    @pytest.mark.parametrize("lang", ["go", "elm"])
+    def test_no_version_renders_bare_language_name(self, lang):
+        out = _convention(lang, {})
+        lang_line = next(ln for ln in out.splitlines() if ln.startswith("Language:"))
+        assert lang_line.split(":", 1)[1].strip() == lang.capitalize()
+
+    def test_saved_config_holding_runtime_still_renders(self):
+        # Saved configs keep the version under `runtime`; the key is unchanged.
+        out = _convention("go", {"runtime": "1.21", "linter": "golangci-lint"})
+        assert "Language:             Go 1.21" in out
+
+
+@pytest.mark.unit
+class TestSwiftToolCommands:
+    """SwiftLint/SwiftFormat commands follow the chosen tools (PRO-198)."""
+
+    def test_default_tools_show_commands(self):
+        out = _convention("swift", {"linter": "SwiftLint", "formatter": "SwiftFormat"})
+        assert "swiftlint --config .swiftlint.yml" in out
+        assert "swiftformat ." in out
+
+    def test_list_values_show_commands(self):
+        out = _convention("swift", {"linter": ["SwiftLint"], "formatter": ["SwiftFormat"]})
+        assert "swiftlint --config" in out
+        assert "swiftformat ." in out
+
+    def test_other_tools_show_no_swift_commands(self):
+        out = _convention("swift", {"linter": "Other", "formatter": "Other"})
+        assert "swiftlint" not in out.lower().replace("e.g., swiftlint", "")
+        assert "swiftformat ." not in out
+        assert "# SwiftLint" not in out
+        assert "# SwiftFormat" not in out
+
+    def test_nothing_chosen_omits_command_block_entries(self):
+        out = _convention("swift", {})
+        assert "swiftlint --config" not in out
+        assert "swiftformat ." not in out
+        assert "# SwiftLint" not in out
+        assert "# SwiftFormat" not in out

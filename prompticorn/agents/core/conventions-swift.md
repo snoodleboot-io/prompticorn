@@ -75,9 +75,14 @@ swift test --enable-code-coverage  # With coverage
     path: "Sources"
 )
 
+{%- if "swiftlint" in (linter | join_values | lower) %}
+
 # SwiftLint
 swiftlint --config .swiftlint.yml
+{%- endif %}
+{%- if "swiftformat" in (formatter | join_values | lower) %}
 
 # SwiftFormat
 swiftformat .
+{%- endif %}
 ```
