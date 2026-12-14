@@ -1621,7 +1621,8 @@ def status_command():
     Usage:
         prompticorn status
     """
-    from prompticorn.store import InstallIndex, InstallRecorder, home
+    from prompticorn.store import InstallIndex, home
+    from prompticorn.store.install_recorder import InstallRecorder
 
     root = Path(".")
     click.echo(f"\n  Store:   {home()}")
