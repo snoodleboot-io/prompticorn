@@ -62,21 +62,15 @@ def list_profiles():
     List saved profiles, newest version first.
     """
     store = FileProfileStore()
-    names = store.names()
-    if not names:
+    summaries = store.summaries()
+    if not summaries:
         click.echo(f"\n  No profiles in {store.root}.")
         click.echo("  Capture one with `prompticorn profile save <name>`.")
         return
 
-    click.echo(f"\n  {len(names)} profile(s) in {store.root}:\n")
-    for name in names:
-        versions = store.versions_of(name)
-        try:
-            current = store.load(name)
-            summary = current.description or "(no description)"
-        except Exception:  # noqa: BLE001 - one unreadable profile must not hide the rest
-            summary = "(unreadable)"
-        click.echo(f"    {name}  v{versions[-1]}  {summary}")
+    click.echo(f"\n  {len(summaries)} profile(s) in {store.root}:\n")
+    for item in summaries:
+        click.echo(f"    {item.name}  v{item.current_version}  {item.updated_at or '(unreadable)'}")
 
 
 @profile_group.command("show")
