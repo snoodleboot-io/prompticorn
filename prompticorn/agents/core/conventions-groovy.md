@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-groovy.md -->
 # Core Conventions Groovy
 
-Language:             {{ language or "e.g., Groovy 4.0" }}
-Runtime:              {{ runtime or "e.g., JVM" }}
+Language:             Groovy{{ (" " + runtime) if runtime else "" }}
 Build tool:           {{ build_tool | join_values or "e.g., Gradle, Maven" }}
 {% if linter %}Linter:               {{ linter | join_values }}
 {% endif %}{% if formatter %}Formatter:           {{ formatter | join_values }}

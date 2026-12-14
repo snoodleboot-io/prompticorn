@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-php.md -->
 # Core Conventions PHP
 
-Language:             {{ language or "e.g., PHP 8.3" }}
-Runtime:              {{ runtime or "e.g., PHP-FPM, Laravel Octane" }}
+Language:             PHP{{ (" " + runtime) if runtime else "" }}
 Package Manager:      {{ package_manager | join_values or "e.g., Composer" }}
 Linter:               {{ linter | join_values or "e.g., PHPStan, Psalm" }}
 Formatter:           {{ formatter | join_values or "e.g., PHP-CS-Fixer, Laravel Pint" }}

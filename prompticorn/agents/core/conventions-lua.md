@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-lua.md -->
 # Core Conventions Lua
 
-Language:             {{ language or "e.g., Lua 5.4" }}
-Runtime:              {{ runtime or "e.g., LuaJIT, Lua VM" }}
+Language:             {{ runtime if (runtime and runtime.startswith("LuaJIT")) else ("Lua" + ((" " + runtime) if runtime else "")) }}
 {% if package_manager %}Package Manager:      {{ package_manager | join_values }}
 {% endif %}Linter:               {{ linter | join_values or "e.g., luacheck, selene" }}
 Formatter:           {{ formatter | join_values or "e.g., StyLua" }}

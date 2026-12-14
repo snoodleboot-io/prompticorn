@@ -188,6 +188,53 @@ class TestGoElmVersionOnLanguageRow:
 
 
 @pytest.mark.unit
+class TestVersionOnLanguageRowEverywhere:
+    """Every language whose version question stores into `runtime` shows the
+    chosen version on the Language row and has no Runtime row that would
+    mislabel it (PRO-197, widened from Go/Elm to all such languages)."""
+
+    CASES = [
+        ("clojure", "1.12", "Clojure 1.12"),
+        ("dart", "3.9", "Dart 3.9"),
+        ("elixir", "1.18", "Elixir 1.18"),
+        ("fsharp", "9.0", "F# 9.0"),
+        ("groovy", "4.0", "Groovy 4.0"),
+        ("java", "21 (LTS)", "Java 21 (LTS)"),
+        ("kotlin", "2.1", "Kotlin 2.1"),
+        ("lua", "5.4", "Lua 5.4"),
+        ("lua", "LuaJIT 2.1", "LuaJIT 2.1"),
+        ("objc", "2.0", "Objective-C 2.0"),
+        ("php", "8.3", "PHP 8.3"),
+        ("python", "3.12", "Python 3.12"),
+        ("python", "pypy", "Python (PyPy)"),
+        ("ruby", "3.3", "Ruby 3.3"),
+        ("rust", "1.85", "Rust 1.85"),
+        ("scala", "3.6", "Scala 3.6"),
+        ("swift", "6.1", "Swift 6.1"),
+    ]
+
+    @staticmethod
+    def _rows(out: str) -> tuple[str, list[str]]:
+        lines = out.splitlines()
+        language = next(ln for ln in lines if ln.startswith("Language:"))
+        return language.split(":", 1)[1].strip(), [ln for ln in lines if ln.startswith("Runtime:")]
+
+    @pytest.mark.parametrize(("lang", "version", "expected"), CASES)
+    def test_chosen_version_is_on_the_language_row(self, lang, version, expected):
+        language, runtime_rows = self._rows(_convention(lang, {"runtime": version}))
+
+        assert language == expected
+        assert runtime_rows == []
+
+    @pytest.mark.parametrize("lang", sorted({lang for lang, _, _ in CASES}))
+    def test_no_version_renders_no_placeholder(self, lang):
+        language, runtime_rows = self._rows(_convention(lang, {}))
+
+        assert "e.g." not in language
+        assert runtime_rows == []
+
+
+@pytest.mark.unit
 class TestSwiftToolCommands:
     """SwiftLint/SwiftFormat commands follow the chosen tools (PRO-198)."""
 

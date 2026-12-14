@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-dart.md -->
 # Core Conventions Dart
 
-Language:             {{ language or "e.g., Dart 3.2" }}
-Runtime:              {{ runtime or "e.g., Flutter, Dart VM" }}
+Language:             Dart{{ (" " + runtime) if runtime else "" }}
 {% if package_manager %}Package Manager:      {{ package_manager | join_values }}
 {% endif %}Linter:               {{ linter | join_values or "e.g., lints, flutter_lints" }}
 {% if formatter %}Formatter:           {{ formatter | join_values }}

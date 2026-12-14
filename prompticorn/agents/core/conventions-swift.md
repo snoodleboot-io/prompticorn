@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-swift.md -->
 # Core Conventions Swift
 
-Language:             {{ language or "e.g., Swift 5.9" }}
-Runtime:              {{ runtime or "e.g., macOS, iOS, Linux" }}
+Language:             Swift{{ (" " + runtime) if runtime else "" }}
 Package Manager:      {{ package_manager | join_values or "e.g., Swift Package Manager, CocoaPods" }}
 Linter:               {{ linter | join_values or "e.g., SwiftLint" }}
 Formatter:           {{ formatter | join_values or "e.g., SwiftFormat" }}
