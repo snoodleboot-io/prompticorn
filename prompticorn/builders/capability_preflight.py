@@ -11,7 +11,7 @@ from prompticorn.personas.registry import config_file_naming
 from prompticorn.tools import TOOLS
 
 
-def _agents_in_scope(config: dict[str, Any] | None) -> list[Any]:
+def _agents_in_scope(config: dict[str, Any] | None) -> dict[str, Any]:
     """Agents a build for ``config`` would emit, mirroring PromptBuilder's persona filter.
 
     A selection that names an unknown persona falls back to every agent, which
@@ -20,14 +20,14 @@ def _agents_in_scope(config: dict[str, Any] | None) -> list[Any]:
     agents = Registry.from_resolver().get_all_agents()
     active = config.get("active_personas", []) if config else []
     if active is None:
-        return list(agents.values())
+        return dict(agents)
     try:
         enabled = PersonaFilter(
             PersonaRegistry.from_resolver(), active, source=config_file_naming(active)
         ).get_enabled_agents()
     except KeyError:
-        return list(agents.values())
-    return [a for key, a in agents.items() if key.split("/")[0] in enabled]
+        return dict(agents)
+    return {key: a for key, a in agents.items() if key.split("/")[0] in enabled}
 
 
 def lost_on_switch(target_tool: str, config: dict[str, Any] | None) -> list[Degradation]:
@@ -37,5 +37,14 @@ def lost_on_switch(target_tool: str, config: dict[str, Any] | None) -> list[Degr
         target_tool: Canonical tool id (e.g. ``"claude"``, ``"kilo-cli"``).
         config: The project's ``.prompticorn.yaml`` contents.
     """
+    from prompticorn.prompt_builder import PromptBuilder
+
     builder_name = TOOLS[target_tool].builder_name
-    return degradations(builder_name, project_features(_agents_in_scope(config)))
+    agents = _agents_in_scope(config)
+    prompt_builder = PromptBuilder(builder_name)
+    language = prompt_builder._extract_language_from_config(config)
+    used = project_features(
+        agents,
+        lambda key, agent: prompt_builder._filter_agent_for_language(agent, language, key),
+    )
+    return degradations(builder_name, used)

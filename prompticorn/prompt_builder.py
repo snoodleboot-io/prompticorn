@@ -12,6 +12,8 @@ from prompticorn.agent_registry.registry import Registry
 from prompticorn.artifact.package_version import bundled_version
 from prompticorn.builders.agents_md import generate_agents_md
 from prompticorn.builders.base import BuildOptions
+from prompticorn.builders.capabilities import enforce, resolve_builder
+from prompticorn.builders.capability_usage import content_features
 from prompticorn.builders.claude_md import (
     NO_PERSONA_LABEL,
     UNIVERSAL_ONLY_LABEL,
@@ -341,6 +343,8 @@ class PromptBuilder:
                 # PersonaRegistry.from_resolver, which is not caught anywhere and
                 # names the offending file and the layer it came from.
                 actions.append(f"⚠ Persona filtering failed ({e}), building all agents")
+
+        self._enforce_content_capabilities(all_agents, language)
 
         # Collect all unique skills from all agents (including subagents)
         all_skills_written = set()
@@ -732,6 +736,22 @@ class PromptBuilder:
             names.update(dict.fromkeys(self._filter_agent_for_language(agent, language).workflows))
         return list(names)
 
+    def _enforce_content_capabilities(self, all_agents: dict[str, Agent], language: str | None):
+        """Apply the degradation policy to skills, workflows and rules this target drops.
+
+        Agent-level features are enforced inside each builder's ``build()``; this
+        covers the content the layouts drop without asking the builder. Runs on
+        dry runs too, so a ``fail`` policy stops the build before any write.
+        """
+        key = resolve_builder(self.builder.get_tool_name())
+        if key is None:
+            return
+        used = content_features(
+            all_agents,
+            lambda name, agent: self._filter_agent_for_language(agent, language, agent_name=name),
+        )
+        enforce(key, used)
+
     def _filter_agent_for_language(
         self, agent: Agent, language: str | None, agent_name: str | None = None
     ) -> Agent:
@@ -808,6 +828,7 @@ class PromptBuilder:
 
         # Create filtered copy of agent
         filtered = Agent(
+            ir_version=agent.ir_version,
             name=agent.name,
             description=agent.description,
             mode=agent.mode,
@@ -860,6 +881,7 @@ class PromptBuilder:
         workflows_set = set(workflows)
 
         filtered = Agent(
+            ir_version=subagent.ir_version,
             name=subagent.name,
             description=subagent.description,
             mode=subagent.mode,
