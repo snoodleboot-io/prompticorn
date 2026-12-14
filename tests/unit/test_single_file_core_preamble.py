@@ -19,7 +19,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from prompticorn.builders.single_file_preamble import SHARED_WORKFLOWS_HEADING
+from prompticorn.builders.single_file_preamble import (
+    SHARED_SKILLS_HEADING,
+    SHARED_WORKFLOWS_HEADING,
+)
 from prompticorn.builders.workflow_loader import WorkflowLoader
 from prompticorn.ir.loaders import CoreFilesLoader
 from prompticorn.prompt_builder import get_prompt_builder
@@ -246,7 +249,64 @@ def test_agent_blocks_reference_shared_workflows_by_name(tool: str, tmp_path: Pa
     first_agent = _AGENT_HEADER[tool].search(text)
     assert first_agent is not None
     agents = text[first_agent.start() :]
-    referenced = set(re.findall(r"^- `([^`]+)`$", agents, re.M))
+    # Only the Workflows lists: agent blocks also list skills the same way.
+    referenced: set[str] = set()
+    for block in re.findall(r"^## Workflows\n(.*?)(?=^## |^# |\Z)", agents, re.M | re.S):
+        referenced.update(re.findall(r"^- `([^`]+)`$", block, re.M))
     assert referenced, f"no workflow references in {tool} agent blocks"
     # No dangling reference, and no workflow nobody uses.
     assert referenced == shared
+
+
+# PRO-200: Cline's skill references appeared once per agent block (~22 KB in a
+# verbose three-persona build). They now sit once in a shared section.
+_VERBOSE = {
+    **_PYTHON,
+    "variant": "verbose",
+    "active_personas": [*_PYTHON["active_personas"], "architect"],
+}
+
+
+def _skill_split(text: str) -> tuple[str, str]:
+    """The text before and after the first agent block."""
+    first_agent = _AGENT_HEADER["cline"].search(text)
+    assert first_agent is not None
+    return text[: first_agent.start()], text[first_agent.start() :]
+
+
+def test_cline_skill_references_appear_once_in_verbose_build(tmp_path: Path) -> None:
+    text = _build("cline", _VERBOSE, tmp_path)
+    headings = re.findall(r"^### Skill: (.+)$", text, re.M)
+    assert headings, "no shared skills in cline"
+    assert len(headings) == len(set(headings))
+    assert _lines_equal(text, SHARED_SKILLS_HEADING) == 1
+
+    before, after = _skill_split(text)
+    assert SHARED_SKILLS_HEADING in before
+    assert "### Skill: " not in after
+    for name in headings:
+        assert text.count(f"### Skill: {name}\n") == 1
+
+
+def test_cline_agents_still_point_at_their_skills(tmp_path: Path) -> None:
+    text = _build("cline", _VERBOSE, tmp_path)
+    before, after = _skill_split(text)
+    shared = set(re.findall(r"^### Skill: (.+)$", before, re.M))
+    blocks = re.findall(r"^## Skills\n(.*?)(?=^## |^# |\Z)", after, re.M | re.S)
+    assert blocks, "agent blocks lost their skills section"
+    referenced: set[str] = set()
+    for block in blocks:
+        names = re.findall(r"^- `([^`]+)`$", block, re.M)
+        assert names
+        referenced.update(names)
+    assert referenced == shared
+
+
+def test_cline_verbose_skill_text_is_not_repeated_per_agent(tmp_path: Path) -> None:
+    text = _build("cline", _VERBOSE, tmp_path)
+    _, after = _skill_split(text)
+    skills_bytes = sum(
+        len(block) for block in re.findall(r"^## Skills\n.*?(?=^## |^# |\Z)", after, re.M | re.S)
+    )
+    # Was ~22 KB of per-agent references; names only is well under half that.
+    assert skills_bytes < 11_000
