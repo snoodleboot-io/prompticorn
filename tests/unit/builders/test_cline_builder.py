@@ -624,5 +624,8 @@ class TestClineBuilderComparison:
         builder = ClineBuilder()
         result = builder._format_skills_section(["test-implementation"])
         assert "use_skill" in result
-        # This is Cline-specific pattern
-        assert "Invoke by: `use_skill" in result
+        # The per-skill invocation line is written once in the shared section
+        # (PRO-200), not in the agent block.
+        assert "Invoke by: `use_skill test_implementation`" in builder._skill_invocation(
+            "test-implementation"
+        )

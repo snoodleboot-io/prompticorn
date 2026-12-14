@@ -18,8 +18,14 @@ full text of each workflow it uses, so ``feature`` appeared once per agent (18
 copies) and a verbose build was still ~2.6 MB after the core was shared. The
 build now appends a shared workflows section once, right after the core, and
 each agent block lists its workflows by name (PRO-192).
+
+Cline's skills had the same shape: every agent block spelled out each skill's
+invocation, so a verbose build repeated ~22 KB of skill references (18 copies of
+``feature-planning`` alone). The skill references now sit once in a shared
+section and each agent block lists its skills by name (PRO-200).
 """
 
+from collections.abc import Callable
 from pathlib import Path
 
 from prompticorn.builders.workflow_loader import WorkflowLoader
@@ -31,6 +37,9 @@ CORE_KEYS = ("system", "conventions", "session")
 
 #: Heading of the section that carries every workflow's text once (PRO-192).
 SHARED_WORKFLOWS_HEADING = "## Shared Workflows"
+
+#: Heading of the section that carries every skill's reference once (PRO-200).
+SHARED_SKILLS_HEADING = "## Shared Skills"
 
 
 def language_specs(config: dict | None) -> list[dict]:
@@ -162,6 +171,49 @@ def workflow_references(workflow_names: list[str]) -> str:
         "",
     ]
     lines += [f"- `{name}`" for name in workflow_names]
+    return "\n".join(lines)
+
+
+def skill_heading(name: str) -> str:
+    """The heading a skill's reference sits under in the shared section."""
+    return f"### Skill: {name}"
+
+
+def shared_skills_section(skill_names: list[str], invocation: Callable[[str], str]) -> str:
+    """Every named skill's reference, once, under one shared heading (PRO-200).
+
+    Agent blocks list their skills by name (:func:`skill_references`) instead of
+    repeating each reference per agent.
+
+    Args:
+        skill_names: Distinct skill names, in emission order.
+        invocation: Maps a skill name to the tool's invocation line.
+
+    Returns:
+        The section's markdown, or ``""`` when there are no skills.
+    """
+    if not skill_names:
+        return ""
+    intro = "Agents below name the skills they use; how to invoke each skill is defined once here."
+    blocks = [render_section(skill_heading(name), invocation(name)) for name in skill_names]
+    return "\n\n".join([SHARED_SKILLS_HEADING, intro, *blocks])
+
+
+def skill_references(skill_names: list[str], hint: str = "") -> str:
+    """An agent block's ``## Skills`` section: names only (PRO-200).
+
+    ``hint`` is one short line on how to invoke a skill, so the block stays
+    readable on its own; the per-skill references live in the shared section.
+    """
+    lines = [
+        "## Skills",
+        "",
+        "Use these skills, defined under Shared Skills earlier in this file:",
+        "",
+    ]
+    if hint:
+        lines += [hint, ""]
+    lines += [f"- `{name}`" for name in skill_names]
     return "\n".join(lines)
 
 

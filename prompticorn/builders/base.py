@@ -172,6 +172,22 @@ class Builder:
         """
         return []
 
+    def write_shared_skills(self, output_dir: Path, skill_names: list[str]) -> list[str]:
+        """Write every skill's reference once into a single-file output.
+
+        Only builders whose layout sets ``shares_skills`` (Cline) implement
+        this: their agent blocks list skills by name instead of repeating each
+        reference per agent (PRO-200). The base implementation is a no-op.
+
+        Args:
+            output_dir: Root output directory.
+            skill_names: Distinct skill names used by the built agents.
+
+        Returns:
+            List of written file paths (empty for builders without one).
+        """
+        return []
+
     def get_tool_name(self) -> str:
         """Get the name of the tool this builder targets.
 

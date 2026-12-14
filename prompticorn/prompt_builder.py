@@ -397,6 +397,19 @@ class PromptBuilder:
                 _never_swallow(e)
                 actions.append(f"✗ Failed to write shared workflows: {e}")
 
+        # Cline: each skill's reference goes into the file once, after the
+        # shared workflows, and agent blocks list skills by name (PRO-200).
+        if self.layout.shares_skills and not dry_run:
+            try:
+                shared_files = self.builder.write_shared_skills(
+                    output, self._shared_skill_names(all_agents, language)
+                )
+                emitted.update(shared_files)
+                actions.extend([f"✓ {f}" for f in shared_files if f not in rules_files_written])
+            except Exception as e:
+                _never_swallow(e)
+                actions.append(f"✗ Failed to write shared skills: {e}")
+
         # Build each top-level agent (skip subagents, they're included in parent)
         for agent_name, agent in all_agents.items():
             if "/" in agent_name:  # Skip subagents for agent file generation
@@ -751,6 +764,15 @@ class PromptBuilder:
             lambda name, agent: self._filter_agent_for_language(agent, language, agent_name=name),
         )
         enforce(key, used)
+
+    def _shared_skill_names(self, all_agents: dict[str, Agent], language: str | None) -> list[str]:
+        """Distinct skills across the top-level agents, in first-use order (PRO-200)."""
+        names: dict[str, None] = {}
+        for agent_name, agent in all_agents.items():
+            if "/" in agent_name:
+                continue
+            names.update(dict.fromkeys(self._filter_agent_for_language(agent, language).skills))
+        return list(names)
 
     def _filter_agent_for_language(
         self, agent: Agent, language: str | None, agent_name: str | None = None
