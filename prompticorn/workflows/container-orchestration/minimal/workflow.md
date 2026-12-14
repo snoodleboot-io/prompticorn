@@ -5,27 +5,29 @@ description: Orchestrate containerized applications
 
 ## Purpose
 
-This workflow guides teams through orchestrate containerized applications.
+Run containerized workloads on an orchestrator (Kubernetes, Nomad, ECS, or similar) so they self-heal, scale, and update without downtime.
 
-## Key Steps
+## Steps
 
-1. **Understand Requirements** - Gather requirements and constraints
-2. **Evaluate Options** - Consider different approaches
-3. **Design Solution** - Select and design the solution
-4. **Implement** - Execute the implementation
-5. **Validate** - Test and validate the solution
-6. **Document** - Record decisions and learnings
-
-## Key Concepts
-
-- deployment
-- scaling
-- service discovery
-- resource management
+1. **Confirm the need.** Check whether a managed platform or single host with a process supervisor is enough before adopting a cluster.
+2. **Prepare images.** Small, pinned base, non-root user, one process, health endpoints, configuration from the environment, logs to stdout.
+3. **Declare each workload.** Replicas, resource requests and limits, readiness and liveness probes, and a rolling update policy.
+4. **Wire config and secrets.** Separate configuration from images; mount secrets from a secret store, never bake them in.
+5. **Set networking.** Internal service discovery, an ingress or load balancer with TLS, and network policies that default to deny.
+6. **Handle state deliberately.** Use managed data services or persistent volumes with backup; keep application pods stateless.
+7. **Scale and spread.** Autoscaling on a real metric, anti-affinity across zones, disruption budgets.
+8. **Deploy and watch.** Apply manifests from version control, observe rollout, and verify rollback.
 
 ## Success Criteria
 
-- All requirements are met
-- Trade-offs are documented
-- Team understands the approach
-- Solution is maintainable
+- Killing a pod or node causes no user-visible outage.
+- A rollout of a broken image halts on failing readiness and can be rolled back.
+- Every workload has resource requests, limits, and probes.
+- No secret appears in an image, manifest, or log.
+
+## Pitfalls
+
+- Missing or equal-to-liveness readiness probes causing restart storms or traffic to cold pods.
+- No resource limits, so one workload starves its neighbors.
+- Running as root with a writable root filesystem.
+- Treating the cluster as the unit of backup rather than the data.
