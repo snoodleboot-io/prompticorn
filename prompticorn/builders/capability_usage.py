@@ -1,22 +1,9 @@
 """Which capability-matrix features a piece of content actually uses (PRO-114)."""
 
-from collections.abc import Iterable
+from collections.abc import Callable, Mapping
 from typing import Any
 
 from prompticorn.builders.feature import Feature
-
-#: Features every build emits regardless of any one agent's fields: agents,
-#: skills, workflows and conventions ship with the library itself.
-SHIPPED_FEATURES: frozenset[Feature] = frozenset(
-    {
-        Feature.AGENTS,
-        Feature.SKILLS,
-        Feature.WORKFLOWS,
-        Feature.RULES,
-        Feature.GLOB_SCOPED_RULES,
-        Feature.ROOT_INSTRUCTIONS,
-    }
-)
 
 
 def agent_features(agent: Any) -> set[Feature]:
@@ -37,9 +24,35 @@ def agent_features(agent: Any) -> set[Feature]:
     return used
 
 
-def project_features(agents: Iterable[Any]) -> set[Feature]:
+def content_features(
+    agents: Mapping[str, Any], resolve: Callable[[str, Any], Any] | None = None
+) -> set[Feature]:
+    """Return the content-level features a build of ``agents`` actually emits.
+
+    ``agents`` maps registry key to ``Agent``. Skills and workflows live in the
+    mapping registries rather than on the IR model, so ``resolve(key, agent)``
+    must return the agent as the build sees it (language-filtered); without it
+    the agent's own declared lists are read. Rules and the root doc are used
+    whenever at least one primary agent is in scope. Glob-scoped rules are
+    never used: no shipped content declares one.
+    """
+    used: set[Feature] = set()
+    for key, agent in agents.items():
+        seen = resolve(key, agent) if resolve else agent
+        if getattr(seen, "skills", None):
+            used.add(Feature.SKILLS)
+        if getattr(seen, "workflows", None):
+            used.add(Feature.WORKFLOWS)
+    if any("/" not in key for key in agents):
+        used |= {Feature.AGENTS, Feature.RULES, Feature.ROOT_INSTRUCTIONS}
+    return used
+
+
+def project_features(
+    agents: Mapping[str, Any], resolve: Callable[[str, Any], Any] | None = None
+) -> set[Feature]:
     """Return every feature a build of ``agents`` would use."""
-    used = set(SHIPPED_FEATURES)
-    for agent in agents:
+    used = content_features(agents, resolve)
+    for agent in agents.values():
         used |= agent_features(agent)
     return used
