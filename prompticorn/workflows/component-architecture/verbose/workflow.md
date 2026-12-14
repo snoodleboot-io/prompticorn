@@ -5,117 +5,96 @@ description: Design scalable component systems
 
 ## Purpose
 
-This workflow provides comprehensive guidance for design scalable component systems. It ensures teams follow best practices, consider trade-offs, and make informed decisions.
+Component architecture decides what the parts of a system are, what each is responsible for, and how they depend on one another. Good boundaries make change cheap and local; poor ones make every change a negotiation. The guidance applies to modules in a monolith, packages in a library, UI components, or services.
 
 ## When to Use This Workflow
 
-Use this workflow when:
-- Starting a new initiative in this domain
-- Making architectural decisions
-- Redesigning existing systems
-- Optimizing current implementations
-- Onboarding teams to the domain
+- Designing a new system or major subsystem
+- Untangling a codebase where changes ripple unpredictably
+- Deciding whether and where to split a monolith
+- Reviewing a proposed structure before implementation
 
-## Workflow Steps
+## Step 1: Gather the design drivers
 
-### Phase 1: Planning & Analysis
-- Define goals and constraints
-- Understand business requirements
-- Identify technical requirements
-- Document assumptions
+1. Rank the quality attributes that matter here: changeability, performance, availability, security, testability, deployability.
+2. Identify the teams and their ownership; boundaries tend to follow communication lines.
+3. List the known volatile areas (pricing rules, integrations, UI flows) and the stable core.
+4. Note scale expectations and any hard constraints (platform, regulation, existing systems).
 
-### Phase 2: Design & Evaluation
-- Identify viable options
-- Evaluate each option against requirements
-- Document pros/cons for each
-- Select the best approach
-- Design the implementation
+## Step 2: Discover candidate components
 
-### Phase 3: Implementation
-- Create implementation plan
-- Set up development environment
-- Implement the solution
-- Follow coding standards
-- Maintain documentation
+- Start from the domain: name the nouns and verbs of the business and cluster behavior that changes together (cohesion) and is rarely touched by others (low coupling).
+- Use change history if the code exists: files that change together in commits belong together; files whose changes are independent can be separated.
+- Look for different rates and reasons of change, different owners, and different scaling or security needs as split signals.
+- Prefer bounded contexts or vertical slices over horizontal layers, so a feature lives mostly inside one component.
 
-### Phase 4: Testing & Validation
-- Develop test strategy
-- Write tests
-- Execute testing
-- Validate against requirements
-- Performance testing
-- Security testing
+## Step 3: Specify each component
 
-### Phase 5: Deployment & Rollout
-- Plan deployment strategy
-- Deploy to staging
-- Conduct UAT
-- Deploy to production
-- Monitor deployment
-- Rollback plan if needed
+For each candidate write:
 
-### Phase 6: Operations & Monitoring
-- Monitor system health
-- Track metrics
-- Handle incidents
-- Plan optimization
-- Gather feedback
-- Continuous improvement
+1. **Responsibility:** one sentence, with no "and".
+2. **Owned data:** the state only this component writes.
+3. **Public interface:** operations, events published, events consumed.
+4. **Dependencies:** which other components it may call.
+5. **Non-functional needs:** latency, availability, who may call it.
 
-## Key Concepts to Consider
+If a description needs more than a short paragraph, the component is probably doing too much.
 
-- component hierarchy
-- prop design
-- composition patterns
-- state management
+## Step 4: Set dependency rules
 
-## Best Practices
+- Dependencies point from volatile to stable, and from details toward abstractions; define interfaces where the consumer needs them.
+- No cycles. Break one by extracting the shared concept into its own component or inverting a dependency with an interface or event.
+- Other components may use only the public interface; internals are private by language visibility or package rules.
+- Each component owns its data. Others read it through the interface, not by querying its tables.
+- Keep shared code small, stable, and free of business rules; resist a catch-all "common" module.
 
-- Document decisions with clear rationale
-- Involve stakeholders early
-- Test thoroughly before production
-- Plan for failure and rollback
-- Monitor and measure outcomes
-- Gather feedback and iterate
-- Share learnings with the team
+## Step 5: Define the contracts
 
-## Common Pitfalls to Avoid
+- Choose the interaction style per boundary: in-process calls, synchronous API, or asynchronous events. Use events when the caller does not need an immediate answer and consumers vary.
+- Make contracts explicit and typed (interfaces, schemas, protobuf, OpenAPI) and version those that cross team boundaries.
+- For UI components: define props or inputs, outputs or events, and slots; keep them presentational where possible and push state to the edges.
+- Decide failure behavior: timeouts, retries, and what a component does when a dependency is down.
 
-- Over-engineering for hypothetical scenarios
-- Ignoring operational complexity
-- Skipping testing or shortcuts
-- Poor documentation
-- Not involving the right stakeholders
-- Lack of monitoring and observability
-- No rollback plan
+## Step 6: Validate with a thin slice
+
+1. Pick a representative scenario that touches three or more components, ideally the riskiest.
+2. Implement it end to end with minimal logic.
+3. Run it as the tests would: can each component be tested alone with a fake of its neighbors?
+4. Walk through two plausible future changes and count the components each would touch.
+5. Adjust boundaries now; they are cheap to move before real code lands.
+
+## Step 7: Enforce the structure
+
+- Add automated dependency rules (architecture tests, import linters, module boundary checks, build graph restrictions) to CI.
+- Track coupling signals: cyclic dependencies, fan-in on shared modules, and changes spanning many components.
+- Document each major decision in a short record: context, options, choice, consequences.
+
+## Step 8: Plan evolution
+
+- Start with modules in one deployable. Extract a component to a separate service only when scale, isolation, or team independence justifies the operational cost.
+- When extracting, first make the boundary clean in-process, then move it.
+- Review the structure periodically against the drivers; boundaries drift.
 
 ## Success Criteria
 
-- Requirements are fully met
-- Trade-offs are explicit and documented
-- Team understands and supports the approach
-- Solution is maintainable and scalable
-- Performance meets targets
-- Security requirements are satisfied
-- Monitoring and alerting are in place
-- Documentation is complete
-- Team is trained and confident
+- [ ] Each component has a one-sentence responsibility, an owner, and a documented interface
+- [ ] The dependency graph is acyclic, checked automatically in CI
+- [ ] Each component's tests run without starting its neighbors
+- [ ] No component reads another component's private data store
+- [ ] Two sample change scenarios touch the expected number of components
+- [ ] Major decisions are recorded with their rationale
 
-## Integration Points
+## Common Pitfalls
 
-- Connect with related workflows
-- Ensure consistency with other systems
-- Plan for future scalability
-- Consider organizational standards
+- Layer-first decomposition that spreads each feature across every layer.
+- Anemic "manager" components with no real responsibility.
+- Shared database as hidden integration, defeating ownership.
+- A catch-all utilities module that everything imports and nobody owns.
+- Premature microservices: network boundaries before understanding the domain.
+- Over-fine granularity, so each change needs coordination across many tiny parts.
 
-## Tools & Technologies
+## Related Workflows
 
-Varies by specific workflow - consult the subagents for domain-specific tool recommendations.
-
-## Review & Iteration
-
-- Plan regular reviews
-- Monitor metrics over time
-- Gather team feedback
-- Plan optimization efforts
-- Update documentation as needed
+- microservices-architecture for splitting into services
+- state-management for UI component state placement
+- api-design for contracts at service boundaries
