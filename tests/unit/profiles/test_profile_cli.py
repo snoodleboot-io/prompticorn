@@ -62,11 +62,12 @@ class TestSaveAndList:
 
         assert "backend" in result.output
         assert "v1" in result.output
+        assert "house standard" in result.output
 
     def test_list_is_identical_with_and_without_the_index(self, project: Path):
         """PRO-208: the index is a hint; deleting it must not change the listing."""
         for name in ("zeta", "alpha"):
-            run("profile", "save", name, "--description", "d")
+            run("profile", "save", name, "--description", f"{name} description")
         with_index = run("profile", "list").output
         database = FileProfileStore().index_path
         assert database.is_file()
@@ -76,6 +77,8 @@ class TestSaveAndList:
 
         assert without_index == with_index
         assert "alpha" in without_index
+        assert "alpha  v1  alpha description" in without_index
+        assert "zeta  v1  zeta description" in with_index
 
     def test_list_is_sorted_and_stable(self, project: Path):
         for name in ("zeta", "alpha", "mid"):

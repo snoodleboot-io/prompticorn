@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import sqlite3
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 # Every statement runs inside one transaction per migration step, so a killed
 # process leaves the database at the previous version rather than half-migrated.
@@ -75,6 +75,17 @@ _MIGRATIONS: tuple[tuple[int, tuple[str, ...]], ...] = (
                 PRIMARY KEY (name, version)
             )
             """,
+        ),
+    ),
+    (
+        # PRO-208: ``profile list`` shows each profile's description, which comes
+        # from the profile file and so stays rebuildable. Existing rows were
+        # written without it, so they are dropped here; the next read misses and
+        # refreshes them from the files rather than believing an empty column.
+        3,
+        (
+            "ALTER TABLE profiles ADD COLUMN description TEXT NOT NULL DEFAULT ''",
+            "DELETE FROM profiles",
         ),
     ),
 )

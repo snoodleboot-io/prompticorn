@@ -7,8 +7,8 @@ serves from here falls back to a directory scan when the index misses, is
 unusable, or raises ``sqlite3.DatabaseError``. A test deletes the database
 between two identical invocations and requires identical output.
 
-**Content never enters the index.** Rows hold a name, a version, a digest and
-timestamps taken from the profile itself, all rebuildable from
+**Content never enters the index.** Rows hold a name, a version, a digest, a
+description and timestamps taken from the profile itself, all rebuildable from
 ``profiles/*/v*.yaml`` and none of it the payload.
 
 **Failure is quiet by design.** Every method returns a default instead of
@@ -70,12 +70,13 @@ class SqliteIndex:
 
         def query(connection: sqlite3.Connection) -> ProfileSummary | None:
             row = connection.execute(
-                "SELECT name, current_version, updated_at FROM profiles WHERE name = ?",
+                "SELECT name, current_version, updated_at, description"
+                " FROM profiles WHERE name = ?",
                 (name,),
             ).fetchone()
             if row is None:
                 return None
-            return ProfileSummary(row[0], int(row[1]), row[2])
+            return ProfileSummary(row[0], int(row[1]), row[2], row[3])
 
         return self._attempt(query, None)
 
@@ -90,14 +91,22 @@ class SqliteIndex:
                 self._insert_version(connection, profile)
                 connection.execute(
                     """
-                    INSERT INTO profiles (name, scope, current_version, updated_at)
-                    VALUES (?, ?, ?, ?)
+                    INSERT INTO profiles
+                        (name, scope, current_version, updated_at, description)
+                    VALUES (?, ?, ?, ?, ?)
                     ON CONFLICT (name) DO UPDATE SET
                         current_version = excluded.current_version,
-                        updated_at = excluded.updated_at
+                        updated_at = excluded.updated_at,
+                        description = excluded.description
                     WHERE excluded.current_version >= profiles.current_version
                     """,
-                    (profile.name, SCOPE_USER, profile.version, profile.created_at),
+                    (
+                        profile.name,
+                        SCOPE_USER,
+                        profile.version,
+                        profile.created_at,
+                        profile.description,
+                    ),
                 )
             return True
 
@@ -129,7 +138,7 @@ class SqliteIndex:
             if held is None or profile.version > held.version:
                 newest[profile.name] = profile
         current_rows = [
-            (p.name, SCOPE_USER, p.version, p.created_at)
+            (p.name, SCOPE_USER, p.version, p.created_at, p.description)
             for p in sorted(newest.values(), key=lambda p: p.name)
         ]
 
@@ -141,8 +150,9 @@ class SqliteIndex:
                 for profile in everything:
                     self._insert_version(connection, profile)
                 connection.executemany(
-                    "INSERT INTO profiles (name, scope, current_version, updated_at)"
-                    " VALUES (?, ?, ?, ?)",
+                    "INSERT INTO profiles"
+                    " (name, scope, current_version, updated_at, description)"
+                    " VALUES (?, ?, ?, ?, ?)",
                     current_rows,
                 )
             return True

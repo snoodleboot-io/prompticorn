@@ -70,7 +70,10 @@ def list_profiles():
 
     click.echo(f"\n  {len(summaries)} profile(s) in {store.root}:\n")
     for item in summaries:
-        click.echo(f"    {item.name}  v{item.current_version}  {item.updated_at or '(unreadable)'}")
+        # An unreadable profile has no ``updated_at`` either, which is how the
+        # summary tells it apart from one that simply has no description.
+        shown = (item.description or "(no description)") if item.updated_at else "(unreadable)"
+        click.echo(f"    {item.name}  v{item.current_version}  {shown}")
 
 
 @profile_group.command("show")
