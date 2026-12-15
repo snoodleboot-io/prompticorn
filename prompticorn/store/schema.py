@@ -120,9 +120,21 @@ def migrate(connection: sqlite3.Connection) -> int:
     for target, statements in _MIGRATIONS:
         if target <= version:
             continue
-        with connection:
-            for statement in statements:
-                connection.execute(statement)
-            connection.execute(f"PRAGMA user_version = {target}")
-        version = target
+        # Take the write lock *before* re-reading the version. Two processes
+        # opening a fresh database both see version 0; without this, both run
+        # every step, and a step that is not idempotent (PRO-208's ALTER TABLE)
+        # fails in the second process, whose repair then wipes rows the first
+        # had already written.
+        connection.execute("BEGIN IMMEDIATE")
+        try:
+            version = current_version(connection)
+            if target > version:
+                for statement in statements:
+                    connection.execute(statement)
+                connection.execute(f"PRAGMA user_version = {target}")
+                version = target
+            connection.execute("COMMIT")
+        except BaseException:
+            connection.execute("ROLLBACK")
+            raise
     return version
