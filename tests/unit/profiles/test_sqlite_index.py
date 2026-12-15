@@ -22,6 +22,7 @@ from prompticorn.store.schema import SCHEMA_VERSION, current_version
 NOW = "2026-09-12T12:00:00Z"
 LATER = "2026-09-13T12:00:00Z"
 PAYLOAD = {"spec": {"language": "python"}, "variant": "verbose"}
+DESCRIPTION = "house standard"
 SECRET = "very-distinctive-payload-value"
 
 
@@ -33,7 +34,7 @@ def store(tmp_path: Path) -> FileProfileStore:
 @pytest.fixture
 def populated(store: FileProfileStore) -> FileProfileStore:
     store.save("backend", PAYLOAD, "", NOW)
-    store.save("backend", {**PAYLOAD, "variant": "minimal"}, "", LATER)
+    store.save("backend", {**PAYLOAD, "variant": "minimal"}, DESCRIPTION, LATER)
     store.save("frontend", PAYLOAD, "", NOW)
     return store
 
@@ -63,7 +64,7 @@ class TestDeleteAndRebuild:
         second = _listing(populated)
 
         assert first == second
-        assert second[1][0] == ProfileSummary("backend", 2, LATER)
+        assert second[1][0] == ProfileSummary("backend", 2, LATER, DESCRIPTION)
 
     def test_index_that_lies_is_not_believed(self, populated: FileProfileStore):
         """An index claiming a version the files lack must not leak out."""
@@ -74,7 +75,7 @@ class TestDeleteAndRebuild:
         )
 
         assert populated.current_version("backend") == 2
-        assert populated.summary("backend") == ProfileSummary("backend", 2, LATER)
+        assert populated.summary("backend") == ProfileSummary("backend", 2, LATER, DESCRIPTION)
 
     def test_index_that_trails_is_caught_up(self, populated: FileProfileStore):
         """A version written by hand, behind the index's back, is still found."""
@@ -108,7 +109,7 @@ class TestDeleteAndRebuild:
 
     def test_rebuild_discards_rows_with_no_file(self, populated: FileProfileStore):
         connection = sqlite3.connect(_db(populated))
-        connection.execute("INSERT INTO profiles VALUES ('ghost', 'user', 4, 'x')")
+        connection.execute("INSERT INTO profiles VALUES ('ghost', 'user', 4, 'x', '')")
         connection.commit()
         connection.close()
 
@@ -181,7 +182,31 @@ class TestDamagedDatabases:
 
         store.save("backend", PAYLOAD, "", NOW)
 
-        assert store.summary("backend") == ProfileSummary("backend", 1, NOW)
+        assert store.summary("backend") == ProfileSummary("backend", 1, NOW, "")
+        with InstallIndex(database) as installs:
+            assert installs.repos() == (("r1", tmp_path),)
+
+    def test_v2_database_migrates_to_v3_and_descriptions_are_refreshed(self, tmp_path: Path):
+        database = tmp_path / "store.db"
+        with InstallIndex(database) as installs:
+            installs.record_repo("r1", tmp_path, NOW)
+        store = FileProfileStore(root=tmp_path / "profiles")
+        store.save("backend", PAYLOAD, DESCRIPTION, NOW)
+        connection = sqlite3.connect(database)
+        connection.execute("ALTER TABLE profiles DROP COLUMN description")
+        connection.execute("PRAGMA user_version = 2")
+        connection.commit()
+        connection.close()
+
+        summary = store.summary("backend")
+
+        assert summary == ProfileSummary("backend", 1, NOW, DESCRIPTION)
+        connection = sqlite3.connect(database)
+        assert current_version(connection) == 3
+        assert connection.execute(
+            "SELECT description FROM profiles WHERE name = 'backend'"
+        ).fetchone() == (DESCRIPTION,)
+        connection.close()
         with InstallIndex(database) as installs:
             assert installs.repos() == (("r1", tmp_path),)
 
@@ -214,7 +239,7 @@ class TestConcurrency:
     def test_reader_is_not_blocked_by_an_open_writer(self, populated: FileProfileStore):
         writer = sqlite3.connect(_db(populated))
         writer.execute("BEGIN IMMEDIATE")
-        writer.execute("INSERT INTO profiles VALUES ('pending', 'user', 1, 'x')")
+        writer.execute("INSERT INTO profiles VALUES ('pending', 'user', 1, 'x', '')")
         try:
             assert populated._index().lookup("backend") is not None  # noqa: SLF001
             assert populated.current_version("backend") == 2
@@ -244,8 +269,8 @@ class TestConcurrency:
 
 
 class TestIndexHoldsNoContent:
-    def test_no_payload_or_description_text_is_stored(self, store: FileProfileStore):
-        store.save("backend", {"note": SECRET}, f"{SECRET}-description", NOW)
+    def test_no_payload_text_is_stored(self, store: FileProfileStore):
+        store.save("backend", {"note": SECRET}, "a description", NOW)
 
         raw = b"".join(p.read_bytes() for p in _db(store).parent.glob("store.db*") if p.is_file())
 
@@ -257,7 +282,7 @@ class TestIndexHoldsNoContent:
         versions = [r[1] for r in connection.execute("PRAGMA table_info(profile_versions)")]
         connection.close()
 
-        assert profiles == ["name", "scope", "current_version", "updated_at"]
+        assert profiles == ["name", "scope", "current_version", "updated_at", "description"]
         assert versions == ["name", "version", "digest", "source", "fetched_at"]
 
     def test_digest_matches_the_profile(self, populated: FileProfileStore):
