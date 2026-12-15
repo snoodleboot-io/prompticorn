@@ -73,3 +73,16 @@ def test_the_store_barrel_does_not_import_the_lockfile_side() -> None:
 
     assert "prompticorn.store.install_recorder" not in imported
     assert not any(name and name.startswith("prompticorn.lockfile") for name in imported)
+
+
+def test_running_a_module_with_dash_m_is_silent() -> None:
+    """The registry scan imports the -m target before runpy runs it; the
+    package filters exactly that runpy notice, so entry points stay quiet."""
+    result = subprocess.run(
+        [sys.executable, "-m", "prompticorn.builders.capability_docs", "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.stderr == "", result.stderr
