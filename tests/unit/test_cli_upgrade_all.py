@@ -16,7 +16,8 @@ import pytest
 
 from prompticorn.lockfile import ExitCode, LockReader
 from prompticorn.prompt_builder import PromptBuilder
-from prompticorn.store import InstallIndex, InstallRecorder, store_paths
+from prompticorn.store import InstallIndex, store_paths
+from prompticorn.store.install_recorder import InstallRecorder
 from tests.unit.upgrade_support import (
     COORDINATE,
     corrupt_a_unit_digest,

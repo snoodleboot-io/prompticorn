@@ -21,10 +21,8 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from prompticorn.publish.artifact_tree_writer import ArtifactTreeWriter
+from prompticorn.publish.artifact_tree_writer import ArtifactTreeWriter
 
 
 def add_agent(
@@ -69,9 +67,4 @@ def add_workflow(
 
 
 def _writer(root: Path | str | None) -> ArtifactTreeWriter:
-    # Imported here, not at module scope: prompticorn's package __init__ imports
-    # every top-level module to fill a registry, and the sources/lockfile import
-    # cycle only resolves when something other than `sources` is entered first.
-    from prompticorn.publish.artifact_tree_writer import ArtifactTreeWriter
-
     return ArtifactTreeWriter(Path(root) if root is not None else Path.cwd())
