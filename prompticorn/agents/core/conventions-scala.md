@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-scala.md -->
 # Core Conventions Scala
 
-Language:             {{ language or "e.g., Scala 3.4" }}
-Runtime:              {{ runtime or "e.g., JVM 21" }}
+Language:             Scala{{ (" " + runtime) if runtime else "" }}
 Build tool:           {{ build_tool | join_values or "e.g., sbt, mill" }}
 Linter:               {{ linter | join_values or "e.g., Scalafix, WartRemover" }}
 {% if formatter %}Formatter:           {{ formatter | join_values }}

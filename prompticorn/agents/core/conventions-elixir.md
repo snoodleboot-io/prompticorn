@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-elixir.md -->
 # Core Conventions Elixir
 
-Language:             {{ language or "e.g., Elixir 1.15+" }}
-Runtime:              {{ runtime or "e.g., OTP 26" }}
+Language:             Elixir{{ (" " + runtime) if runtime else "" }}
 {% if package_manager %}Package Manager:      {{ package_manager | join_values }}
 {% endif %}Linter:               {{ linter | join_values or "e.g., Credo, Dialyxir" }}
 {% if formatter %}Formatter:           {{ formatter | join_values }}

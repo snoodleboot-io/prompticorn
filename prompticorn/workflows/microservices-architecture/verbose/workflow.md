@@ -5,117 +5,104 @@ description: Design microservices systems
 
 ## Purpose
 
-This workflow provides comprehensive guidance for design microservices systems. It ensures teams follow best practices, consider trade-offs, and make informed decisions.
+Microservices trade simple code for operational complexity, in return for independent delivery and scaling. This workflow helps decide whether that trade pays off, then design service boundaries, data ownership, communication and operations so that it does.
 
 ## When to Use This Workflow
 
-Use this workflow when:
-- Starting a new initiative in this domain
-- Making architectural decisions
-- Redesigning existing systems
-- Optimizing current implementations
-- Onboarding teams to the domain
+- Deciding whether to split a monolith or build a new system as services.
+- Reviewing an existing service landscape that has become slow to change.
+- Defining a new service and where it fits.
+- Planning an incremental extraction.
 
-## Workflow Steps
+## Phase 1: Decide whether to split
 
-### Phase 1: Planning & Analysis
-- Define goals and constraints
-- Understand business requirements
-- Identify technical requirements
-- Document assumptions
+1. Write down the concrete pain: teams blocked on each other's releases, one component needing much more scale, a part of the system that must stay up when another fails, or different technology needs.
+2. Check the preconditions. You need automated deployment, monitoring, a team able to run production services, and clear ownership. Without them, services multiply failures.
+3. Consider a modular monolith first: enforced module boundaries inside one deployable unit. It captures much of the benefit at a fraction of the cost and can be split later.
+4. Record the decision and the evidence in a short architecture decision record.
 
-### Phase 2: Design & Evaluation
-- Identify viable options
-- Evaluate each option against requirements
-- Document pros/cons for each
-- Select the best approach
-- Design the implementation
+## Phase 2: Discover boundaries
 
-### Phase 3: Implementation
-- Create implementation plan
-- Set up development environment
-- Implement the solution
-- Follow coding standards
-- Maintain documentation
+1. Run an event-storming or domain-mapping session with the people who know the business. Identify aggregates, commands, events and the language each group uses.
+2. Draw bounded contexts where the same word means different things (an "order" in sales versus fulfilment). Each context is a candidate service.
+3. Map team ownership. A service should fit within one team's ability to understand and operate it.
+4. Test each candidate boundary.
+   - Can it change without coordinating releases with another service?
+   - Does it own the data it needs to answer most of its requests?
+   - Does a typical business operation touch one service, or five?
+5. Merge candidates that always change together. Splitting later is easier than merging later.
 
-### Phase 4: Testing & Validation
-- Develop test strategy
-- Write tests
-- Execute testing
-- Validate against requirements
-- Performance testing
-- Security testing
+## Phase 3: Define data ownership
 
-### Phase 5: Deployment & Rollout
-- Plan deployment strategy
-- Deploy to staging
-- Conduct UAT
-- Deploy to production
-- Monitor deployment
-- Rollback plan if needed
+1. Give each piece of data exactly one writing service.
+2. Forbid cross-service database access. If another service needs the data, expose an API or publish events.
+3. Accept duplication of read data. A service may keep a local copy of reference data updated from events, with a defined staleness limit.
+4. Plan reporting separately: stream events or change data capture into an analytics store rather than joining across service databases.
 
-### Phase 6: Operations & Monitoring
-- Monitor system health
-- Track metrics
-- Handle incidents
-- Plan optimization
-- Gather feedback
-- Continuous improvement
+## Phase 4: Choose communication styles
 
-## Key Concepts to Consider
+| Need | Style |
+|------|-------|
+| Caller needs an answer to continue | Synchronous request and response (HTTP/JSON, gRPC) |
+| Something happened that others may react to | Asynchronous events on a broker |
+| Work that can happen later | Queue with workers |
+| Many consumers need the same query | API gateway or backend-for-frontend aggregation |
 
-- service boundaries
-- communication patterns
-- data consistency
-- distributed tracing
+For each synchronous call set a timeout shorter than the caller's own timeout, bounded retries with exponential backoff and jitter, a circuit breaker and a fallback. Make writes idempotent with a request key, because retries and redelivery will happen.
 
-## Best Practices
+Version contracts. Add fields compatibly, deprecate before removing, and run consumer-driven contract tests in CI.
 
-- Document decisions with clear rationale
-- Involve stakeholders early
-- Test thoroughly before production
-- Plan for failure and rollback
-- Monitor and measure outcomes
-- Gather feedback and iterate
-- Share learnings with the team
+## Phase 5: Manage consistency
 
-## Common Pitfalls to Avoid
+1. Avoid distributed transactions. Design operations that span services as sagas, a sequence of local transactions with a compensating action for each step.
+2. Use the outbox pattern so a state change and its event are committed atomically, then published reliably.
+3. Make consumers idempotent and tolerant of out-of-order or duplicate events.
+4. Define in the business terms what a user sees while a saga is incomplete.
 
-- Over-engineering for hypothetical scenarios
-- Ignoring operational complexity
-- Skipping testing or shortcuts
-- Poor documentation
-- Not involving the right stakeholders
-- Lack of monitoring and observability
-- No rollback plan
+## Phase 6: Build the platform floor
+
+Do this before the second service, not after the tenth.
+
+1. A standard build and deploy pipeline with automated tests and rollback.
+2. Health and readiness endpoints, and resource limits.
+3. Structured logs with a correlation id, metrics for latency, traffic, errors and saturation, and distributed tracing across calls.
+4. Service discovery or an ingress layer, secrets management and per-service identities with least privilege.
+5. A service catalog with owner, on-call contact, API docs and dependencies.
+
+## Phase 7: Migrate incrementally
+
+1. Pick a first candidate with clear boundaries and low coupling.
+2. Place a routing layer in front of the monolith, extract the capability behind the same interface, and shift traffic gradually while comparing results.
+3. Move the data last, using dual writes or change data capture with verification, then remove the old code path.
+4. Repeat only after the first extraction is stable and the team has measured the gain.
 
 ## Success Criteria
 
-- Requirements are fully met
-- Trade-offs are explicit and documented
-- Team understands and supports the approach
-- Solution is maintainable and scalable
-- Performance meets targets
-- Security requirements are satisfied
-- Monitoring and alerting are in place
-- Documentation is complete
-- Team is trained and confident
+- The decision to split is documented with the problem it solves.
+- Each service has an owning team, its own data store and a versioned contract.
+- A single service can be deployed on its own, and contract tests run in CI.
+- A trace shows one request across every service it touches.
+- Fault injection or a dependency outage shows graceful degradation, not a cascade.
+- Distributed operations have defined compensation and are idempotent.
 
-## Integration Points
+## Common Pitfalls
 
-- Connect with related workflows
-- Ensure consistency with other systems
-- Plan for future scalability
-- Consider organizational standards
+- A distributed monolith: lockstep releases, shared libraries carrying business logic and deep synchronous chains.
+- Sharing a database "temporarily" and never stopping.
+- Too many tiny services, each needing its own pipeline, alerts and on-call knowledge.
+- Treating the network as reliable: no timeouts, unbounded retries causing retry storms.
+- Breaking API changes released without consumer awareness.
+- Expecting to debug without tracing and correlation ids.
+- Starting with microservices before the domain is understood, which fixes wrong boundaries in network calls.
 
-## Tools & Technologies
+## Related
 
-Varies by specific workflow - consult the subagents for domain-specific tool recommendations.
+Pair with an API design workflow for contracts, and with disaster recovery and observability workflows for the platform floor.
 
-## Review & Iteration
+## Deliverables
 
-- Plan regular reviews
-- Monitor metrics over time
-- Gather team feedback
-- Plan optimization efforts
-- Update documentation as needed
+- An architecture decision record for the split, including alternatives considered.
+- A context map with services, owners, data stores and the dependency direction between them.
+- API and event contracts with versions and consumer tests.
+- The platform checklist with each item marked done or planned.
+- An extraction plan with traffic shifting steps and a rollback for each.

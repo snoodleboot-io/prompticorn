@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-clojure.md -->
 # Core Conventions Clojure
 
-Language:             {{ language or "e.g., Clojure 1.12" }}
-Runtime:              {{ runtime or "e.g., JVM" }}
+Language:             Clojure{{ (" " + runtime) if runtime else "" }}
 Build tool:           {{ build_tool | join_values or "e.g., deps.edn, Leiningen" }}
 Linter:               {{ linter | join_values or "e.g., eastwood, clj-kondo" }}
 Formatter:           {{ formatter | join_values or "e.g., cljfmt" }}

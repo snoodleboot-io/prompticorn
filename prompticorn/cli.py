@@ -316,11 +316,7 @@ def _ask_language_questions_for_folder(spec: dict[str, Any]) -> dict[str, Any]:
     Raises:
         QuestionPipelineError: If questions cannot be loaded for the language
     """
-    from prompticorn.questions.language import (
-        QuestionPipelineError,
-        get_fungible_questions,
-        get_language_questions,
-    )
+    from prompticorn.questions.language import get_fungible_questions, get_language_questions
     from prompticorn.ui._selector import select_option_with_explain
 
     spec.get("folder", "")
@@ -334,12 +330,10 @@ def _ask_language_questions_for_folder(spec: dict[str, Any]) -> dict[str, Any]:
     # click.secho(f"  Configuring: {folder_path} ({language})", bold=True)
     # click.echo("-" * 60)
 
-    # Get language-specific questions
-    try:
-        questions = get_language_questions(language)
-    except QuestionPipelineError:
-        # If no questions defined for this language, skip
-        return spec
+    # A language with no pipeline yields an empty list; a pipeline that names a
+    # class that cannot be loaded raises QuestionPipelineError, which is left to
+    # propagate so monorepo init fails exactly as single-language init does.
+    questions = get_language_questions(language)
 
     # Ask the core questions, then the fungible (per-folder) ones keyed by this
     # folder's type/subtype (e.g. "backend/api"), through the same runner the
@@ -347,11 +341,8 @@ def _ask_language_questions_for_folder(spec: dict[str, Any]) -> dict[str, Any]:
     run_questions(questions, spec, language, select_option_with_explain)
 
     fungible_type_key = f"{spec.get('type', '')}/{spec.get('subtype', '')}"
-    try:
-        fungible_questions = get_fungible_questions(language, fungible_type_key)
-    except QuestionPipelineError:
-        # If fungible questions cannot be loaded for this folder type, skip
-        fungible_questions = []
+    # No fungible entry for this folder type yields an empty list; a broken one raises.
+    fungible_questions = get_fungible_questions(language, fungible_type_key)
 
     run_questions(fungible_questions, spec, language, select_option_with_explain)
 
@@ -1501,6 +1492,7 @@ def build_command(frozen: bool):
         prompticorn build --frozen
     """
     from prompticorn.lockfile import ExitCode, LockService
+    from prompticorn.lockfile.atomic_apply import AtomicApply
 
     config = _require_config()
     root = Path(".")
@@ -1518,17 +1510,43 @@ def build_command(frozen: bool):
         click.secho(f"Error: Unknown tool: {tool}", fg="red")
         raise click.Abort()
 
-    click.secho(f"\n  Generating {tool} configuration...", bold=True)
+    # One transaction for the generated tree, the resolution trace and the lock
+    # (PRO-207). Decisions that end the run (frozen, suspicious drift, an
+    # unusable lock) are taken inside it but acted on after it, because leaving
+    # the block by SystemExit would be read as a failure and roll the tree back.
+    tracked = (*_output_paths_for(tool), ConfigHandler.DEFAULT_CONFIG_DIR.name)
     try:
-        for action in builder.build(root, config=config, dry_run=False):
-            click.echo(f"    {action}")
+        with AtomicApply(root, tracked) as transaction:
+            if transaction.recovered:
+                click.secho(
+                    "\n  A previous run was interrupted; its changes were rolled back first.",
+                    fg="yellow",
+                    err=True,
+                )
+            click.secho(f"\n  Generating {tool} configuration...", bold=True)
+            for action in builder.build(root, config=config, dry_run=False):
+                click.echo(f"    {action}")
+            outcome = LockService.inspect(
+                root, config, _utc_now(), _output_paths_for(tool), honour_lock=frozen
+            )
+            will_relock = (
+                outcome.had_existing_lock
+                and not outcome.is_unusable
+                and not outcome.is_unavailable
+                and not outcome.report.is_clean
+                and not frozen
+                and not outcome.report.has_suspicious_drift
+            )
+            if will_relock:
+                transaction.stage_all(LockService.prepare(root, outcome.resolved))
+            transaction.commit()
     except Exception as exc:
-        click.secho(f"\n  Error building configuration: {exc}", fg="red", err=True)
+        click.secho(
+            f"\n  Error building configuration: {exc}\n  Nothing was changed.",
+            fg="red",
+            err=True,
+        )
         raise click.Abort() from exc
-
-    outcome = LockService.inspect(
-        root, config, _utc_now(), _output_paths_for(tool), honour_lock=frozen
-    )
 
     if outcome.is_unusable:
         click.secho(f"\n✗ {outcome.unusable_reason}", fg="red", err=True)
@@ -1577,7 +1595,6 @@ def build_command(frozen: bool):
         )
         sys.exit(ExitCode.DRIFT)
 
-    LockService.write(root, outcome.resolved)
     click.secho(f"\n✓ Updated {LockService.lock_path(root)}", fg="yellow")
     sys.exit(ExitCode.CLEAN)
 
@@ -1621,7 +1638,8 @@ def status_command():
     Usage:
         prompticorn status
     """
-    from prompticorn.store import InstallIndex, InstallRecorder, home
+    from prompticorn.store import InstallIndex, home
+    from prompticorn.store.install_recorder import InstallRecorder
 
     root = Path(".")
     click.echo(f"\n  Store:   {home()}")

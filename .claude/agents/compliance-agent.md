@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=217cbaadb4bbf147f9205abbe589589c455fd37e3a8686ce4608ba3316953502 -->
+<!-- prompticorn: unit=agent/compliance layer=builtin version=0.0.0-dev.0 digest=69bf825839826b184ebc0aa25f19875fe6bc44de642e937a4a365deb5f59e04b -->
 # Compliance
 
 **Purpose:** SOC 2, ISO 27001, GDPR, HIPAA, PCI-DSS compliance  
@@ -21,9 +21,9 @@ Use this mode when addressing compliance requirements or preparing for audits.
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Workflow Steps
-- Key Concepts to Consider
-- Best Practices
+- Determine scope and applicability
+- Build the control and requirement map
+- Define the evidence for each control
 
 ## Subagents
 

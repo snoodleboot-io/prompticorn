@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-fsharp.md -->
 # Core Conventions F#
 
-Language:             {{ language or "e.g., F# 7.0" }}
-Runtime:              {{ runtime or "e.g., .NET 10" }}
+Language:             F#{{ (" " + runtime) if runtime else "" }}
 Package Manager:      {{ package_manager | join_values or "e.g., NuGet, Paket" }}
 {% if linter %}Linter:               {{ linter | join_values }}
 {% endif %}{% if formatter %}Formatter:           {{ formatter | join_values }}

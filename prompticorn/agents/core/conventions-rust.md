@@ -2,8 +2,7 @@
 {%- import 'macros/testing_sections.jinja2' as testing -%}
 # Core Conventions Rust
 
-Language:             {{ language or "e.g., Rust 1.97" }}
-Runtime:              {{ runtime or "e.g., Native, WASM" }}
+Language:             Rust{{ (" " + runtime) if runtime else "" }}
 Package Manager:      {{ package_manager | join_values or "e.g., Cargo" }}
 Linter:               {{ linter | join_values or "e.g., Clippy" }}
 Formatter:           {{ formatter | join_values or "e.g., rustfmt" }}

@@ -5,117 +5,101 @@ description: Implement effective caching layers
 
 ## Purpose
 
-This workflow provides comprehensive guidance for implement effective caching layers. It ensures teams follow best practices, consider trade-offs, and make informed decisions.
+A cache trades correctness for speed. The work is deciding how much staleness is acceptable, where to place the cache, and how entries die. This workflow gets a cache in place that is measurable, safe, and recoverable.
 
 ## When to Use This Workflow
 
-Use this workflow when:
-- Starting a new initiative in this domain
-- Making architectural decisions
-- Redesigning existing systems
-- Optimizing current implementations
-- Onboarding teams to the domain
+- A read path is too slow or too costly for the load
+- Origin or database load is dominated by repeated reads
+- Introducing a CDN, shared cache service, or in-process cache
+- Diagnosing stale data or cache-related incidents
 
-## Workflow Steps
+## Step 1: Establish the need with data
 
-### Phase 1: Planning & Analysis
-- Define goals and constraints
-- Understand business requirements
-- Identify technical requirements
-- Document assumptions
+1. Identify the targets: endpoints or queries by p95/p99 latency, call volume, and cost.
+2. Estimate the repeat rate: what fraction of requests ask for data already requested recently? A low repeat rate means a cache will not help.
+3. Record the baseline: latency, origin load, and error rate. You will compare against it.
+4. Consider alternatives first: an index, a query fix, or a precomputed table may remove the need.
 
-### Phase 2: Design & Evaluation
-- Identify viable options
-- Evaluate each option against requirements
-- Document pros/cons for each
-- Select the best approach
-- Design the implementation
+## Step 2: Classify the data
 
-### Phase 3: Implementation
-- Create implementation plan
-- Set up development environment
-- Implement the solution
-- Follow coding standards
-- Maintain documentation
+For each candidate, answer:
 
-### Phase 4: Testing & Validation
-- Develop test strategy
-- Write tests
-- Execute testing
-- Validate against requirements
-- Performance testing
-- Security testing
+| Question | Why it matters |
+|----------|----------------|
+| Is it the same for every user? | Shared entries are safe and efficient; per-user entries multiply memory and risk leaks |
+| How often does it change, and who changes it? | Drives TTL and invalidation design |
+| What does serving stale data cost? | Defines the staleness budget |
+| How big is each entry and how many are there? | Sets memory and eviction needs |
+| How expensive is a miss? | Determines stampede protection need |
 
-### Phase 5: Deployment & Rollout
-- Plan deployment strategy
-- Deploy to staging
-- Conduct UAT
-- Deploy to production
-- Monitor deployment
-- Rollback plan if needed
+## Step 3: Choose the layer
 
-### Phase 6: Operations & Monitoring
-- Monitor system health
-- Track metrics
-- Handle incidents
-- Plan optimization
-- Gather feedback
-- Continuous improvement
+- **Client and CDN:** public, identical responses. Control with Cache-Control, ETag or Last-Modified, and surrogate keys for purge. Use `private` or `no-store` for personalized or sensitive responses.
+- **Application in-process:** very fast, small hot sets, but each instance holds its own copy and invalidation does not propagate.
+- **Shared cache service:** one copy for all instances, survives deploys, but adds a network hop and a dependency.
+- **Database or materialized layer:** precomputed aggregates and read replicas for query-shaped reads.
 
-## Key Concepts to Consider
+Combine layers when useful, and record who owns freshness at each one.
 
-- cache invalidation
-- multi-level caching
-- distributed caching
-- cache patterns
+## Step 4: Design keys and values
 
-## Best Practices
+- Key = namespace + entity + every input that affects the output (tenant, user or role if the result varies, parameters, locale, schema version).
+- Include a version component so a deploy that changes the value shape can roll over cleanly.
+- Keep values small and serializable in a stable format; avoid caching mutable objects by reference.
+- Never cache authorization decisions longer than the permission-change latency you can accept.
 
-- Document decisions with clear rationale
-- Involve stakeholders early
-- Test thoroughly before production
-- Plan for failure and rollback
-- Monitor and measure outcomes
-- Gather feedback and iterate
-- Share learnings with the team
+## Step 5: Choose the read/write pattern
 
-## Common Pitfalls to Avoid
+- **Cache-aside:** read cache, on miss load from source and store. Simple and the usual default.
+- **Read-through:** the cache layer loads on miss; fewer places to get it wrong.
+- **Write-through:** write to the cache and source together; reads stay fresh, writes slower.
+- **Write-behind:** buffer writes to the source; fast but risks loss on failure, so use only where loss is tolerable.
+- Negative caching: cache "not found" briefly to absorb repeated misses.
 
-- Over-engineering for hypothetical scenarios
-- Ignoring operational complexity
-- Skipping testing or shortcuts
-- Poor documentation
-- Not involving the right stakeholders
-- Lack of monitoring and observability
-- No rollback plan
+## Step 6: Define expiry and invalidation
+
+1. Give every entry a TTL, even if you also invalidate. It bounds the damage of a missed purge.
+2. Add jitter so many keys do not expire together.
+3. On writes, delete (rather than update) the affected keys, or publish an invalidation event for other instances and layers.
+4. Use stale-while-revalidate where serving slightly old data during refresh is acceptable.
+5. Document, per cache, the staleness bound a reader can observe.
+
+## Step 7: Protect against failure modes
+
+- **Stampede:** coalesce concurrent misses for a key so one request reloads; use locks or single-flight, and a short lock timeout.
+- **Cache outage:** timeouts and circuit breakers; fall back to the source at a throttled rate so the source does not collapse.
+- **Cold start:** warm hot keys before shifting traffic, or ramp traffic.
+- **Memory pressure:** set a max size and an eviction policy (LRU or LFU) suited to your access pattern.
+- **Poisoning:** do not cache error responses with long TTLs.
+
+## Step 8: Verify and observe
+
+1. Test that behavior is correct with the cache empty, full, and down.
+2. Test invalidation: write, then read, and confirm the update is visible within the bound.
+3. Test isolation: two users or tenants never receive each other's entries.
+4. Monitor hit ratio, miss latency, evictions, memory, and the age of served entries; alert on sudden drops in hit ratio.
+5. Compare to the Step 1 baseline and keep the cache only if it earns its complexity.
 
 ## Success Criteria
 
-- Requirements are fully met
-- Trade-offs are explicit and documented
-- Team understands and supports the approach
-- Solution is maintainable and scalable
-- Performance meets targets
-- Security requirements are satisfied
-- Monitoring and alerting are in place
-- Documentation is complete
-- Team is trained and confident
+- [ ] Improvement over the recorded baseline is shown with numbers
+- [ ] Each cache has a documented key, TTL, invalidation path, and staleness bound
+- [ ] Tests confirm correctness with the cache empty and unavailable
+- [ ] Cross-user and cross-tenant leakage tests pass
+- [ ] Hit ratio, evictions, and memory are on a dashboard with an alert
 
-## Integration Points
+## Common Pitfalls
 
-- Connect with related workflows
-- Ensure consistency with other systems
-- Plan for future scalability
-- Consider organizational standards
+- Caching before profiling, then caching the wrong thing.
+- Keys that omit a varying input, serving one user's data to another.
+- Relying on invalidation alone with no TTL.
+- Synchronized expiry causing load spikes.
+- Treating the cache as a source of truth.
+- Layered caches with no owner for freshness, producing unexplainable stale reads.
 
-## Tools & Technologies
+## Related Workflows
 
-Varies by specific workflow - consult the subagents for domain-specific tool recommendations.
-
-## Review & Iteration
-
-- Plan regular reviews
-- Monitor metrics over time
-- Gather team feedback
-- Plan optimization efforts
-- Update documentation as needed
+- database-selection for choosing storage with built-in read scaling
+- api-design for HTTP cache semantics in contracts
+- performance for finding the bottleneck first

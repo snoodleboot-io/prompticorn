@@ -12,6 +12,8 @@ from prompticorn.agent_registry.registry import Registry
 from prompticorn.artifact.package_version import bundled_version
 from prompticorn.builders.agents_md import generate_agents_md
 from prompticorn.builders.base import BuildOptions
+from prompticorn.builders.capabilities import enforce, resolve_builder
+from prompticorn.builders.capability_usage import content_features
 from prompticorn.builders.claude_md import (
     NO_PERSONA_LABEL,
     UNIVERSAL_ONLY_LABEL,
@@ -342,6 +344,8 @@ class PromptBuilder:
                 # names the offending file and the layer it came from.
                 actions.append(f"⚠ Persona filtering failed ({e}), building all agents")
 
+        self._enforce_content_capabilities(all_agents, language)
+
         # Collect all unique skills from all agents (including subagents)
         all_skills_written = set()
         all_files_written = set()  # Track unique files for Claude deduplication
@@ -392,6 +396,19 @@ class PromptBuilder:
             except Exception as e:
                 _never_swallow(e)
                 actions.append(f"✗ Failed to write shared workflows: {e}")
+
+        # Cline: each skill's reference goes into the file once, after the
+        # shared workflows, and agent blocks list skills by name (PRO-200).
+        if self.layout.shares_skills and not dry_run:
+            try:
+                shared_files = self.builder.write_shared_skills(
+                    output, self._shared_skill_names(all_agents, language)
+                )
+                emitted.update(shared_files)
+                actions.extend([f"✓ {f}" for f in shared_files if f not in rules_files_written])
+            except Exception as e:
+                _never_swallow(e)
+                actions.append(f"✗ Failed to write shared skills: {e}")
 
         # Build each top-level agent (skip subagents, they're included in parent)
         for agent_name, agent in all_agents.items():
@@ -732,6 +749,31 @@ class PromptBuilder:
             names.update(dict.fromkeys(self._filter_agent_for_language(agent, language).workflows))
         return list(names)
 
+    def _enforce_content_capabilities(self, all_agents: dict[str, Agent], language: str | None):
+        """Apply the degradation policy to skills, workflows and rules this target drops.
+
+        Agent-level features are enforced inside each builder's ``build()``; this
+        covers the content the layouts drop without asking the builder. Runs on
+        dry runs too, so a ``fail`` policy stops the build before any write.
+        """
+        key = resolve_builder(self.builder.get_tool_name())
+        if key is None:
+            return
+        used = content_features(
+            all_agents,
+            lambda name, agent: self._filter_agent_for_language(agent, language, agent_name=name),
+        )
+        enforce(key, used)
+
+    def _shared_skill_names(self, all_agents: dict[str, Agent], language: str | None) -> list[str]:
+        """Distinct skills across the top-level agents, in first-use order (PRO-200)."""
+        names: dict[str, None] = {}
+        for agent_name, agent in all_agents.items():
+            if "/" in agent_name:
+                continue
+            names.update(dict.fromkeys(self._filter_agent_for_language(agent, language).skills))
+        return list(names)
+
     def _filter_agent_for_language(
         self, agent: Agent, language: str | None, agent_name: str | None = None
     ) -> Agent:
@@ -808,6 +850,7 @@ class PromptBuilder:
 
         # Create filtered copy of agent
         filtered = Agent(
+            ir_version=agent.ir_version,
             name=agent.name,
             description=agent.description,
             mode=agent.mode,
@@ -860,6 +903,7 @@ class PromptBuilder:
         workflows_set = set(workflows)
 
         filtered = Agent(
+            ir_version=subagent.ir_version,
             name=subagent.name,
             description=subagent.description,
             mode=subagent.mode,

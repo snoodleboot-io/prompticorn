@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import sqlite3
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 # Every statement runs inside one transaction per migration step, so a killed
 # process leaves the database at the previous version rather than half-migrated.
@@ -77,6 +77,17 @@ _MIGRATIONS: tuple[tuple[int, tuple[str, ...]], ...] = (
             """,
         ),
     ),
+    (
+        # PRO-208: ``profile list`` shows each profile's description, which comes
+        # from the profile file and so stays rebuildable. Existing rows were
+        # written without it, so they are dropped here; the next read misses and
+        # refreshes them from the files rather than believing an empty column.
+        3,
+        (
+            "ALTER TABLE profiles ADD COLUMN description TEXT NOT NULL DEFAULT ''",
+            "DELETE FROM profiles",
+        ),
+    ),
 )
 
 # The tables the profile index owns, so it can be repaired without touching the
@@ -109,9 +120,21 @@ def migrate(connection: sqlite3.Connection) -> int:
     for target, statements in _MIGRATIONS:
         if target <= version:
             continue
-        with connection:
-            for statement in statements:
-                connection.execute(statement)
-            connection.execute(f"PRAGMA user_version = {target}")
-        version = target
+        # Take the write lock *before* re-reading the version. Two processes
+        # opening a fresh database both see version 0; without this, both run
+        # every step, and a step that is not idempotent (PRO-208's ALTER TABLE)
+        # fails in the second process, whose repair then wipes rows the first
+        # had already written.
+        connection.execute("BEGIN IMMEDIATE")
+        try:
+            version = current_version(connection)
+            if target > version:
+                for statement in statements:
+                    connection.execute(statement)
+                connection.execute(f"PRAGMA user_version = {target}")
+                version = target
+            connection.execute("COMMIT")
+        except BaseException:
+            connection.execute("ROLLBACK")
+            raise
     return version

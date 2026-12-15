@@ -28,6 +28,10 @@ See `docs/reference/`:
 - [API_REFERENCE.reference.md](./reference/API_REFERENCE.reference.md)
 - [TOOL_CONFIGURATION_EXAMPLES.reference.md](./reference/TOOL_CONFIGURATION_EXAMPLES.reference.md)
 - [DIRECTORY_STRUCTURE.reference.md](./reference/DIRECTORY_STRUCTURE.reference.md)
+- [CAPABILITY_MATRIX.reference.md](./reference/CAPABILITY_MATRIX.reference.md) - what each builder can express
+- [IR_VERSIONING.reference.md](./reference/IR_VERSIONING.reference.md) - IR version format and compatibility policy
+- [ARTIFACT_PUBLISHING.reference.md](./reference/ARTIFACT_PUBLISHING.reference.md) - authoring and publishing artifacts
+- [RESOLUTION_TRACE.reference.md](./reference/RESOLUTION_TRACE.reference.md) - the resolution.json format
 
 ### 🏗️ Design Decisions & Architecture
 See `docs/design/`:

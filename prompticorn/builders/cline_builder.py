@@ -14,7 +14,9 @@ from prompticorn.builders.single_file_preamble import (
     core_sections,
     language_sections,
     render_section,
+    shared_skills_section,
     shared_workflows_section,
+    skill_references,
     workflow_references,
     write_preamble,
 )
@@ -40,9 +42,7 @@ class ClineBuilder(Builder):
 
         ## Skills
 
-        ### Skill: skill-name
-        Description of when and how to use this skill.
-        Invoke by: use_skill skill-name
+        - `skill-name`   (invocation is defined once under "Shared Skills")
 
         ## Workflows
 
@@ -185,6 +185,31 @@ class ClineBuilder(Builder):
             output_dir, ".clinerules", shared_workflows_section(workflow_names, variant)
         )
 
+    def write_shared_skills(self, output_dir: Path, skill_names: list[str]) -> list[str]:
+        """Append every skill's invocation reference to ``.clinerules``, once.
+
+        Runs after the shared workflows and before any agent block, so each
+        skill appears once and the agent blocks list them by name (PRO-200).
+
+        Args:
+            output_dir: Root output directory.
+            skill_names: Distinct skill names used by the built agents.
+
+        Returns:
+            ``[".clinerules"]`` when a section was written, else ``[]``.
+        """
+        return append_section(
+            output_dir,
+            ".clinerules",
+            shared_skills_section(skill_names, self._skill_invocation),
+        )
+
+    @staticmethod
+    def _skill_invocation(skill: str) -> str:
+        """The ``use_skill`` line for one skill (skill name in snake_case)."""
+        skill_key = skill.lower().replace(" ", "_").replace("-", "_")
+        return f"Invoke by: `use_skill {skill_key}`"
+
     def validate(self, agent: Agent) -> list[str]:
         """Validate an Agent IR model for Cline.
 
@@ -270,29 +295,20 @@ class ClineBuilder(Builder):
         return "\n".join(lines)
 
     def _format_skills_section(self, skill_names: list[str]) -> str:
-        """Format skills section with use_skill invocation pattern.
+        """Format the agent's skills as a list of names.
+
+        The invocation reference is written once, in the shared section ahead
+        of the agent blocks, by ``write_shared_skills`` (PRO-200).
 
         Args:
             skill_names: List of skill names from agent
 
         Returns:
-            Formatted markdown section with use_skill instructions
+            Formatted markdown section referencing each skill by name
         """
-        lines = ["## Skills", ""]
-        lines.append("The following skills are available. Use them by calling use_skill::")
-        lines.append("")
-
-        # Add each skill with use_skill invocation pattern
-        if skill_names:
-            for skill in skill_names:
-                # Convert skill name to snake_case if needed
-                skill_key = skill.lower().replace(" ", "_").replace("-", "_")
-                lines.append(f"### Skill: {skill}")
-                lines.append("")
-                lines.append(f"Invoke by: `use_skill {skill_key}`")
-                lines.append("")
-
-        return "\n".join(lines)
+        return skill_references(
+            skill_names, "Invoke a skill by calling `use_skill skill_name` (name in snake_case)."
+        )
 
     def _format_workflows_section(self, workflow_names: list[str]) -> str:
         """Format the agent's workflows as a list of names.

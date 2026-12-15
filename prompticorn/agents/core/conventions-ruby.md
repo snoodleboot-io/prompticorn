@@ -2,8 +2,7 @@
 {%- import 'macros/testing_sections.jinja2' as testing -%}
 # Core Conventions Ruby
 
-Language:             {{ language or "e.g., Ruby 3.3" }}
-Runtime:              {{ runtime or "e.g., MRI, JRuby" }}
+Language:             Ruby{{ (" " + runtime) if runtime else "" }}
 Package Manager:      {{ package_manager | join_values or "e.g., Bundler" }}
 Linter:               {{ linter | join_values or "e.g., RuboCop" }}
 Formatter:           {{ formatter | join_values or "e.g., RuboCop, Standard" }}

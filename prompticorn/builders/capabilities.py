@@ -73,6 +73,7 @@ MATRIX: Final[dict[str, dict[Feature, Capability]]] = {
         Feature.AGENTS: Capability(_P, "concatenated into .clinerules"),
         Feature.SKILLS: Capability(_S, ".cline/skills/"),
         Feature.RULES: Capability(_P, "single .clinerules file"),
+        Feature.WORKFLOWS: Capability(_P, "inlined once into .clinerules under Shared Workflows"),
         Feature.ROOT_INSTRUCTIONS: Capability(_S, "AGENTS.md"),
         Feature.TOOL_RESTRICTIONS: Capability(_P, "listed in prose, not enforced"),
     },
@@ -80,6 +81,7 @@ MATRIX: Final[dict[str, dict[Feature, Capability]]] = {
         Feature.AGENTS: Capability(_P, "concatenated into .cursorrules"),
         Feature.SKILLS: Capability(_S, ".cursor/skills/"),
         Feature.RULES: Capability(_P, "single .cursorrules file"),
+        Feature.WORKFLOWS: Capability(_P, "inlined once into .cursorrules under Shared Workflows"),
         Feature.ROOT_INSTRUCTIONS: Capability(_S, "AGENTS.md"),
         Feature.TOOL_RESTRICTIONS: Capability(_P, "listed in prose, not enforced"),
     },
@@ -87,6 +89,9 @@ MATRIX: Final[dict[str, dict[Feature, Capability]]] = {
         Feature.AGENTS: Capability(_P, "concatenated into copilot-instructions.md"),
         Feature.SKILLS: Capability(_S, ".github/skills/"),
         Feature.RULES: Capability(_P, "single copilot-instructions.md file"),
+        Feature.WORKFLOWS: Capability(
+            _P, "inlined once into copilot-instructions.md under Shared Workflows"
+        ),
         Feature.GLOB_SCOPED_RULES: Capability(_S, "applyTo frontmatter"),
         Feature.ROOT_INSTRUCTIONS: Capability(_S, "AGENTS.md"),
         Feature.TOOL_RESTRICTIONS: Capability(_P, "listed in prose, not enforced"),

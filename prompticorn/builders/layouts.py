@@ -57,6 +57,9 @@ class ToolLayout:
     #: Whether the builder writes each workflow's text once into a single
     #: output file, ahead of agent blocks that list workflows by name (PRO-192).
     shares_workflows: bool = False
+    #: Whether the builder writes each skill's reference once into a single
+    #: output file, ahead of agent blocks that list skills by name (PRO-200).
+    shares_skills: bool = False
     #: Whether the root doc is CLAUDE.md (True) or AGENTS.md (False).
     emits_claude_md: bool = False
     #: Whether to emit the root AGENTS.md at all. False for tools that carry
@@ -122,6 +125,8 @@ class ClineLayout(ToolLayout):
     writes_rules = True
     # write_shared_workflows then adds each workflow's text once (PRO-192).
     shares_workflows = True
+    # write_shared_skills adds each skill's reference once (PRO-200).
+    shares_skills = True
 
     def write_agent(
         self, output: Path, agent_name: str, content: str | dict[str, Any]

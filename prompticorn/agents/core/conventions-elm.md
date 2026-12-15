@@ -1,8 +1,7 @@
 <!-- path: prompticorn/prompts/agents/core/core-conventions-elm.md -->
 # Core Conventions Elm
 
-Language:             {{ language or "e.g., Elm 0.19" }}
-Runtime:              {{ runtime or "e.g., Browser, Node.js" }}
+Language:             Elm{{ (" " + runtime) if runtime else "" }}
 {% if package_manager %}Package Manager:      {{ package_manager | join_values }}
 {% endif %}{% if linter %}Linter:               {{ linter | join_values }}
 {% endif %}{% if formatter %}Formatter:           {{ formatter | join_values }}

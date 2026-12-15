@@ -2,8 +2,7 @@
 {%- import 'macros/testing_sections.jinja2' as testing -%}
 # Core Conventions Python
 
-Language:             {{ language or "e.g., Python 3.14+" }}
-Runtime:              {{ runtime or "e.g., CPython 3.14, PyPy" }}
+Language:             {{ "Python (PyPy)" if runtime == "pypy" else ("Python" + ((" " + runtime) if runtime else "")) }}
 Package Manager:      {{ package_manager | join_values or "e.g., poetry, pip, uv" }}
 Linter:               {{ linter | join_values or "e.g., Ruff, flake8" }}
 Formatter:           {{ formatter | join_values or "e.g., Ruff, Black" }}
