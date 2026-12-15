@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/ai layer=builtin version=0.0.0-dev.0 digest=dc52f9c9768e3c0f4b663295426aaa7984f1f5b56cd4c02858219770d7e13acd -->
+<!-- prompticorn: unit=agent/ai layer=builtin version=0.0.0-dev.0 digest=f9ae67a13d2b43cf0deefac62de11a7ee8f5fc32c8a70e120545a9cf363bc8d8 -->
 # Ai
 
 **Purpose:** Build LLM applications, RAG systems, agents, and evaluation harnesses  
@@ -39,9 +39,9 @@ This mode is distinct from `mlai`, which owns the classical ML lifecycle — tra
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Workflow Steps
-- Key Concepts to Consider
-- Best Practices
+- Establish consumers and use cases
+- Choose the API style
+- Model resources and operations
 
 ## Skills
 

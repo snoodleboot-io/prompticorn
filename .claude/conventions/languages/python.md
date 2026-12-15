@@ -1,8 +1,7 @@
-<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=c8cfd2f7c23b9e5a323e9dd28e745afcb00f5e40d97f76123675cbe4f1fb3d2b -->
+<!-- prompticorn: unit=generated/conventions layer=builtin version=0.0.0-dev.0 digest=e0f016a6858029643929e9a44044019ced3d7b07041cfff8ced4a83a5652a3e8 -->
 # Core Conventions Python
 
-Language:             python
-Runtime:              3.14
+Language:             Python 3.14
 Package Manager:      uv
 Linter:               ruff, pyright
 Formatter:           ruff

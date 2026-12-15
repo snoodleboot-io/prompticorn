@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=be7279428153354256f5eafe11d3883ace0e181a580bf10b90606146d0cd4b3b -->
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=a1e79fa9216a86b931663438ebfba80ff7285b528200db92142f279b92d0995e -->
 # Performance
 
 **Purpose:** Optimize application performance, identify bottlenecks, and implement benchmarking  
@@ -21,9 +21,9 @@ Use this mode when profiling applications, identifying performance bottlenecks, 
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Workflow Steps
-- Key Concepts to Consider
-- Best Practices
+- Establish the need with data
+- Classify the data
+- Choose the layer
 
 ## Subagents
 
