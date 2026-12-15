@@ -30,15 +30,15 @@ def _build(tool: str, out: Path):
     return [w for w in caught if issubclass(w.category, UnsupportedFeatureWarning)]
 
 
-# One builder per drop path: aider drops skills+workflows (omit), cline drops workflows (warn),
-# opencode drops skills (warn) and rules (omit).
+# One builder per drop path: aider drops skills+workflows (omit), opencode drops workflows and
+# skills (warn) and rules (omit). Cline is not one: it inlines workflows (PRO-192).
 @pytest.mark.unit
 @pytest.mark.parametrize(
     ("tool", "message"),
     [
         ("aider", "Skills omitted by aider"),
         ("opencode", "Skills not supported by opencode"),
-        ("cline", "Workflows / slash commands not supported by cline"),
+        ("opencode", "Workflows / slash commands not supported by opencode"),
         ("opencode", "Rule files omitted by opencode"),
     ],
 )
@@ -62,7 +62,7 @@ def test_warning_does_not_change_generated_files(tmp_path) -> None:
     ("tool", "feature"),
     [
         ("opencode", Feature.SKILLS),
-        ("cline", Feature.WORKFLOWS),
+        ("opencode", Feature.WORKFLOWS),
         ("opencode", Feature.RULES),
     ],
 )

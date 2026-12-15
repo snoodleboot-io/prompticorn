@@ -13,9 +13,9 @@ What each builder can express, and what happens when content asks for something 
 | Kilo CLI (`kilo-cli`) | yes | no | no | no | no | no | yes | no | no |
 | Kilo IDE (`kilo-ide`) | yes | yes | yes | yes | yes | no | yes | yes | yes |
 | Claude (`claude`) | yes | yes | yes | partial | yes | no | yes | no | no |
-| Cline (`cline`) | partial | no | yes | no | partial | no | yes | partial | no |
-| Cursor (`cursor`) | partial | no | yes | no | partial | no | yes | partial | no |
-| Copilot (`copilot`) | partial | no | yes | no | partial | yes | yes | partial | no |
+| Cline (`cline`) | partial | no | yes | partial | partial | no | yes | partial | no |
+| Cursor (`cursor`) | partial | no | yes | partial | partial | no | yes | partial | no |
+| Copilot (`copilot`) | partial | no | yes | partial | partial | yes | yes | partial | no |
 | Copilot Chat (`copilot-chat`) | yes | no | no | yes | yes | yes | no | no | no |
 | Roo Code (`roo`) | yes | no | yes | yes | no | no | yes | partial | no |
 | Junie (`junie`) | yes | no | yes | yes | no | no | yes | partial | no |
@@ -45,9 +45,9 @@ What each builder can express, and what happens when content asks for something 
 - **Kilo CLI** (`kilo-cli`): Agents: .opencode/agents/; Root AGENTS.md / CLAUDE.md: AGENTS.md
 - **Kilo IDE** (`kilo-ide`): Agents: .kilo/agents/; Subagents: .kilo/agents/<agent>/; Skills: .kilo/skills/; Workflows / slash commands: .kilo/commands/; Rule files: .kilo/rules/; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: agent frontmatter; Permissions: agent frontmatter
 - **Claude** (`claude`): Agents: .claude/agents/; Subagents: .claude/subagents/; Skills: .claude/skills/; Workflows / slash commands: written to .claude/workflows/, not the .claude/commands/ slash-command dir; Rule files: .claude/conventions/; Root AGENTS.md / CLAUDE.md: CLAUDE.md
-- **Cline** (`cline`): Agents: concatenated into .clinerules; Skills: .cline/skills/; Rule files: single .clinerules file; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: listed in prose, not enforced
-- **Cursor** (`cursor`): Agents: concatenated into .cursorrules; Skills: .cursor/skills/; Rule files: single .cursorrules file; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: listed in prose, not enforced
-- **Copilot** (`copilot`): Agents: concatenated into copilot-instructions.md; Skills: .github/skills/; Rule files: single copilot-instructions.md file; Glob-scoped rules: applyTo frontmatter; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: listed in prose, not enforced
+- **Cline** (`cline`): Agents: concatenated into .clinerules; Skills: .cline/skills/; Workflows / slash commands: inlined once into .clinerules under Shared Workflows; Rule files: single .clinerules file; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: listed in prose, not enforced
+- **Cursor** (`cursor`): Agents: concatenated into .cursorrules; Skills: .cursor/skills/; Workflows / slash commands: inlined once into .cursorrules under Shared Workflows; Rule files: single .cursorrules file; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: listed in prose, not enforced
+- **Copilot** (`copilot`): Agents: concatenated into copilot-instructions.md; Skills: .github/skills/; Workflows / slash commands: inlined once into copilot-instructions.md under Shared Workflows; Rule files: single copilot-instructions.md file; Glob-scoped rules: applyTo frontmatter; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: listed in prose, not enforced
 - **Copilot Chat** (`copilot-chat`): Agents: .github/agents/; Workflows / slash commands: .github/prompts/; Rule files: .github/instructions/; Glob-scoped rules: applyTo frontmatter
 - **Roo Code** (`roo`): Agents: .roomodes + .roo/rules-<mode>/; Skills: .roo/skills/; Workflows / slash commands: .roo/commands/; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: mapped to coarse mode groups
 - **Junie** (`junie`): Agents: .junie/agents/; Skills: .junie/skills/; Workflows / slash commands: .junie/commands/; Root AGENTS.md / CLAUDE.md: AGENTS.md; Tool restrictions: mapped to coarse tool groups
