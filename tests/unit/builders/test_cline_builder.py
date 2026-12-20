@@ -416,10 +416,11 @@ class TestClineBuilderMetadata:
         """Test supports_feature method."""
         builder = ClineBuilder()
         # Answers come from the declared capability matrix (PRO-114): Cline
-        # emits skills and lists tools, but has no workflow or subagent files.
+        # emits skills, lists tools and inlines workflows into .clinerules
+        # (PRO-192), but has no subagent files.
         assert builder.supports_feature("skills")
         assert builder.supports_feature("tools")
-        assert not builder.supports_feature("workflows")
+        assert builder.supports_feature("workflows")
         assert not builder.supports_feature("subagents")
 
 
@@ -624,5 +625,8 @@ class TestClineBuilderComparison:
         builder = ClineBuilder()
         result = builder._format_skills_section(["test-implementation"])
         assert "use_skill" in result
-        # This is Cline-specific pattern
-        assert "Invoke by: `use_skill" in result
+        # The per-skill invocation line is written once in the shared section
+        # (PRO-200), not in the agent block.
+        assert "Invoke by: `use_skill test_implementation`" in builder._skill_invocation(
+            "test-implementation"
+        )

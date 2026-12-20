@@ -1,117 +1,95 @@
-<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=810d23b387df44d7b77932e55eb3a802035a59ef3b36b0e8ffd9b596fab26beb -->
+<!-- prompticorn: unit=agent/performance layer=builtin version=0.0.0-dev.0 digest=24802a172d6e4aadd23b6f2a926292bcf12f76142ff3bf91152af6a1f87d33b5 -->
 ## Purpose
 
-This workflow provides comprehensive guidance for optimize frontend applications. It ensures teams follow best practices, consider trade-offs, and make informed decisions.
+Improve what users feel: how soon content appears, how soon it responds to input, and whether it stays still while loading. Every step is driven by a measurement, and every change is verified by measuring again.
 
 ## When to Use This Workflow
 
-Use this workflow when:
-- Starting a new initiative in this domain
-- Making architectural decisions
-- Redesigning existing systems
-- Optimizing current implementations
-- Onboarding teams to the domain
+- Users or analytics report slow loads or janky interaction.
+- A page fails a Core Web Vitals threshold.
+- A feature is about to add significant JavaScript, images or third-party scripts.
+- Bundle size or build output grew without anyone deciding it should.
 
-## Workflow Steps
+## Phase 1: Define what "fast" means
 
-### Phase 1: Planning & Analysis
-- Define goals and constraints
-- Understand business requirements
-- Identify technical requirements
-- Document assumptions
+1. Choose the metrics that map to user experience.
+   - Loading: Largest Contentful Paint (LCP) and Time to First Byte.
+   - Responsiveness: Interaction to Next Paint (INP) and Total Blocking Time in the lab.
+   - Stability: Cumulative Layout Shift (CLS).
+   - Weight: JavaScript, CSS and image bytes per route.
+2. Set a budget for each from competitor data or the published "good" thresholds, for the key routes, not the whole site.
+3. Fix the test conditions: a mid-range mobile CPU throttle, a slow 4G network profile, a cold cache and a warm cache run. Use the same conditions every time.
 
-### Phase 2: Design & Evaluation
-- Identify viable options
-- Evaluate each option against requirements
-- Document pros/cons for each
-- Select the best approach
-- Design the implementation
+## Phase 2: Baseline
 
-### Phase 3: Implementation
-- Create implementation plan
-- Set up development environment
-- Implement the solution
-- Follow coding standards
-- Maintain documentation
+1. Run a lab audit (Lighthouse, WebPageTest or your browser's performance panel) at least three times per route and take the median.
+2. If you collect real-user monitoring, read the 75th percentile per metric, split by device class. Lab and field disagree often, and field wins.
+3. Save the reports. A fix that has no "before" is an anecdote.
 
-### Phase 4: Testing & Validation
-- Develop test strategy
-- Write tests
-- Execute testing
-- Validate against requirements
-- Performance testing
-- Security testing
+## Phase 3: Diagnose
 
-### Phase 5: Deployment & Rollout
-- Plan deployment strategy
-- Deploy to staging
-- Conduct UAT
-- Deploy to production
-- Monitor deployment
-- Rollback plan if needed
+Work from the network inward.
 
-### Phase 6: Operations & Monitoring
-- Monitor system health
-- Track metrics
-- Handle incidents
-- Plan optimization
-- Gather feedback
-- Continuous improvement
+1. **Network waterfall.** Look for a slow first byte, long request chains, render-blocking CSS or scripts, unoptimized images, missing compression and missing cache headers.
+2. **Bundle composition.** Run your bundler's analyzer (webpack-bundle-analyzer, rollup-plugin-visualizer, source-map-explorer or the equivalent). Find duplicate packages, whole-library imports of a single function and code that only one route uses.
+3. **Main thread.** Record a profile of load and of the slowest interaction. Look for long tasks (over 50 ms), expensive scripting, forced layout and heavy hydration.
+4. **Rendering.** Check what the LCP element is and when its resource is discovered. Check which elements shift and why (images without dimensions, late fonts, injected banners).
+5. Write down the top three costs in order. Ignore the rest until those are fixed.
 
-## Key Concepts to Consider
+## Phase 4: Fix, one change at a time
 
-- bundle size
-- lazy loading
-- rendering optimization
-- monitoring
+Match the fix to the diagnosis.
 
-## Best Practices
+| Symptom | Typical fixes |
+|---------|---------------|
+| Large JavaScript | Code-split by route, lazy-load below-the-fold components, drop or replace heavy dependencies, enable tree shaking, remove dead code |
+| Slow LCP | Preload the LCP image or font, serve responsive modern image formats, use a CDN, remove render-blocking resources, server-render or pre-render critical content |
+| Long tasks or poor INP | Break up work, debounce handlers, move computation to a worker, virtualize long lists, avoid re-rendering unchanged components |
+| Layout shift | Set width and height or aspect-ratio on media, reserve space for ads and embeds, use font-display with matched fallback metrics |
+| Slow repeat visits | Fingerprint assets and cache them long, use a service worker only if you can manage its invalidation |
+| Third parties | Load async or on interaction, self-host, or remove tags nobody uses |
 
-- Document decisions with clear rationale
-- Involve stakeholders early
-- Test thoroughly before production
-- Plan for failure and rollback
-- Monitor and measure outcomes
-- Gather feedback and iterate
-- Share learnings with the team
+Rules for each change:
+- Make it alone, so the effect is attributable.
+- Keep behavior identical. Run the project's test suite and a manual check of the affected page.
+- Do not add a dependency to fix a performance issue unless its cost is measured too.
 
-## Common Pitfalls to Avoid
+## Phase 5: Verify
 
-- Over-engineering for hypothetical scenarios
-- Ignoring operational complexity
-- Skipping testing or shortcuts
-- Poor documentation
-- Not involving the right stakeholders
-- Lack of monitoring and observability
-- No rollback plan
+1. Re-run the same audit under the same conditions, the same number of times.
+2. Compare each metric to the baseline and to its budget. Keep the change only if it helped.
+3. Check that accessibility and visual output did not regress, for example that lazy-loaded content is still reachable and focus order is intact.
+4. After release, compare real-user data a week later, since lab gains do not always reach the field.
+
+## Phase 6: Prevent regression
+
+1. Encode budgets in CI: a bundle-size limit per route, a Lighthouse CI assertion, or your bundler's size check.
+2. Fail the build or comment on the pull request when a budget is exceeded.
+3. Add real-user monitoring and alert on a 75th percentile that crosses its threshold.
+4. Record in the repository what was changed and why, so a later cleanup does not undo it.
 
 ## Success Criteria
 
-- Requirements are fully met
-- Trade-offs are explicit and documented
-- Team understands and supports the approach
-- Solution is maintainable and scalable
-- Performance meets targets
-- Security requirements are satisfied
-- Monitoring and alerting are in place
-- Documentation is complete
-- Team is trained and confident
+- Baseline and post-change numbers exist for each metric on the same device and network profile.
+- Each key route meets its budget, or an accepted exception is written down.
+- Budgets run in CI and have failed at least once on a deliberate test.
+- Real-user data confirms the lab improvement.
+- Tests pass and no accessibility or visual regression was introduced.
 
-## Integration Points
+## Common Pitfalls
 
-- Connect with related workflows
-- Ensure consistency with other systems
-- Plan for future scalability
-- Consider organizational standards
+- Testing on a fast machine and network, then shipping to slow phones.
+- Chasing a Lighthouse score instead of the metric users feel.
+- Lazy-loading or deferring the very element that is the LCP.
+- Shipping a large image carousel or analytics suite for a minor feature.
+- Making several changes at once, so nobody knows which one helped.
+- Optimizing the median and ignoring the slowest users.
+- Caching without fingerprinted filenames, which either serves stale files or defeats the cache.
 
-## Tools & Technologies
+## Deliverables
 
-Varies by specific workflow - consult the subagents for domain-specific tool recommendations.
-
-## Review & Iteration
-
-- Plan regular reviews
-- Monitor metrics over time
-- Gather team feedback
-- Plan optimization efforts
-- Update documentation as needed
+- A table of metric, budget, baseline and result per key route.
+- The profiles or reports behind each number, saved with the commit they describe.
+- The CI configuration that enforces the budgets.
+- A short note of what was tried and rejected, so the work is not repeated.
+- A list of remaining items ranked by expected user impact.

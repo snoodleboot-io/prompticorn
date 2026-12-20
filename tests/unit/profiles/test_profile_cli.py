@@ -61,7 +61,24 @@ class TestSaveAndList:
         result = run("profile", "list")
 
         assert "backend" in result.output
+        assert "v1" in result.output
         assert "house standard" in result.output
+
+    def test_list_is_identical_with_and_without_the_index(self, project: Path):
+        """PRO-208: the index is a hint; deleting it must not change the listing."""
+        for name in ("zeta", "alpha"):
+            run("profile", "save", name, "--description", f"{name} description")
+        with_index = run("profile", "list").output
+        database = FileProfileStore().index_path
+        assert database.is_file()
+
+        database.unlink()
+        without_index = run("profile", "list").output
+
+        assert without_index == with_index
+        assert "alpha" in without_index
+        assert "alpha  v1  alpha description" in without_index
+        assert "zeta  v1  zeta description" in with_index
 
     def test_list_is_sorted_and_stable(self, project: Path):
         for name in ("zeta", "alpha", "mid"):
@@ -118,7 +135,7 @@ class TestDiff:
         assert "variant" in result.output
 
     def test_diff_against_the_repo_is_the_day_to_day_question(self, project: Path):
-        """"How does this repo differ from our standard?" — the reason --repo
+        """ "How does this repo differ from our standard?" — the reason --repo
         exists at all."""
         run("profile", "save", "standard")
         (project / ".prompticorn" / ".prompticorn.yaml").write_text(
@@ -178,7 +195,9 @@ class TestExportImport:
         result = run("profile", "import", str(exported), "--name", "copied")
 
         assert result.exit_code == 0, result.output
-        assert FileProfileStore().load("copied").payload == FileProfileStore().load("backend").payload
+        assert (
+            FileProfileStore().load("copied").payload == FileProfileStore().load("backend").payload
+        )
 
     def test_importing_a_malformed_file_writes_nothing(self, project: Path, tmp_path: Path):
         """Untrusted input. A half-import would claim a version number for a

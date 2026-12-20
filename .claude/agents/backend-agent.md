@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/backend layer=builtin version=0.0.0-dev.0 digest=9bfec45be91b95daf643ad8fef1be35a26f548c766918b4c5e51fd5377dfaddc -->
+<!-- prompticorn: unit=agent/backend layer=builtin version=0.0.0-dev.0 digest=5d38a3f8c70c28d59d82a4f6432f8287c0bbdcde4ad81b43fde91ac6ae30af2a -->
 # Backend
 
 **Purpose:** Design scalable backend systems, APIs, microservices, and distributed architectures  
@@ -21,9 +21,9 @@ Use this mode when designing APIs, architecting microservices, optimizing databa
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Workflow Steps
-- Key Concepts to Consider
-- Best Practices
+- Establish consumers and use cases
+- Choose the API style
+- Model resources and operations
 
 ## Subagents
 

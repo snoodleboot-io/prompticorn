@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=6349eb7bcd930c3d3a57064847632acf0e6e5831175900d6dcbbb4552bffb372 -->
+<!-- prompticorn: unit=agent/security layer=builtin version=0.0.0-dev.0 digest=1a140ed72ff2981345327c370a00a7376dc2865bdeae58b21779fada01ece62f -->
 # Security
 
 **Purpose:** Design secure systems, threat modeling, vulnerability assessment, and compliance  
@@ -127,9 +127,9 @@ I coordinate with four specialized security subagents for deep domain expertise:
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Workflow Steps
-- Key Concepts to Consider
-- Best Practices
+- Map actors, assets, and trust boundaries
+- Choose the authentication approach
+- Design sessions and tokens
 
 ## Subagents
 

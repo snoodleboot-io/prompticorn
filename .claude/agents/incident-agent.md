@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=e2348a81b2c52570e5335e5e2350bbc4a48a1159e34c08dc6a86489c4a5f81e1 -->
+<!-- prompticorn: unit=agent/incident layer=builtin version=0.0.0-dev.0 digest=bd19496cbf987ab5ff309a58fd53a16f5c5c18ae695963cba8216323371c4e10 -->
 # Incident
 
 **Purpose:** Manage incident response, triage, postmortems, and on-call processes  
@@ -21,9 +21,9 @@ Use this mode when managing incidents, creating runbooks, designing on-call syst
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Workflow Steps
-- Key Concepts to Consider
-- Best Practices
+- Map what you are protecting
+- Set recovery objectives
+- Choose a strategy per tier
 
 ## Subagents
 

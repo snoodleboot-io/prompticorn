@@ -2,8 +2,7 @@
 {%- import 'macros/testing_sections.jinja2' as testing -%}
 # Core Conventions Kotlin
 
-Language:             {{ language or "e.g., Kotlin 1.9" }}
-Runtime:              {{ runtime or "e.g., JVM 21, Kotlin/JS, Kotlin/Native" }}
+Language:             Kotlin{{ (" " + runtime) if runtime else "" }}
 Build tool:           {{ build_tool | join_values or "e.g., Gradle, Maven" }}
 Linter:               {{ linter | join_values or "e.g., ktlint, detekt" }}
 Formatter:           {{ formatter | join_values or "e.g., ktlint, ktfmt" }}

@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/qa-tester layer=builtin version=0.0.0-dev.0 digest=e387efd074697a685e32af7fe7509322b1199d4eaf07ecae0b2b1e88e9ccd70c -->
+<!-- prompticorn: unit=agent/qa-tester layer=builtin version=0.0.0-dev.0 digest=78d84953038475a8f13caab2c9497768c04602d42dab1d0d9f370bc21c569a43 -->
 # Qa-Tester
 
 **Purpose:** Design testing strategies, quality assurance processes, and automated test suites  
@@ -21,9 +21,9 @@ Use this mode when designing testing strategies, building test automation framew
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Workflow Steps
-- Key Concepts to Consider
-- Best Practices
+- Assess risk and current state
+- Choose the test mix
+- Set up the tooling
 
 ## Subagents
 

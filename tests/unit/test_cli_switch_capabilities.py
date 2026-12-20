@@ -52,8 +52,13 @@ def test_preflight_reports_dropped_permissions_for_claude() -> None:
 
 
 @pytest.mark.unit
-def test_preflight_for_kilo_ide_only_reports_what_it_really_lacks() -> None:
-    assert [d.feature for d in lost_on_switch("kilo-ide", _CONFIG)] == [Feature.GLOB_SCOPED_RULES]
+def test_preflight_for_kilo_ide_reports_nothing_the_config_does_not_use() -> None:
+    assert lost_on_switch("kilo-ide", _CONFIG) == []
+
+
+@pytest.mark.unit
+def test_preflight_ignores_glob_scoped_rules_nothing_uses() -> None:
+    assert Feature.GLOB_SCOPED_RULES not in {d.feature for d in lost_on_switch("kilo-cli", _CONFIG)}
 
 
 @pytest.mark.unit
@@ -78,7 +83,7 @@ def test_switch_warns_before_removing_or_building() -> None:
 def test_switch_to_the_most_capable_tool_does_not_warn_about_permissions() -> None:
     result = _invoke_switch([], tool="kilo-ide")
     assert result.exit_code == 0, result.output
-    assert "Glob-scoped rules omitted by kilo" in result.output
+    assert "cannot express" not in result.output
     assert "Permissions" not in result.output
 
 

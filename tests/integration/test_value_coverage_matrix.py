@@ -483,7 +483,7 @@ def test_data_stores_reach_output(tool, tmp_path):
     assert "SENTINEL_STORE_X (SENTINEL_LAYER_X)" in blob
 
 
-@pytest.mark.parametrize("tool", ["claude", "cursor", "kilo-cli", "copilot"])
+@pytest.mark.parametrize("tool", _ALL_TOOLS)
 def test_legacy_config_renders_same_as_equivalent_data_stores(tool, tmp_path):
     """A legacy-shape config run through the migration produces the same output as
     its hand-written ``data_stores`` equivalent (design 7.4 parity)."""
@@ -499,7 +499,11 @@ def test_legacy_config_renders_same_as_equivalent_data_stores(tool, tmp_path):
         {"store": "PostgreSQL", "category": "relational", "access_layers": ["SQLAlchemy"]},
         {"store": "Redis", "category": "cache", "access_layers": []},
     ]
-    _, from_legacy = _build_blob(tool, legacy, tmp_path / "legacy")
-    _, from_structured = _build_blob(tool, structured, tmp_path / "structured")
+    # Created up front: aider writes its files only into a directory that exists.
+    legacy_dir, structured_dir = tmp_path / "legacy", tmp_path / "structured"
+    legacy_dir.mkdir()
+    structured_dir.mkdir()
+    _, from_legacy = _build_blob(tool, legacy, legacy_dir)
+    _, from_structured = _build_blob(tool, structured, structured_dir)
     assert from_legacy == from_structured
     assert "Database:            PostgreSQL (SQLAlchemy), Redis\n" in from_legacy

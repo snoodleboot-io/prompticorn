@@ -66,6 +66,14 @@ def _probe_workflows(name: str, agent: Any, tmp_path: Path) -> bool:
     layout = get_layout(name)
     if layout.writes_workflows:
         return _written(tmp_path, layout.write_workflow(tmp_path, "probe", "# Probe\n\nStep.\n"))
+    if layout.shares_workflows:
+        # Single-file targets inline each workflow once (PRO-192).
+        builder = BuilderFactory.get_builder(name)
+        builder.write_shared_workflows(tmp_path, ["accessibility"], "minimal")
+        written = " ".join(
+            f.read_text(encoding="utf-8") for f in tmp_path.rglob("*") if f.is_file()
+        )
+        return "accessibility" in written.lower()
     # Claude emits workflows from inside the builder, keyed by path.
     wf_agent = agent.model_copy(update={"workflows": ["accessibility"]})
     out = _build(name, wf_agent)

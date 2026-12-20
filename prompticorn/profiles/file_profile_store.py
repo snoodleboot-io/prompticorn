@@ -192,7 +192,7 @@ class FileProfileStore:
         except (InvalidProfileError, ProfileNotFoundError):
             return ProfileSummary(name, version, "")
         self._index().record(profile)
-        return ProfileSummary(name, version, profile.created_at)
+        return ProfileSummary(name, version, profile.created_at, profile.description)
 
     def load(self, name: str, version: int | None = None) -> Profile:
         """One version of a profile, defaulting to the newest.

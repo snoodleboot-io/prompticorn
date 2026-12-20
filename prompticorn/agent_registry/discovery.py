@@ -444,6 +444,7 @@ class RegistryDiscovery:
             subagents = sorted(set(subagents) | set(extra_subagents))
 
         return Agent(
+            ir_version=prompt_data.get("ir_version", "1.0"),
             name=name or agent_name,
             description=description or f"Agent: {agent_name}",
             mode=mode,
@@ -496,6 +497,7 @@ class RegistryDiscovery:
 
         # Create Agent IR model
         agent = Agent(
+            ir_version=prompt_data.get("ir_version", "1.0"),
             name=name or agent_name,
             description=description or f"Agent: {agent_name}",
             mode=mode,

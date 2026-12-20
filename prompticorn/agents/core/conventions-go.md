@@ -2,8 +2,7 @@
 {%- import 'macros/testing_sections.jinja2' as testing -%}
 # Core Conventions Golang
 
-Language:             {{ language or "e.g., Go 1.26" }}
-Runtime:              {{ runtime or "e.g., Go runtime" }}
+Language:             Go{{ (" " + runtime) if runtime else "" }}
 {% if package_manager %}Package Manager:      {{ package_manager | join_values }}
 {% endif %}Linter:               {{ linter | join_values or "e.g., golangci-lint" }}
 Formatter:           {{ formatter | join_values or "e.g., gofmt, goimports" }}

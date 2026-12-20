@@ -1,4 +1,4 @@
-<!-- prompticorn: unit=agent/test layer=builtin version=0.0.0-dev.0 digest=279d3257b6e6532a4887bf163374fc45bf1652b1fa44e9ce0343061bd2b8ed4b -->
+<!-- prompticorn: unit=agent/test layer=builtin version=0.0.0-dev.0 digest=e2c5deb441ae120e6934eb472500cc356244b411cdb439c56e30e97697e5370a -->
 # Test
 
 **Purpose:** Write comprehensive tests with coverage-first approach  
@@ -21,9 +21,9 @@ Use this mode when writing new tests or improving test coverage.
 This workflow will guide you through:
 - Purpose
 - When to Use This Workflow
-- Workflow Steps
-- Key Concepts to Consider
-- Best Practices
+- Assess risk and current state
+- Choose the test mix
+- Set up the tooling
 
 ## Subagents
 

@@ -451,24 +451,27 @@ class TestPerformanceScaling:
         assert time_10 < 12.0, f"10 agents took {time_10:.2f}s, expected <12s"
 
     def test_builder_cache_effects(self) -> None:
-        """Test repeated builds are not slower."""
+        """Repeated builds on one builder are deterministic and stay within budget.
+
+        A single build takes tens of microseconds, which is below reliable timer
+        resolution, so a first-vs-second ratio is scheduler noise (PRO-201). Assert
+        the stable property instead: identical output on repeat builds, and a
+        generous ceiling on total time across many repetitions.
+        """
+        repetitions = 50
         with TemporaryDirectory() as temp_dir:
             agents_dir = create_test_agents_directory(temp_dir, 1)
             builder = KiloBuilder(agents_dir=agents_dir)
             agent = create_test_agent("agent_0", 0)
             options = BuildOptions()
 
-            # First build
-            start = time.perf_counter()
-            builder.build(agent, options)
-            time_1 = time.perf_counter() - start
+            first = builder.build(agent, options)
 
-            # Second build (same agent, same builder)
             start = time.perf_counter()
-            builder.build(agent, options)
-            time_2 = time.perf_counter() - start
+            results = [builder.build(agent, options) for _ in range(repetitions)]
+            elapsed = time.perf_counter() - start
 
-            # Second should not be significantly slower
-            assert time_2 <= time_1 * 1.5, (
-                f"Second build {time_2:.3f}s is 1.5x slower than first {time_1:.3f}s"
+            assert all(r == first for r in results), "Repeat builds produced different output"
+            assert elapsed < TARGET_SINGLE_TOOL * repetitions, (
+                f"{repetitions} repeat builds took {elapsed:.3f}s"
             )
